@@ -1,6 +1,6 @@
 # Lizenzregel: package.json ersatzweise lesen und ISC erlauben
 
-<!-- canvas-meta: branch=feat/license-package-json; lang=de; phase=ongoing; created=2026-12-19; updated=2026-12-19 -->
+<!-- canvas-meta: branch=feat/license-package-json; lang=de; phase=final; created=2026-12-19; updated=2026-12-19 -->
 
 ![Action Canvas](feat-license-package-json.png)
 
@@ -46,6 +46,4 @@
 ## Erforderliche Aktivitäten zur Umsetzung
 - [x] Regel, Konfiguration und Texte anpassen — KI — nächster Schritt
 - [x] Tests, Testtabelle und RULES.md — KI — vor dem Merge
-- [ ] Merge nach main — Projektverantwortlicher — vor dem Merge
-
-## Offene Punkte
+- [x] Merge nach main — Projektverantwortlicher — vor dem Merge

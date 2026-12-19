@@ -111,8 +111,10 @@ describe('rule5 license', () => {
     expect(asked).toEqual(['package.json']);
     expect(await stated(pkg('Apache-2.0'), 'other', 'gitlab')).toBe(true);
     expect(await stated(pkg('(GPL-3.0 OR MIT)'))).toBe(true);
-    for (const license of ['Beerware', '(MIT AND GPL-3.0)']) expect(await stated(pkg(license)), license).toMatchObject({ result: false, reason: { key: 'licenseNotAllowed', params: { license } } });
-    for (const content of [null, 'not json', 'null', '{}', pkg({ type: 'MIT' }), pkg(' ')]) expect(await stated(content), String(content)).toMatchObject({ result: false, reason: { key: 'licenseUnknown' } });
+    expect(await stated(pkg('GPL-3.0 or isc OR Zlib'))).toBe(true);
+    const combined = ['GPL-3.0 AND (Apache-2.0 OR MIT OR ISC)', '(BSD-3-Clause OR MIT OR Zlib) AND AGPL-3.0', '(MIT) AND (GPL-3.0)', 'GPL-3.0 AND Zlib OR MIT', 'MIT WITH x', 'MIT OR', 'SEE LICENSE IN MIT'];
+    for (const license of ['Beerware', '(MIT AND GPL-3.0)', ...combined]) expect(await stated(pkg(license)), license).toMatchObject({ result: false, reason: { key: 'licenseNotAllowed', params: { license } } });
+    for (const content of [null, 'not json', 'null', '{}', pkg({ type: 'MIT' }), pkg(' '), pkg(`MIT${' '.repeat(200)}`)]) expect(await stated(content), String(content)).toMatchObject({ result: false, reason: { key: 'licenseUnknown' } });
   });
   it('GitLab compares case-insensitively', async () => {
     const ctx = ctxOf(fakeProvider({}, { license: 'mit' }, 'gitlab'));

@@ -4,17 +4,21 @@ import { NotDeterminableError } from '../core/errors';
 import type { Rule, RuleOutcome } from '../core/types';
 import type { RepoProvider } from '../providers/types';
 
+/** Longest text read as a license. The field comes from other people's repositories and ends up in the results. */
+const MAX_LICENSE_LENGTH = 200;
+
 /**
  * Reads the license a project states in the `package.json` in its root folder.
  * @param provider repository access
- * @returns the text of the field `license`, or `undefined` without a (readable) file or field
+ * @returns the text of the field `license`, or `undefined` without a (readable) file or field, or if the text is too long
  */
 async function packageJsonLicense(provider: RepoProvider): Promise<string | undefined> {
   const text = await provider.getFileText('package.json');
   if (text === null) return undefined;
   try {
     const license = (JSON.parse(text) as { license?: unknown } | null)?.license;
-    return typeof license === 'string' && license.trim() !== '' ? license.trim() : undefined;
+    if (typeof license !== 'string' || license.length > MAX_LICENSE_LENGTH) return undefined;
+    return license.trim() || undefined;
   } catch {
     return undefined;
   }
@@ -27,8 +31,11 @@ async function packageJsonLicense(provider: RepoProvider): Promise<string | unde
  * @param allowed SPDX ids
  */
 function isAllowed(stated: string, allowed: readonly string[]): boolean {
-  const ids = stated.replace(/^\((.*)\)$/, '$1').split(/\s+OR\s+/i);
-  return ids.some((id) => allowed.some((a) => a.toLowerCase() === id.toLowerCase()));
+  const flat = stated.startsWith('(') && stated.endsWith(')') ? stated.slice(1, -1) : stated;
+  const words = flat.trim().toLowerCase().split(/\s+/);
+  // Only `A` or `A OR B OR …`: every second word is OR. Nested parentheses, AND and WITH are never resolved.
+  if (/[()]/.test(flat) || words.length % 2 === 0 || words.some((word, i) => (i % 2 === 1) !== (word === 'or'))) return false;
+  return words.some((word) => allowed.some((a) => a.toLowerCase() === word));
 }
 
 /**

@@ -87,7 +87,7 @@ const ptBR: Messages = {
     title: 'Execução de teste {date}', subtitle: 'Execução {i} de {n} para {project}', again: 'Executar novamente', deleteRun: 'Excluir execução', deleteTitle: 'Excluir execução de teste?', deleteText: 'A execução de teste de {date} será excluída. As outras permanecem.', deleted: 'Execução de teste excluída.', saveAsVariant: 'Salvar como variante', variant: 'Variante:', optTolerance: 'Tolerância opcional:', tolerance: 'Tolerância informativa:', pts: 'pts', kpiFailedN: '{n} reprovadas', colCondition: 'Condição', previous: 'Execução anterior', next: 'Próxima execução', latest: 'Mais recente',
     notRun: 'Não executada', notInVariant: 'Não faz parte desta variante ({n})', colResult: 'Resultado', colRule: 'Verificação', colPrio: 'Tipo', colChange: 'Desde a execução anterior',     group: '{prio} ({n})', notFound: 'Avaliação não encontrada.',
   },
-  reason: { maintainers: '{found} de {min} mantenedores ativos necessários em {days} dias', maintainersNamed: '{found} de {min} mantenedores ativos necessários em {days} dias: {names}' },
+  reason: { licenseNotAllowed: 'Licença não permitida: {license}', licenseUnknown: 'Licença não reconhecida e nenhuma informada no package.json', maintainers: '{found} de {min} mantenedores ativos necessários em {days} dias', maintainersNamed: '{found} de {min} mantenedores ativos necessários em {days} dias: {names}' },
   rules: {
     search: 'Pesquisar verificações', searchHint: 'Buscar número, nome ou texto', noMatch: 'Nenhuma verificação corresponde à pesquisa e ao filtro.',
     title: 'Suíte de testes', subtitle: 'As verificações usadas em todos os testes. Os limites vêm de config/config.json.',

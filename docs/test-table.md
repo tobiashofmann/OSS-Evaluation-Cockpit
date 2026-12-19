@@ -25,7 +25,8 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | rule1/rule2 branch counts, bot-branch ignore, protected patterns | tests/rules-1-19.test.ts | `rule1`, `rule2` | Yes |
 | rule3 share of open issues, since date, pull requests, no issues, issues disabled | tests/rules-1-19.test.ts, tests/providers.test.ts | `rule3`, `countIssuesSince` | Yes |
 | rule4 contributors, bot exclusion | tests/rules-1-19.test.ts | `rule4` | Yes |
-| rule5 license allow list (GH exact, GL case-insensitive) | tests/rules-1-19.test.ts | `rule5` | Yes |
+| rule5 license allow list (GH exact, GL case-insensitive); MIT, Apache-2.0 and ISC by default | tests/rules-1-19.test.ts | `rule5` | Yes |
+| rule5 reads the license from package.json only if the platform recognizes none; a failure names the license | tests/rules-1-19.test.ts | `rule5` | Yes |
 | rule6 wiki flag and content | tests/rules-1-19.test.ts | `rule6` | Yes |
 | rule6 `onDisabled: pass`: a disabled wiki passes without a page check, an enabled wiki needs pages (reference config) | tests/rules-1-19.test.ts | `rule6` | Yes |
 | rule7-9 forks, stars, watchers incl. type checks, rule9 GitHub only | tests/rules-1-19.test.ts | `rule7`, `rule8`, `rule9` | Yes |

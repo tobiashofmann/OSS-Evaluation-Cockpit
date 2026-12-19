@@ -87,7 +87,7 @@ const de: Messages = {
     title: 'Testlauf {date}', subtitle: 'Lauf {i} von {n} für {project}', again: 'Erneut ausführen', deleteRun: 'Testlauf löschen', deleteTitle: 'Testlauf löschen?', deleteText: 'Der Testlauf vom {date} wird gelöscht. Andere Läufe bleiben erhalten.', deleted: 'Testlauf gelöscht.', saveAsVariant: 'Als Variante speichern', variant: 'Variante:', optTolerance: 'Optionale Toleranz:', tolerance: 'Informative Toleranz:', pts: 'Pkt.', kpiFailedN: '{n} fehlgeschlagen', colCondition: 'Bedingung', previous: 'Vorheriger Lauf', next: 'Nächster Lauf', latest: 'Aktuell',
     notRun: 'Nicht ausgeführt', notInVariant: 'Nicht Teil dieser Variante ({n})', colResult: 'Ergebnis', colRule: 'Check', colPrio: 'Typ', colChange: 'Seit vorherigem Lauf',     group: '{prio} ({n})', notFound: 'Auswertung nicht gefunden.',
   },
-  reason: { maintainers: '{found} von {min} nötigen aktiven Maintainern in {days} Tagen', maintainersNamed: '{found} von {min} nötigen aktiven Maintainern in {days} Tagen: {names}' },
+  reason: { licenseNotAllowed: 'Lizenz nicht erlaubt: {license}', licenseUnknown: 'Lizenz nicht erkannt und keine in der package.json angegeben', maintainers: '{found} von {min} nötigen aktiven Maintainern in {days} Tagen', maintainersNamed: '{found} von {min} nötigen aktiven Maintainern in {days} Tagen: {names}' },
   rules: {
     search: 'Checks durchsuchen', searchHint: 'Nummer, Name oder Text suchen', noMatch: 'Kein Check passt zur Suche und zum Filter.',
     title: 'Testsuite', subtitle: 'Die Checks für alle Tests. Schwellwerte stammen aus config/config.json.',

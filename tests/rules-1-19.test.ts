@@ -94,14 +94,32 @@ describe('rule5 license', () => {
   it('GitHub compares exactly', async () => {
     const ctx = ctxOf(fakeProvider({}, { license: 'MIT' }));
     expect(await run(rule5, ctx, ruleConfig('rule5'))).toBe(true);
-    expect(await run(rule5, ctx, ruleConfig('rule5', { licenses: ['mit'] }))).toBe(false);
+    expect(await run(rule5, ctx, ruleConfig('rule5', { licenses: ['mit'] }))).toEqual({ result: false, reason: { text: 'License not allowed: MIT', key: 'licenseNotAllowed', params: { license: 'MIT' } } });
+  });
+  it('allows MIT, Apache-2.0 and ISC by default', async () => {
+    for (const license of ['MIT', 'Apache-2.0', 'ISC']) expect(await run(rule5, ctxOf(fakeProvider({}, { license })), ruleConfig('rule5')), license).toBe(true);
+    expect(await run(rule5, ctxOf(fakeProvider({}, { license: 'GPL-3.0' })), ruleConfig('rule5'))).toMatchObject({ result: false });
+  });
+  it('reads package.json only if no license was recognized', async () => {
+    const asked: string[] = [];
+    const stated = (content: string | null, license?: string, platform: 'github' | 'gitlab' = 'github') =>
+      run(rule5, ctxOf(fakeProvider({ getFileText: async (path) => (asked.push(path), content) }, { license }, platform)), ruleConfig('rule5'));
+    const pkg = (license: unknown) => JSON.stringify({ license });
+    expect(await stated(pkg('MIT'), 'GPL-3.0')).toMatchObject({ result: false, reason: { params: { license: 'GPL-3.0' } } });
+    expect(asked).toEqual([]);
+    expect(await stated(pkg('Apache-2.0'))).toBe(true);
+    expect(asked).toEqual(['package.json']);
+    expect(await stated(pkg('Apache-2.0'), 'other', 'gitlab')).toBe(true);
+    expect(await stated(pkg('(GPL-3.0 OR MIT)'))).toBe(true);
+    for (const license of ['Beerware', '(MIT AND GPL-3.0)']) expect(await stated(pkg(license)), license).toMatchObject({ result: false, reason: { key: 'licenseNotAllowed', params: { license } } });
+    for (const content of [null, 'not json', 'null', '{}', pkg({ type: 'MIT' }), pkg(' ')]) expect(await stated(content), String(content)).toMatchObject({ result: false, reason: { key: 'licenseUnknown' } });
   });
   it('GitLab compares case-insensitively', async () => {
     const ctx = ctxOf(fakeProvider({}, { license: 'mit' }, 'gitlab'));
     expect(await run(rule5, ctx, ruleConfig('rule5', { licenses: ['MIT'] }))).toBe(true);
   });
   it('fails without license and rejects empty allow list', async () => {
-    expect(await run(rule5, ctxOf(fakeProvider({}, { license: undefined })), ruleConfig('rule5'))).toBe(false);
+    expect(await run(rule5, ctxOf(fakeProvider({}, { license: undefined })), ruleConfig('rule5'))).toMatchObject({ result: false });
     await expect(run(rule5, ctxOf(fakeProvider()), ruleConfig('rule5', { licenses: [] }))).rejects.toBeInstanceOf(NotDeterminableError);
   });
 });

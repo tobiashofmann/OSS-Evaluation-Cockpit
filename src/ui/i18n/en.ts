@@ -85,7 +85,7 @@ const en = {
     title: 'Test Run {date}', subtitle: 'Run {i} of {n} for {project}', again: 'Run Again', deleteRun: 'Delete Run', deleteTitle: 'Delete Test Run?', deleteText: 'The test run of {date} will be deleted. Other runs stay.', deleted: 'Test run deleted.', saveAsVariant: 'Save as Variant', variant: 'Variant:', optTolerance: 'Optional Tolerance:', tolerance: 'Informative Tolerance:', pts: 'pts', kpiFailedN: '{n} failed', colCondition: 'Condition', previous: 'Previous Run', next: 'Next Run', latest: 'Latest',
     notRun: 'Not run', notInVariant: 'Not part of this variant ({n})', colResult: 'Result', colRule: 'Check', colPrio: 'Type', colChange: 'Since Previous Run',     group: '{prio} ({n})', notFound: 'Evaluation not found.',
   },
-  reason: { maintainers: '{found} of {min} needed active maintainers in {days} days', maintainersNamed: '{found} of {min} needed active maintainers in {days} days: {names}' },
+  reason: { licenseNotAllowed: 'License not allowed: {license}', licenseUnknown: 'License not recognized, and none stated in package.json', maintainers: '{found} of {min} needed active maintainers in {days} days', maintainersNamed: '{found} of {min} needed active maintainers in {days} days: {names}' },
   rules: {
     search: 'Search checks', searchHint: 'Search number, name or text', noMatch: 'No check matches the search and filter.',
     title: 'Test Suite', subtitle: 'The checks used for all tests. Thresholds come from config/config.json.',

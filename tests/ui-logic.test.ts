@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ProjectSummary, RunDetail, RunSummary, VariantInfo } from '../src/core/results';
 import { invalidateData, loadAllProjects, loadIndex, loadJson, loadProject, loadRules, loadRun, loadVariantsData } from '../src/ui/data';
 import { formatDate } from '../src/ui/format';
-import { searchRules, importTags, kindSelection, selectKind, flattenRuns, knownVariantIds, lastRunOfVariant, nextRunApiCost, runKpis, rowTarget, filterProjects, rulesForType, changeOf, clone, DEFAULT_PROJECT_SORT, nextProjectSort, sortProjects, closeTabIn, openTabIn, compareRuleIds, effectiveVariantId, failedByType, failureCounts, groupProjectsByVariant, hydrateResults, scoreDelta, stableStringify } from '../src/ui/logic';
+import { appliedSelection, donutArc, toggled, SCORE_SELECTIONS, selectScores, searchRules, importTags, kindSelection, selectKind, flattenRuns, knownVariantIds, lastRunOfVariant, nextRunApiCost, runKpis, rowTarget, filterProjects, rulesForType, changeOf, clone, DEFAULT_PROJECT_SORT, nextProjectSort, sortProjects, closeTabIn, openTabIn, compareRuleIds, effectiveVariantId, failedByType, failureCounts, groupProjectsByVariant, hydrateResults, scoreDelta, stableStringify } from '../src/ui/logic';
 
 /** A run file with the given results. */
 const run = (results: [string, boolean][]): Pick<RunDetail, 'results'> => ({ results: results.map(([id, result]) => ({ id, prio: 1 as const, result })) });
@@ -30,9 +30,62 @@ describe('failureCounts / compareRuleIds', () => {
     const counts = failureCounts([summary([['a', false], ['b', true]]), summary([['a', false], ['b', false]])]);
     expect([...counts]).toEqual([['a', 2], ['b', 1]]);
   });
+  it('leaves out rules that are not scored on request', () => {
+    const runs = [{ failed: [{ id: 'a', prio: 1 as const }, { id: 'b', prio: 0 as const }] }];
+    expect([...failureCounts(runs)]).toEqual([['a', 1], ['b', 1]]);
+    expect([...failureCounts(runs, true)]).toEqual([['a', 1]]);
+  });
   it('orders rule ids numerically', () => {
     expect(['rule10', 'rule2', 'my-rule', 'rule1'].sort(compareRuleIds)).toEqual(['my-rule', 'rule1', 'rule2', 'rule10']);
     expect(compareRuleIds('a', 'b')).toBeLessThan(0);
+  });
+});
+
+describe('selectScores', () => {
+  const project = (name: string, passed: number, at: string) => ({ name, at, counts: { passed, failed: 10 - passed, errors: 0, score: passed * 10 } });
+  // Average score: 50 %
+  const projects = [project('a', 1, '2026-01-03'), project('b', 9, '2026-01-01'), project('c', 5, '2026-01-04'), project('d', 6, '2026-01-02'), project('e', 4, '2026-01-05')];
+  const names = (...args: Parameters<typeof selectScores>) => selectScores(...args).map((s) => (s.project as { name: string }).name);
+  it('picks the latest, top, worst and average projects', () => {
+    expect(names(projects, 'latest', 3)).toEqual(['e', 'c', 'a']);
+    expect(names(projects, 'top', 2)).toEqual(['b', 'd']);
+    expect(names(projects, 'worst', 2)).toEqual(['a', 'e']);
+    expect(names(projects, 'average', 3)).toEqual(['d', 'c', 'e']);
+    expect(selectScores(projects, 'top', 1)[0]!.rate).toBe(90);
+  });
+  it('starts with the latest, shows 10 and leaves out projects without a result', () => {
+    expect(SCORE_SELECTIONS[0]).toBe('latest');
+    const many = Array.from({ length: 12 }, (_, i) => project(`p${i}`, 5, '2026-01-01'));
+    expect(selectScores(many, 'latest')).toHaveLength(10);
+    const untested = { name: 'x', at: '', counts: { passed: 0, failed: 0, errors: 0 } };
+    for (const s of SCORE_SELECTIONS) expect(selectScores([untested], s), s).toEqual([]);
+  });
+  it('does not change the order of the given list', () => {
+    const before = projects.map((p) => p.name);
+    selectScores(projects, 'top');
+    expect(projects.map((p) => p.name)).toEqual(before);
+  });
+});
+
+describe('status filter of the donut', () => {
+  const list = (['red', 'yellow', 'green'] as const).map((status) => ({ name: status, owner: 'o', repo: status, status }));
+  const names = (statuses: ('red' | 'yellow' | 'green')[], query = '') => filterProjects(list, { query, statuses, type: '' }).map((p) => p.name);
+  it('adds and removes a status and shows the projects of all selected ones', () => {
+    expect(toggled(['red'], 'yellow')).toEqual(['red', 'yellow']);
+    expect(toggled(['red', 'yellow'], 'red')).toEqual(['yellow']);
+    expect(names(['red'])).toEqual(['red']);
+    expect(names(['red', 'yellow'])).toEqual(['red', 'yellow']);
+    expect(names(['red', 'yellow'], 'yel')).toEqual(['yellow']);
+    expect(names([])).toEqual(['red', 'yellow', 'green']);
+  });
+  it('stores a selection of all projects as no filter and drops unknown ids', () => {
+    expect(appliedSelection(['b', 'gone'], ['a', 'b'])).toEqual(['b']);
+    expect(appliedSelection(['b', 'a'], ['a', 'b'])).toEqual([]);
+    expect(appliedSelection([], ['a', 'b'])).toEqual([]);
+  });
+  it('draws segments clockwise from the top, also a full circle', () => {
+    expect(donutArc(0, 0.5, 40)).toBe('M50.000 10.000 A40 40 0 0 1 90.000 50.000 A40 40 0 0 1 50.000 90.000');
+    expect(donutArc(0, 1, 40)).toBe('M50.000 10.000 A40 40 0 0 1 50.000 90.000 A40 40 0 0 1 50.000 10.000');
   });
 });
 
@@ -283,7 +336,7 @@ describe('project and tag tabs', () => {
 });
 
 describe('project table sorting', () => {
-  const p = (name: string, status: 'green' | 'red' | 'yellow' | 'blue' | 'none', passed: number, failed: number, at = ''): Parameters<typeof sortProjects>[0][number] => ({ name, status, counts: { passed, failed, errors: 0 }, at });
+  const p = (name: string, status: 'green' | 'red' | 'yellow' | 'blue' | 'none', passed: number, failed: number, at = ''): Parameters<typeof sortProjects>[0][number] => ({ name, status, counts: { passed, failed, errors: 0, ...(passed + failed ? { score: passed * 10 } : {}) }, at });
   const data = [
     p('b', 'blue', 5, 5, '2026-01-02T00:00:00Z'),
     p('a', 'red', 2, 8, '2026-01-03T00:00:00Z'),
@@ -327,12 +380,12 @@ describe('project table sorting', () => {
 describe('project types in the UI', () => {
   const p = (name: string, type: 'component' | 'guidance' | undefined, status: 'green' | 'red' = 'red') => ({ name, owner: 'own', repo: name.toLowerCase(), status, type });
   const list = [p('Linter', 'component'), p('Radar', 'guidance', 'green'), p('Old', undefined)];
-  const names = (filter: Partial<Parameters<typeof filterProjects>[1]>): string[] => filterProjects(list, { query: '', status: '', type: '', ...filter }).map((x) => x.name);
+  const names = (filter: Partial<Parameters<typeof filterProjects>[1]>): string[] => filterProjects(list, { query: '', statuses: [], type: '', ...filter }).map((x) => x.name);
 
   it('filters the projects by type together with search and status', () => {
     expect(names({})).toEqual(['Linter', 'Radar', 'Old']);
     expect(names({ type: 'guidance' })).toEqual(['Radar']);
-    expect(names({ type: 'component', status: 'green' })).toEqual([]);
+    expect(names({ type: 'component', statuses: ['green'] })).toEqual([]);
     expect(names({ query: 'OWN/lin' })).toEqual(['Linter']);
   });
 
@@ -342,9 +395,9 @@ describe('project types in the UI', () => {
       { name: 'B', owner: 'o', repo: 'b', status: 'red' as const, type: 'tooling' as const, tags: ['Ops'] },
       { name: 'C', owner: 'o', repo: 'c', status: 'red' as const, type: 'tooling' as const },
     ];
-    const pick = (filter: Partial<Parameters<typeof filterProjects>[1]>): string[] => filterProjects(tagged, { query: '', status: '', type: '', ...filter }).map((x) => x.name);
+    const pick = (filter: Partial<Parameters<typeof filterProjects>[1]>): string[] => filterProjects(tagged, { query: '', statuses: [], type: '', ...filter }).map((x) => x.name);
     expect(pick({ tag: 'portal relaunch' })).toEqual(['A']);
-    expect(pick({ tag: 'Ops', status: 'green' })).toEqual([]);
+    expect(pick({ tag: 'Ops', statuses: ['green'] })).toEqual([]);
     expect(pick({ tag: '' })).toEqual(['A', 'B', 'C']);
     expect(pick({ query: 'relaunch' })).toEqual(['A']);
   });
@@ -391,8 +444,8 @@ describe('figures of the variant, project and results pages', () => {
     runs: runs.map((r) => summary([], r)),
   });
   const runs = flattenRuns([
-    project('a', [{ at: '2026-03-01T00:00:00Z', variantId: 'strict', status: 'red', counts: { passed: 1, failed: 3, errors: 0 } }, { at: '2026-01-01T00:00:00Z', variantId: undefined, status: 'green', counts: { passed: 4, failed: 0, errors: 0 } }]),
-    project('b', [{ at: '2026-02-01T00:00:00Z', variantId: 'strict', status: 'blue', counts: { passed: 3, failed: 1, errors: 0 } }, { at: '2026-01-15T00:00:00Z', status: 'none', counts: { passed: 0, failed: 0, errors: 0 } }]),
+    project('a', [{ at: '2026-03-01T00:00:00Z', variantId: 'strict', status: 'red', counts: { passed: 1, failed: 3, errors: 0, score: 25 } }, { at: '2026-01-01T00:00:00Z', variantId: undefined, status: 'green', counts: { passed: 4, failed: 0, errors: 0, score: 100 } }]),
+    project('b', [{ at: '2026-02-01T00:00:00Z', variantId: 'strict', status: 'blue', counts: { passed: 3, failed: 1, errors: 0, score: 75 } }, { at: '2026-01-15T00:00:00Z', status: 'none', counts: { passed: 0, failed: 0, errors: 0 } }]),
   ]);
 
   it('finds the newest run of a variant, also per project; a run without variant is a default run', () => {

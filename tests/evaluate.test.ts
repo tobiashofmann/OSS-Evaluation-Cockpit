@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { applyDefaults, runEvaluation } from '../src/cli/evaluate';
 import { UsageError, parseArgs, parseParallel } from '../src/cli/main';
-import { countResults, passRate, projectId } from '../src/core/results';
+import { countResults, projectId } from '../src/core/results';
 import { readProjectFull } from './data-helpers';
 import { ConfigError } from '../src/core/validate';
 import { HttpError } from '../src/core/errors';
@@ -135,10 +135,6 @@ describe('result helpers', () => {
     expect(projectId('GitLab.com', 'G/Sub', 'P')).toBe('gitlab.com__g__sub__p');
     const r = { id: 'a', title: '', description: '', prio: 1 as const };
     expect(countResults([{ ...r, result: true }, { ...r, result: false, error: 'e' }, { ...r, result: false }])).toEqual({ passed: 1, failed: 2, errors: 1 });
-  });
-  it('computes the pass rate', () => {
-    expect(passRate({ passed: 3, failed: 1, errors: 0 })).toBe(75);
-    expect(passRate({ passed: 0, failed: 0, errors: 0 })).toBeUndefined();
   });
   it('parses CLI arguments', () => {
     expect(parseArgs(['--config', 'a.json', '--out', 'd'])).toEqual({ config: 'a.json', out: 'd' });

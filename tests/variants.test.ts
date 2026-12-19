@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { validateAdHoc } from '../src/cli/evaluate';
 import { loadVariants } from '../src/cli/variants';
 import { parseRepoUrl } from '../src/core/repoUrl';
-import { computeStatus } from '../src/core/status';
+import { computeScore, computeStatus } from '../src/core/status';
 import { builtinVariantInfo, countByType, diffVariant, mergeVariant, ruleSettings, slugifyVariantName } from '../src/core/variants';
 import { webUrl } from '../src/core/hosts';
 import { ConfigError, validateVariantData } from '../src/core/validate';
@@ -28,6 +28,33 @@ describe('computeStatus with tolerance', () => {
     expect(computeStatus(results, { optionalTolerance: 2, infoTolerance: 1 })).toBe('green');
     expect(computeStatus(results, { optionalTolerance: 2 })).toBe('blue');
     expect(computeStatus([...results, res(1, false)], { optionalTolerance: 20, infoTolerance: 20 })).toBe('red');
+  });
+});
+
+describe('computeScore', () => {
+  const many = (prio: RuleResult['prio'], passed: number, failed: number): RuleResult[] => [...Array.from({ length: passed }, () => res(prio, true)), ...Array.from({ length: failed }, () => res(prio, false))];
+  const tolerance = { optionalTolerance: 2, infoTolerance: 3 };
+  it('is 100 if all needed checks pass, also with failures within the tolerance and of rules that are not scored', () => {
+    expect(computeScore([...many(1, 8, 0), ...many(2, 17, 2), ...many(3, 10, 3), ...many(0, 0, 4)], tolerance)).toBe(100);
+    expect(computeScore(many(3, 0, 2), tolerance)).toBe(100);
+  });
+  it('is the met share of the needed checks, rounded down', () => {
+    // needed: 8 + 17 + 10 = 35
+    expect(computeScore([...many(1, 7, 1), ...many(2, 19, 0), ...many(3, 13, 0)], tolerance)).toBe(97);
+    expect(computeScore([...many(1, 8, 0), ...many(2, 15, 4), ...many(3, 13, 0)], tolerance)).toBe(94);
+    expect(computeScore([...many(1, 1, 0), ...many(2, 1, 1)])).toBe(66);
+    expect(computeScore([...many(1, 300, 1)])).toBe(99);
+    expect(computeScore(many(1, 0, 3))).toBe(0);
+  });
+  it('is undefined without a rated result', () => {
+    expect(computeScore([])).toBeUndefined();
+    expect(computeScore(many(0, 2, 1))).toBeUndefined();
+  });
+  it('is 100 exactly for green', () => {
+    for (let m = 0; m < 2; m++) for (let o = 0; o < 5; o++) for (let i = 0; i < 6; i++) {
+      const results = [...many(1, 3, m), ...many(2, 4, o), ...many(3, 4, i)];
+      expect(computeScore(results, tolerance) === 100, `${m}/${o}/${i}`).toBe(computeStatus(results, tolerance) === 'green');
+    }
   });
 });
 

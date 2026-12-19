@@ -176,13 +176,15 @@ Breadcrumbs link back to the list. A skip link jumps to the content. On route ch
 | --- | --- | --- |
 | `PageHeader` | Breadcrumbs, title, tags, actions, subtitle and facts | `ui5-title`, `ui5-breadcrumbs` |
 | `StatusBadge` | 4-lamp traffic light + icon + label (status is never shown by color alone) | `ui5-icon` |
+| `StatusLegend` | Not clickable; a filled caption box marks it as a legend. What each status means for using a project, when a project gets it (with the tolerances of the built-in variant) and how the score is computed | `StatusBadge` |
 | `PrioTag` | Type chip: Mandatory, Optional, Informative, Not Scored | `ui5-tag` |
 | `RunResults` | Results table grouped by type with condition and "Since Previous Run" | `ui5-table` |
 | `CheckEditor` | Check table with checkbox, editable parameters, "Adjusted" tag, type filter, bulk actions; read-only mode | `ui5-table`, `ui5-checkbox`, `ui5-input` |
 | `ScoringEditor` | Optional and informative tolerance steppers with the four status rules | `ui5-step-input` |
 | `ProjectDialog`, `SaveVariantDialog` | Add/Edit project, Save as Variant | `ui5-dialog` |
-| `ProjectCards` | The three overview cards (status donut, score by project, most frequent failures) of a set of projects; Projects page and tag page | `DonutChart`, `HBars` |
+| `ProjectCards` | The three overview cards of a set of projects: status donut that filters by one or more statuses (also the other cards and the table, with Reset Filter), score by project (10 at a time; select Latest, Top, Average or Worst, starting with the latest), most frequent failures (without Not Scored rules); Projects page and tag page | `DonutChart`, `HBars` |
 | `ImportDialog` | Wizard in a dialog (`ui5-wizard`, `content-layout="SingleStep"`, Back/Next/Import in the footer) that imports the dependencies of a package.json (ADR-007) | `ui5-wizard`, `ui5-file-uploader`, `ui5-table`, `ui5-checkbox`, `ui5-radio-button`, `ui5-panel` |
+| `ProjectFilterDialog` | Selects projects in a table with checkboxes and a search; keeps the filter on the page one line high | `ui5-dialog`, `ui5-table` with `ui5-table-selection-multi` |
 | `TagLinks`, `StatusMix`, `TagProjectsDialog` | Tags as linked chips; status distribution as a stacked bar plus text; add a tag to several projects | SVG-free spans, `ui5-dialog`, `ui5-checkbox` |
 | `DonutChart`, `HBars`, `TrendChart`, `MultiTrend`, `RunTimeline` | Status donut, bars with track, score trend of one or many projects, swimlane of runs | SVG |
 | `EmptyState` | Title and one sentence, optional action | |
@@ -207,7 +209,7 @@ The status is computed by `computeStatus()` in `src/core/status.ts` and stored i
 - A result may carry a reason (ADR-003). It is shown below the result in muted small text, in the place of the error message of a result that could not be determined.
 - Priority 0 rules have the type **Not Scored**: they are shown but never change the status. Most of them also have a precondition (admin rights or a licence tier) and are skipped without it. The type is not called "Conditional", because that is a project status.
 - A result that could not be determined counts as failed and shows the reason ("Not determinable").
-- **Pass rate %:** passed results divided by all results of the run. It is secondary to the status.
+- **Score %:** how much of what Passed needs is met (`computeScore()`): per type, the checks evaluated minus the tolerance are needed. Failures within the tolerance cost nothing, priority 0 rules do not count, and the value is rounded down, so 100% and Passed are the same thing. A failed project can still have a high score; the status decides.
 - **Sort order for status lists:** Failed, Conditional, Passed with Notes, Passed, Not Evaluated.
 
 ---
@@ -216,10 +218,10 @@ The status is computed by `computeStatus()` in `src/core/status.ts` and stored i
 
 Each screen follows its mock. Left out on purpose because the data is not collected: license column, last scan, scan action and history, README, repository facts (stars, language, ...), "Measured" column, "Run By", scan time.
 
-- **A Projects:** three cards (status donut, score bars with track, most frequent failures colored by type), table with search, project type filter and status filter (Project, Project Type, Status, Score, Last Test with variant, Test button). Add Project dialog with a required project type (explained below the field), live URL recognition ("GitHub · owner/repository") and readable errors (invalid URL, unsupported host, missing owner, duplicate naming the existing project, custom host). Empty state with Add Project.
+- **A Projects:** legend of the statuses and the score (`StatusLegend`, always visible), three cards (status donut, score bars with track for 10 selected projects, most frequent failures of scored rules colored by type), table with search, project type filter and status filter (Project, Project Type, Status, Score, Last Test with variant, Test button). Add Project dialog with a required project type (explained below the field), live URL recognition ("GitHub · owner/repository") and readable errors (invalid URL, unsupported host, missing owner, duplicate naming the existing project, custom host). Empty state with Add Project.
 - **B Project:** facts (Status, Score, Last Test link with variant, Test Runs), Repository group (with Project Type), a neutral header tag for the type, **Notes** (Markdown, saved as `data/notes/<id>.md`; editable with the local server, rendered with a safe renderer in both flavors), score trend and test history (variant, status, score, failed M / O / I), Linked Variants with Test with Variant, busy strip while a job runs, Edit dialog (URL is read-only) and Delete confirmation naming the number of test runs.
 - **C Test Project:** project (select, or enter URL with a required project type); checks that do not apply to the type are dimmed, explained and not counted; variant select with counts and state (Unchanged / Modified, runs as ad hoc selection), check table with parameters, Scoring with tolerance, floating footer (n checks selected, Update Variant, Save as Variant, Run Test; spinner while running), toast and redirect to the run.
-- **D Results:** period (30 Days, 90 Days, 12 Months, All, Custom dates), variant select, project chips, KPI tiles (Test Runs, Projects Tested, Pass Rate, Average Score, Failed Runs), run history swimlane, score trend, status donut, most failed checks, runs table (up to 200), empty states.
+- **D Results:** period (30 Days, 90 Days, 12 Months, All, Custom dates), variant select, project filter (a button that names the selection and opens `ProjectFilterDialog`), KPI tiles (Test Runs, Projects Tested, Pass Rate, Average Score, Failed Runs), run history swimlane, score trend, status donut, most failed checks (without Not Scored rules), runs table (up to 200), empty states.
 - **E Test Run:** facts (Status, Score with delta in points, Variant, Optional Tolerance, Informative Tolerance), status message, KPI per type, results with condition and change, Previous/Next Run, Run Again, Delete Run (confirmation), Save as Variant for ad hoc runs (the run is relabeled). Only the files of this run and the previous run are loaded.
 - **F Test Suite and Check:** KPI per type with its effect on the status, search (rule number, name, description, thresholds) and type filter, check table (with the Project Types of each check); check detail with the rule id (`rule5`) next to the title, Project Types, What Is Checked, Effect on the Project Status, configuration and latest results.
 - **I Import package.json (ADR-007, no mock):** four wizard steps.
@@ -240,7 +242,7 @@ Each screen follows its mock. Left out on purpose because the data is not collec
 - Gridlines use `--sapList_BorderColor`. Axis text uses `--sapContent_LabelColor` at 11px. Never put literal colors in charts.
 - Dots are 3–7px in radius with a 1.5–2px stroke in the surface color, so they separate from lines. The last point of a trend is slightly larger.
 - Every mark that has a value has a `<title>` tooltip: project · date · status · score.
-- Clickable marks use the `.hit` class (pointer cursor, hover outline), have `tabIndex=0`, and handle Enter.
+- Clickable marks use the `.hit` class (pointer cursor, hover outline), have `tabIndex=0`, and handle Enter. Exception: in a donut used as a filter, the legend entries are the buttons (`aria-pressed`), so each segment has one tab stop.
 - Time axes pick tick steps automatically: 7 days, 14 days, monthly or quarterly (`timeTicks`).
 - Empty charts show a muted sentence: "No runs in this period."
 

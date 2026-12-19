@@ -5,7 +5,7 @@ import type { DependencyKind, ImportCandidate } from '../core/packageJson';
 import { estimateApiCost } from '../core/apiCost';
 import { appliesToProjectType } from '../core/projectTypes';
 import type { ProjectType } from '../core/projectTypes';
-import { failedTypeCounts, passRate } from '../core/results';
+import { failedTypeCounts } from '../core/results';
 import type { IndexProject, ProjectSummary, RulesData, RunDetail, RunSummary, TypeCounts, VariantInfo } from '../core/results';
 import type { Status } from '../core/status';
 import type { RuleResult } from '../core/types';
@@ -30,12 +30,39 @@ export function changeOf(result: { id: string; result: boolean }, previous: { re
 /**
  * Counts, per rule, how many runs have a failed result.
  * @param runs latest run of each project
+ * @param scoredOnly leave out rules that are not scored (prio 0)
  * @returns map of rule id to number of failing projects, only failing rules
  */
-export function failureCounts(runs: readonly Pick<RunSummary, 'failed'>[]): Map<string, number> {
+export function failureCounts(runs: readonly Pick<RunSummary, 'failed'>[], scoredOnly = false): Map<string, number> {
   const out = new Map<string, number>();
-  for (const run of runs) for (const f of run.failed) out.set(f.id, (out.get(f.id) ?? 0) + 1);
+  for (const run of runs) for (const f of run.failed) if (!scoredOnly || f.prio !== 0) out.set(f.id, (out.get(f.id) ?? 0) + 1);
   return out;
+}
+
+/** Which projects the card "Score by Project" shows. */
+export type ScoreSelection = 'latest' | 'top' | 'average' | 'worst';
+/** The choices of the card in display order; the first one is the default. */
+export const SCORE_SELECTIONS: readonly ScoreSelection[] = ['latest', 'top', 'average', 'worst'];
+
+/**
+ * Picks the projects with a score for the card "Score by Project".
+ * @param projects projects with their latest result
+ * @param selection `latest`: newest test first; `top`: highest score first; `worst`: lowest score first; `average`:
+ * the projects closest to the average score of all projects, highest first
+ * @param limit most projects to return
+ * @returns projects with their pass rate; projects without a result are left out
+ */
+export function selectScores<P extends Pick<IndexProject, 'name' | 'counts' | 'at'>>(projects: readonly P[], selection: ScoreSelection, limit = 10): { project: P; rate: number }[] {
+  const scored = projects.flatMap((project) => {
+    const rate = project.counts.score;
+    return rate === undefined ? [] : [{ project, rate }];
+  }).sort((a, b) => a.project.name.localeCompare(b.project.name));
+  const highest = (a: { rate: number }, b: { rate: number }): number => b.rate - a.rate;
+  if (selection === 'latest') return scored.sort((a, b) => b.project.at.localeCompare(a.project.at)).slice(0, limit);
+  if (selection === 'top') return scored.sort(highest).slice(0, limit);
+  if (selection === 'worst') return scored.sort((a, b) => a.rate - b.rate).slice(0, limit);
+  const average = scored.reduce((sum, s) => sum + s.rate, 0) / scored.length;
+  return scored.sort((a, b) => Math.abs(a.rate - average) - Math.abs(b.rate - average)).slice(0, limit).sort(highest);
 }
 
 /**
@@ -172,12 +199,12 @@ export function timeTicks(from: number, to: number): { ticks: number[]; format: 
 }
 
 /**
- * Counts failed results per check over several runs.
+ * Counts failed results per scored check over several runs; checks that are not scored are left out.
  * @param runs filtered runs
  * @returns check id to failure count, highest first
  */
 export function failuresInRuns(runs: readonly FlatRun[]): [string, number][] {
-  const counts = failureCounts(runs.map((r) => r.run));
+  const counts = failureCounts(runs.map((r) => r.run), true);
   return [...counts].sort((a, b) => b[1] - a[1] || compareRuleIds(a[0], b[0]));
 }
 
@@ -275,18 +302,54 @@ export function rowTarget(event: Event): string | undefined {
   return (event as CustomEvent<{ row?: { dataset?: DOMStringMap } } | undefined>).detail?.row?.dataset?.to;
 }
 
-/** Filter of the projects table; empty strings mean "all". */
-export interface ProjectFilter { query: string; status: string; type: string; /** Tag; empty for all projects. */ tag?: string }
+/**
+ * Adds a value to a selection, or removes it if it is already selected.
+ * @param selected selected values (not modified)
+ * @param value value to switch
+ */
+export function toggled<T>(selected: readonly T[], value: T): T[] {
+  return selected.includes(value) ? selected.filter((x) => x !== value) : [...selected, value];
+}
 
 /**
- * The projects matching the search text (name, `owner/repo` or a tag), status, project type and tag.
+ * The selection a filter stores, where an empty one means "all": selecting every entry is the same as selecting none,
+ * so that entries added later are included.
+ * @param selected selected ids
+ * @param all ids of all entries; others are dropped
+ */
+export function appliedSelection(selected: readonly string[], all: readonly string[]): string[] {
+  const known = all.filter((id) => selected.includes(id));
+  return known.length === all.length ? [] : known;
+}
+
+/**
+ * SVG path of one donut segment around the center (50, 50), clockwise from the top. It is drawn in two halves, because
+ * a single arc cannot describe a full circle.
+ * @param from start as a share of the circle, 0-1
+ * @param to end as a share of the circle, 0-1
+ * @param radius radius of the ring
+ */
+export function donutArc(from: number, to: number, radius: number): string {
+  const point = (share: number): string => {
+    const angle = 2 * Math.PI * share;
+    return `${(50 + radius * Math.sin(angle)).toFixed(3)} ${(50 - radius * Math.cos(angle)).toFixed(3)}`;
+  };
+  const arc = (end: number): string => `A${radius} ${radius} 0 0 1 ${point(end)}`;
+  return `M${point(from)} ${arc((from + to) / 2)} ${arc(to)}`;
+}
+
+/** Filter of the projects table; empty strings and an empty list mean "all". A project needs one of the statuses. */
+export interface ProjectFilter { query: string; statuses: readonly Status[]; type: string; /** Tag; empty for all projects. */ tag?: string }
+
+/**
+ * The projects matching the search text (name, `owner/repo` or a tag), statuses, project type and tag.
  * @param projects projects to filter (not modified)
  * @param filter filter settings
  */
 export function filterProjects<T extends Pick<IndexProject, 'name' | 'owner' | 'repo' | 'status' | 'type' | 'tags'>>(projects: readonly T[], filter: ProjectFilter): T[] {
   const query = filter.query.toLowerCase();
   return projects.filter(
-    (p) => (!filter.status || p.status === filter.status) && (!filter.type || p.type === filter.type) && (!filter.tag || hasTag(p, filter.tag))
+    (p) => (!filter.statuses.length || filter.statuses.includes(p.status)) && (!filter.type || p.type === filter.type) && (!filter.tag || hasTag(p, filter.tag))
       && `${p.name} ${p.owner}/${p.repo} ${(p.tags ?? []).join(' ')}`.toLowerCase().includes(query),
   );
 }
@@ -358,7 +421,7 @@ export function sortProjects<T extends Pick<IndexProject, 'name' | 'status' | 'c
   const value = (p: T): number => {
     switch (sort.key) {
       case 'status': return TABLE_STATUS_ORDER.indexOf(p.status);
-      case 'score': return passRate(p.counts) ?? -1;
+      case 'score': return p.counts.score ?? -1;
       case 'results': return p.counts.passed;
       case 'last': return p.at ? Date.parse(p.at) : 0;
       default: return 0;
@@ -429,7 +492,7 @@ export interface RunKpis {
  * @param list filtered runs in any order
  */
 export function runKpis(list: readonly FlatRun[]): RunKpis {
-  const scores = list.map((r) => passRate(r.run.counts)).filter((s): s is number => s !== undefined);
+  const scores = list.map((r) => r.run.counts.score).filter((s): s is number => s !== undefined);
   const times = list.map((r) => r.time);
   const passing = list.filter((r) => r.run.status === 'green' || r.run.status === 'blue').length;
   return {

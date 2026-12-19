@@ -12,9 +12,9 @@ import '@ui5/webcomponents/dist/TableHeaderCell.js';
 import '@ui5/webcomponents/dist/Input.js';
 import '@ui5/webcomponents/dist/Select.js';
 import '@ui5/webcomponents/dist/Option.js';
-import { passRate } from '../../core/results';
 import type { IndexData, IndexProject, ProjectSummary } from '../../core/results';
 import { STATUS_ORDER } from '../../core/status';
+import type { Status } from '../../core/status';
 import { aggregateStatus, allTags, hasTag } from '../../core/tags';
 import { PROJECT_TYPES } from '../../core/projectTypes';
 import '@ui5/webcomponents/dist/Button.js';
@@ -39,6 +39,7 @@ import EmptyState from '../components/EmptyState.vue';
 import PageHeader from '../components/PageHeader.vue';
 import ProjectCards from '../components/ProjectCards.vue';
 import StatusBadge from '../components/StatusBadge.vue';
+import StatusLegend from '../components/StatusLegend.vue';
 import TagLinks from '../components/TagLinks.vue';
 import { useRowNavigation } from '../composables/useRowNavigation';
 
@@ -54,7 +55,12 @@ const { canWrite } = useFlavor();
 const adding = ref(false);
 const importing = ref(false);
 const query = ref('');
-const statusFilter = ref('');
+/** Selected in the status donut or the select above the table; empty = all. */
+const statuses = ref<Status[]>([]);
+const onStatus = (e: CustomEvent<{ selectedOption: HTMLElement }>): void => {
+  const value = e.detail.selectedOption.dataset.value;
+  if (value !== 'several') statuses.value = value ? [value as Status] : [];
+};
 const typeFilter = ref('');
 const tagFilter = ref('');
 
@@ -70,6 +76,8 @@ async function load(): Promise<void> {
 onMounted(load);
 watch(dataVersion, load);
 
+/** The built-in variant, whose tolerances the legend names. */
+const tolerance = computed(() => variants.value?.variants.find((v) => v.builtin));
 const testAllBusy = computed(() => activeJob.job?.status === 'running');
 const showApiCost = ref(false);
 
@@ -95,7 +103,7 @@ const tagStatus = computed(() => (tagFilter.value ? aggregateStatus(list.value.f
 const sort = ref(DEFAULT_PROJECT_SORT);
 const rows = computed(() =>
   sortProjects(
-    filterProjects(list.value, { query: query.value, status: statusFilter.value, type: typeFilter.value, tag: tagFilter.value }),
+    filterProjects(list.value, { query: query.value, statuses: statuses.value, type: typeFilter.value, tag: tagFilter.value }),
     sort.value,
   ),
 );
@@ -126,7 +134,8 @@ const arrow = (key: ProjectSortKey): string => (sort.value.key !== key ? '' : so
       </EmptyState>
     </section>
     <template v-else-if="index">
-      <ProjectCards :projects="list" :summaries="projects" :rules="rules" />
+      <StatusLegend v-if="tolerance" :optional="tolerance.optionalTolerance" :informative="tolerance.infoTolerance" :other-variants="variants!.variants.length > 1" />
+      <ProjectCards v-model:statuses="statuses" :projects="list" :summaries="projects" :rules="rules" />
 
       <section class="tbl-wrap">
         <div class="toolbar">
@@ -143,9 +152,10 @@ const arrow = (key: ProjectSortKey): string => (sort.value.key !== key ? '' : so
               <ui5-option data-value="" :selected="tagFilter === ''">{{ t('tags.allTags') }}</ui5-option>
               <ui5-option v-for="tag in tags" :key="tag" :data-value="tag" :selected="tagFilter === tag">{{ tag }}</ui5-option>
             </ui5-select>
-            <ui5-select :accessible-name="t('projects.colStatus')" @change="statusFilter = ($event.detail.selectedOption as HTMLElement).dataset.value ?? ''">
-              <ui5-option data-value="" :selected="statusFilter === ''">{{ t('projects.allStatuses') }}</ui5-option>
-              <ui5-option v-for="s in STATUS_ORDER" :key="s" :data-value="s" :selected="statusFilter === s">{{ t(`status.${s}`) }}</ui5-option>
+            <ui5-select :accessible-name="t('projects.colStatus')" @change="onStatus">
+              <ui5-option data-value="" :selected="!statuses.length">{{ t('projects.allStatuses') }}</ui5-option>
+              <ui5-option v-if="statuses.length > 1" data-value="several" selected>{{ t('projects.severalStatuses', { n: statuses.length }) }}</ui5-option>
+              <ui5-option v-for="s in STATUS_ORDER" :key="s" :data-value="s" :selected="statuses.length === 1 && statuses[0] === s">{{ t(`status.${s}`) }}</ui5-option>
             </ui5-select>
           </div>
         </div>
@@ -175,7 +185,7 @@ const arrow = (key: ProjectSortKey): string => (sort.value.key !== key ? '' : so
             </ui5-table-cell>
             <ui5-table-cell>{{ p.type ? t(`projectType.${p.type}`) : '–' }}</ui5-table-cell>
             <ui5-table-cell><StatusBadge :status="p.status" /></ui5-table-cell>
-            <ui5-table-cell><span class="num">{{ passRate(p.counts) === undefined ? '–' : `${passRate(p.counts)}%` }}</span></ui5-table-cell>
+            <ui5-table-cell><span class="num">{{ p.counts.score === undefined ? '–' : `${p.counts.score}%` }}</span></ui5-table-cell>
             <ui5-table-cell><span class="num">{{ p.counts.passed }} / {{ p.counts.failed }}</span></ui5-table-cell>
             <ui5-table-cell>
               <div v-if="p.at" class="stack">

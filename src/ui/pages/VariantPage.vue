@@ -24,7 +24,6 @@ import '@ui5/webcomponents-icons/dist/delete.js';
 import '@ui5/webcomponents-icons/dist/decline.js';
 import '@ui5/webcomponents-icons/dist/show.js';
 import '@ui5/webcomponents-icons/dist/hide.js';
-import { passRate } from '../../core/results';
 import type { IndexData, ProjectSummary, RulesData, VariantInfo } from '../../core/results';
 import type { Config } from '../../core/types';
 import { estimateApiCost } from '../../core/apiCost';
@@ -113,7 +112,7 @@ const allRuns = computed(() => flattenRuns(projects.value));
 /** Latest run of a project with this variant, as shown in the table of linked projects. */
 const lastRunOf = (projectId: string): { at: string; status: ProjectSummary['runs'][number]['status']; score?: number } | undefined => {
   const r = lastRunOfVariant(allRuns.value, props.id, projectId);
-  return r ? { at: r.run.at, status: r.run.status, score: passRate(r.run.counts) } : undefined;
+  return r ? { at: r.run.at, status: r.run.status, score: r.run.counts.score } : undefined;
 };
 const projectById = (id: string): { id: string; name: string } | undefined => index.value?.projects.find((p) => p.id === id);
 const linkable = computed(() => (index.value?.projects ?? []).filter((p) => !linked.value.includes(p.id)));

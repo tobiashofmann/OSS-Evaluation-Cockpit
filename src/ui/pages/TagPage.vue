@@ -21,13 +21,13 @@ import '@ui5/webcomponents-icons/dist/add.js';
 import '@ui5/webcomponents-icons/dist/play.js';
 import '@ui5/webcomponents-icons/dist/delete.js';
 import '@ui5/webcomponents-icons/dist/decline.js';
-import { passRate } from '../../core/results';
 import type { IndexData, ProjectSummary, RulesData, VariantsData } from '../../core/results';
 import { aggregateStatus, countStatuses, hasTag } from '../../core/tags';
 import { ApiError, api } from '../api';
 import { dataVersion, invalidateData, loadAllProjects, loadIndex, loadRules, loadVariantsData } from '../data';
 import { formatDate } from '../format';
-import { DEFAULT_PROJECT_SORT, sortProjects } from '../logic';
+import type { Status } from '../../core/status';
+import { DEFAULT_PROJECT_SORT, filterProjects, sortProjects } from '../logic';
 import { closeTag } from '../openTabs';
 import { activeJob, testProjects, toast, useFlavor } from '../state';
 import EmptyState from '../components/EmptyState.vue';
@@ -65,7 +65,10 @@ watch(dataVersion, load);
 
 const all = computed(() => index.value?.projects ?? []);
 const members = computed(() => all.value.filter((p) => hasTag(p, props.tag)));
-const rows = computed(() => sortProjects(members.value, DEFAULT_PROJECT_SORT));
+/** Selected in the status donut; empty = all. */
+const statuses = ref<Status[]>([]);
+watch(() => props.tag, () => { statuses.value = []; });
+const rows = computed(() => sortProjects(filterProjects(members.value, { query: '', statuses: statuses.value, type: '' }), DEFAULT_PROJECT_SORT));
 const counts = computed(() => countStatuses(members.value.map((p) => p.status)));
 const status = computed(() => aggregateStatus(members.value.map((p) => p.status)));
 const lastTest = computed(() => members.value.map((p) => p.at).filter(Boolean).sort().at(-1));
@@ -154,7 +157,7 @@ async function removeTag(): Promise<void> {
       <ui5-message-strip v-if="status !== 'none' && counts.none" design="Information" :hide-close-button="true">
         {{ t('tags.notTestedHint', { n: counts.none }) }}
       </ui5-message-strip>
-      <ProjectCards :projects="members" :summaries="summaries" :rules="rules" />
+      <ProjectCards v-model:statuses="statuses" :projects="members" :summaries="summaries" :rules="rules" />
 
       <section class="tbl-wrap">
         <div class="toolbar"><h3>{{ t('projects.table', { n: rows.length }) }}</h3></div>
@@ -176,7 +179,7 @@ async function removeTag(): Promise<void> {
             </ui5-table-cell>
             <ui5-table-cell>{{ p.type ? t(`projectType.${p.type}`) : '–' }}</ui5-table-cell>
             <ui5-table-cell><StatusBadge :status="p.status" /></ui5-table-cell>
-            <ui5-table-cell><span class="num">{{ passRate(p.counts) === undefined ? '–' : `${passRate(p.counts)}%` }}</span></ui5-table-cell>
+            <ui5-table-cell><span class="num">{{ p.counts.score === undefined ? '–' : `${p.counts.score}%` }}</span></ui5-table-cell>
             <ui5-table-cell>
               <div v-if="p.at" class="stack">
                 <span>{{ formatDate(p.at, locale) }}</span>

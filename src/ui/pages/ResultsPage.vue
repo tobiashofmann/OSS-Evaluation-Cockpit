@@ -12,10 +12,12 @@ import '@ui5/webcomponents/dist/SegmentedButton.js';
 import '@ui5/webcomponents/dist/SegmentedButtonItem.js';
 import '@ui5/webcomponents/dist/Select.js';
 import '@ui5/webcomponents/dist/Option.js';
+import '@ui5/webcomponents/dist/Button.js';
+import '@ui5/webcomponents-icons/dist/filter.js';
+import '@ui5/webcomponents-icons/dist/clear-filter.js';
 import '@ui5/webcomponents/dist/MessageStrip.js';
 import '@ui5/webcomponents/dist/BusyIndicator.js';
-import { passRate } from '../../core/results';
-import type { IndexData, ProjectSummary, RulesData, VariantsData } from '../../core/results';
+import type { IndexData, IndexProject, ProjectSummary, RulesData, VariantsData } from '../../core/results';
 import { STATUS_ORDER } from '../../core/status';
 import { PRIO_COLORS, STATUS_COLORS } from '../colors';
 import { ADHOC_VARIANT_ID } from '../../core/variants';
@@ -29,6 +31,7 @@ import EmptyState from '../components/EmptyState.vue';
 import HBars from '../components/HBars.vue';
 import MultiTrend from '../components/MultiTrend.vue';
 import PageHeader from '../components/PageHeader.vue';
+import ProjectFilterDialog from '../components/ProjectFilterDialog.vue';
 import RunTimeline from '../components/RunTimeline.vue';
 import StatusBadge from '../components/StatusBadge.vue';
 import { useRowNavigation } from '../composables/useRowNavigation';
@@ -45,13 +48,17 @@ const period = ref<Period>('90d');
 const customFrom = ref('');
 const customTo = ref('');
 const variant = ref('all');
+/** Ids of the selected projects; empty = all. */
 const selected = ref<string[]>([]);
+const selecting = ref(false);
+const indexProjects = ref<IndexProject[]>([]);
 
 async function load(): Promise<void> {
   try {
     error.value = false;
     const index: IndexData = await loadIndex();
     [projects.value, rules.value] = await Promise.all([loadAllProjects(index), loadRules()]);
+    indexProjects.value = index.projects;
     variants.value = await loadVariantsData().catch(() => undefined);
     loaded.value = true;
   } catch {
@@ -69,7 +76,7 @@ const shownFrom = computed(() => (Number.isFinite(range.value.from) ? range.valu
 const axisFrom = computed(() => (runs.value.length ? Math.min(shownFrom.value, ...runs.value.map((r) => r.time)) : shownFrom.value));
 const axisTo = computed(() => Math.max(range.value.to, ...runs.value.map((r) => r.time)));
 
-const tip = (r: (typeof runs.value)[number]): string => `${r.project.name} · ${formatDate(r.run.at, locale.value, true)} · ${t(`status.${r.run.status}`)} · ${passRate(r.run.counts) ?? '–'}%`;
+const tip = (r: (typeof runs.value)[number]): string => `${r.project.name} · ${formatDate(r.run.at, locale.value, true)} · ${t(`status.${r.run.status}`)} · ${r.run.counts.score ?? '–'}%`;
 const link = (r: (typeof runs.value)[number]): string => `/project/${r.project.id}/run/${r.run.id}`;
 
 const kpis = computed(() => runKpis(runs.value));
@@ -93,7 +100,7 @@ const series = computed(() =>
     return {
       id: row.id, label: row.label, color: `var(--sapChart_OrderedColor_${(i % 12) + 1})`,
       points: runs.value.filter((r) => r.project.id === p.id).flatMap((r) => {
-        const value = passRate(r.run.counts);
+        const value = r.run.counts.score;
         return value === undefined ? [] : [{ t: r.time, value, tip: tip(r), to: link(r) }];
       }),
     };
@@ -120,9 +127,13 @@ const onPeriod = (e: CustomEvent<{ selectedItems: HTMLElement[] }>): void => {
 const onVariant = (e: CustomEvent<{ selectedOption: HTMLElement }>): void => {
   variant.value = e.detail.selectedOption.dataset.value ?? 'all';
 };
-function toggle(id: string): void {
-  selected.value = selected.value.includes(id) ? selected.value.filter((x) => x !== id) : [...selected.value, id];
-}
+/** Text of the project filter: all, the name of a single project, or the number of projects. */
+const projectsLabel = computed(() => {
+  const total = indexProjects.value.length;
+  if (!selected.value.length) return t('results.allProjects', { n: total });
+  const single = selected.value.length === 1 ? indexProjects.value.find((p) => p.id === selected.value[0])?.name : undefined;
+  return single ?? t('results.countOf', { n: selected.value.length, total });
+});
 </script>
 
 <template>
@@ -142,17 +153,16 @@ function toggle(id: string): void {
           <ui5-select :accessible-name="t('results.variant')" @change="onVariant">
             <ui5-option v-for="o in variantOptions" :key="o.id" :data-value="o.id" :selected="variant === o.id">{{ o.name }}</ui5-option>
           </ui5-select>
-        </div>
-        <div class="frow">
-          <span class="l">{{ t('results.projects') }}</span>
-          <div class="chips" role="group" :aria-label="t('results.projects')">
-            <button type="button" class="chip" :class="{ on: selected.length === 0 }" :aria-pressed="selected.length === 0" @click="selected = []">{{ t('common.all') }}</button>
-            <button v-for="p in projects" :key="p.id" type="button" class="chip" :class="{ on: selected.includes(p.id) }" :aria-pressed="selected.includes(p.id)" @click="toggle(p.id)">{{ selected.includes(p.id) ? '✓ ' : '' }}{{ p.name }}</button>
+          <div class="together">
+            <span class="l">{{ t('results.projects') }}</span>
+            <ui5-button icon="filter" :accessible-name="`${t('results.selectProjects')}: ${projectsLabel}`" @click="selecting = true">{{ projectsLabel }}</ui5-button>
+            <ui5-button v-if="selected.length" design="Transparent" icon="clear-filter" :tooltip="t('projects.resetFilter')" :accessible-name="t('projects.resetFilter')" @click="selected = []" />
           </div>
         </div>
       </div>
     </template>
   </PageHeader>
+  <ProjectFilterDialog :open="selecting" :projects="indexProjects" :selected="selected" @close="selecting = false" @apply="selected = $event" />
 
   <main class="content gutter">
     <ui5-message-strip v-if="error" design="Negative" :hide-close-button="true">{{ t('app.loadError') }} <a href="#" @click.prevent="load">{{ t('app.retry') }}</a></ui5-message-strip>
@@ -216,7 +226,7 @@ function toggle(id: string): void {
             <ui5-table-cell>{{ r.project.name }}</ui5-table-cell>
             <ui5-table-cell>{{ vname(r.run.variantName) }}</ui5-table-cell>
             <ui5-table-cell><StatusBadge :status="r.run.status" /></ui5-table-cell>
-            <ui5-table-cell><span class="num">{{ passRate(r.run.counts) ?? '–' }}{{ passRate(r.run.counts) === undefined ? '' : '%' }}</span></ui5-table-cell>
+            <ui5-table-cell><span class="num">{{ r.run.counts.score ?? '–' }}{{ r.run.counts.score === undefined ? '' : '%' }}</span></ui5-table-cell>
             <ui5-table-cell><span class="num">{{ failedByType(r.run).mandatory }} / {{ failedByType(r.run).optional }} / {{ failedByType(r.run).informative }}</span></ui5-table-cell>
           </ui5-table-row>
         </ui5-table>
@@ -228,12 +238,10 @@ function toggle(id: string): void {
 <style scoped>
 .filters { display: flex; flex-direction: column; gap: .75rem; width: 100%; }
 .frow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.together { display: flex; align-items: center; gap: .5rem; min-width: 0; }
 .l { color: var(--sapContent_LabelColor); }
 .date { display: inline-flex; align-items: center; gap: .375rem; }
 .date input { font: inherit; padding: .375rem .5rem; border: 1px solid var(--sapField_BorderColor); border-radius: .25rem; background: var(--sapField_Background); color: var(--sapTextColor); }
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.chip { font: inherit; font-weight: 600; cursor: pointer; padding: .25rem .75rem; border-radius: 1rem; border: 1px solid var(--sapButton_BorderColor); background: var(--sapButton_Background); color: var(--sapButton_TextColor); }
-.chip.on { background: var(--sapButton_Selected_Background); border-color: var(--sapButton_Selected_BorderColor); color: var(--sapButton_Selected_TextColor); }
 .kpi small { font-size: 1rem; color: var(--sapContent_LabelColor); }
 .kpi .red { color: var(--st-red-text); }
 .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; align-items: flex-start; }

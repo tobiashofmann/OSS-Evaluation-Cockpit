@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { ProjectType } from './projectTypes';
 import type { Platform, Prio, RuleReason, RuleResult } from './types';
+import { computeScore } from './status';
 import type { Status } from './status';
 import { DEFAULT_VARIANT_ID } from './variants';
 
@@ -11,6 +12,8 @@ export interface Counts {
   failed: number;
   /** Results that could not be determined (subset of `failed`). */
   errors: number;
+  /** Score in percent (see `computeScore`), stored with a run; missing if nothing was rated. */
+  score?: number;
 }
 
 /** One evaluation run of a project. */
@@ -115,16 +118,6 @@ export interface RuleInfo {
 export interface RulesData {
   generatedAt: string;
   rules: Record<string, RuleInfo>;
-}
-
-/**
- * Pass rate in percent over all results of a run.
- * @param counts counts of a run
- * @returns 0-100, or `undefined` if the run has no results
- */
-export function passRate(counts: Counts): number | undefined {
-  const total = counts.passed + counts.failed;
-  return total === 0 ? undefined : Math.round((counts.passed / total) * 100);
 }
 
 /** Number of enabled rules per type (prio 1 = mandatory, 2 = optional, 3 = informative). */
@@ -236,8 +229,9 @@ export function runIdFor(at: string, variantId: string | undefined, taken: Reado
  * @param id run id
  */
 export function summarize(entry: HistoryEntry, id: string): RunSummary {
+  const score = computeScore(entry.results, entry);
   return {
-    id, at: entry.at, status: entry.status, counts: entry.counts,
+    id, at: entry.at, status: entry.status, counts: { ...entry.counts, ...(score === undefined ? {} : { score }) },
     ...(entry.variantId ? { variantId: entry.variantId } : {}),
     ...(entry.variantName ? { variantName: entry.variantName } : {}),
     ...(entry.infoTolerance !== undefined ? { infoTolerance: entry.infoTolerance } : {}),

@@ -38,6 +38,8 @@ describe('run ids and conversion helpers', () => {
   it('summarizes failed rules and stores slim results', () => {
     const e = entry('2026-01-01T00:00:00Z', { settings: { rule1: { enabled: true } } });
     expect(summarize(e, 'id1')).toMatchObject({ id: 'id1', status: 'red', failed: [{ id: 'rule1', prio: 1 }, { id: 'rule3', prio: 3 }], variantId: 'default' });
+    expect(summarize(e, 'id1').counts.score).toBe(33);
+    expect(summarize({ ...e, results: [] }, 'i').counts).not.toHaveProperty('score');
     expect(summarize({ ...e, error: 'x', variantId: undefined, variantName: undefined, infoTolerance: undefined }, 'i')).toMatchObject({ error: 'x' });
     expect(toDetail(e, 'id1')).toEqual({
       id: 'id1', settings: { rule1: { enabled: true } },

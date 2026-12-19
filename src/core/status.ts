@@ -19,6 +19,28 @@ export interface StatusOptions {
 }
 
 /**
+ * Score in percent: how much of what the status green needs is met. Per type (prio 1, 2, 3) as many checks are needed as
+ * were evaluated, minus the tolerance; failures within the tolerance cost nothing. Rounded down, so 100 means green and
+ * nothing else does. Prio 0 rules are ignored.
+ * @param results rule results of one repository
+ * @param options scoring tolerance
+ * @returns 0-100, or `undefined` if there is no result with a traffic light
+ */
+export function computeScore(results: readonly Pick<RuleResult, 'prio' | 'result'>[], options: StatusOptions = {}): number | undefined {
+  const tolerance = { 1: 0, 2: options.optionalTolerance ?? 0, 3: options.infoTolerance ?? 0 };
+  let needed = 0;
+  let met = 0;
+  for (const prio of [1, 2, 3] as const) {
+    const rated = results.filter((r) => r.prio === prio);
+    const need = Math.max(0, rated.length - tolerance[prio]);
+    needed += need;
+    met += Math.min(need, rated.filter((r) => r.result).length);
+  }
+  if (!results.some((r) => r.prio !== 0)) return undefined;
+  return needed === 0 ? 100 : Math.floor((met / needed) * 100);
+}
+
+/**
  * Derives the overall status from rule results.
  *
  * A failed prio 1 rule gives red. More than `optionalTolerance` failed prio 2 rules give yellow. More than

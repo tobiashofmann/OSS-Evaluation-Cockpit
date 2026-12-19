@@ -18,8 +18,7 @@ import '@ui5/webcomponents/dist/TextArea.js';
 import '@ui5/webcomponents-icons/dist/task.js';
 import '@ui5/webcomponents-icons/dist/edit.js';
 import '@ui5/webcomponents-icons/dist/delete.js';
-import { passRate } from '../../core/results';
-import type { ProjectSummary, RulesData, RunDetail, VariantsData } from '../../core/results';
+import type { Counts, ProjectSummary, RulesData, RunDetail, VariantsData } from '../../core/results';
 import { api } from '../api';
 import { dataVersion, invalidateData, loadIndex, loadNotes, loadProject, loadRules, loadRun, loadVariantsData } from '../data';
 import { renderMarkdown } from '../markdown';
@@ -85,14 +84,14 @@ const latest = computed(() => history.value[0]);
 const busy = computed(() => activeJob.job?.status === 'running');
 const linked = computed(() => (variants.value?.variants ?? []).filter((v) => !v.builtin && v.projects.includes(props.id)));
 const variantName = (v?: string): string => v ?? t('variants.builtin');
-const score = (c: { passed: number; failed: number; errors: number }): string => {
-  const s = passRate(c);
+const score = (c: Counts): string => {
+  const s = c.score;
   return s === undefined ? '–' : `${s}%`;
 };
 
 const points = computed(() =>
   [...history.value].reverse().flatMap((h) => {
-    const value = passRate(h.counts);
+    const value = h.counts.score;
     return value === undefined ? [] : [{ label: formatDate(h.at, locale.value), value, status: h.status, runId: h.id }];
   }),
 );
@@ -154,7 +153,7 @@ async function remove(): Promise<void> {
       </template>
       <template #facts>
         <div><div class="l">{{ t('project.status') }}</div><StatusBadge :status="latest?.status ?? 'none'" large /></div>
-        <div><div class="l">{{ t('project.passRate') }}</div><div class="v-big num">{{ latest ? score(latest.counts) : '–' }}</div></div>
+        <div><div class="l" :title="t('legend.scoreText')">{{ t('project.passRate') }}</div><div class="v-big num">{{ latest ? score(latest.counts) : '–' }}</div></div>
         <div>
           <div class="l">{{ t('project.lastRun') }}</div>
           <div v-if="latest" class="v-big"><router-link :to="`/project/${id}/run/${latest.id}`">{{ formatDate(latest.at, locale) }}</router-link></div>

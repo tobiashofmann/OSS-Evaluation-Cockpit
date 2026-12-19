@@ -101,6 +101,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Needed tokens derived from repos.json; missing-token hint | tests/keychain.test.ts | `neededTokens`, `requireTokens` | Yes |
 | Real `security` returns "not found" (read-only smoke test, macOS only) | tests/keychain.test.ts | `securityRun` | Yes |
 | Storing a token via the real hidden prompt and reading it back with the permission dialog | - | interactive; verify manually on a Mac | No |
+| Score: share of what green needs; 100 exactly for green, tolerated failures cost nothing, prio 0 ignored, stored with each run | tests/variants.test.ts, tests/storage.test.ts | `computeScore`, `summarize` | Yes |
 | Status with informative tolerance (0 default, up to N failures stay green) | tests/variants.test.ts | `computeStatus` | Yes |
 | Status with optional tolerance: up to N optional failures stay green or blue, a mandatory failure stays red (ADR-008) | tests/variants.test.ts | `computeStatus` | Yes |
 | Built-in variant takes its tolerances from `config.scoring` (missing = 0); the default run stores them | tests/variants.test.ts, tests/evaluate-variants.test.ts | `builtinVariantInfo`, `runEvaluation` | Yes |
@@ -211,6 +212,10 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Requests several rules share are sent once per repository; a failed one is tried again | tests/memo.test.ts | `createMemo`, `GitHubProvider`, `GitLabProvider` | Yes |
 | API cost counts shared requests (branches, releases, community profile, README, alerts) once | tests/apiCost.test.ts | `estimateApiCost` | Yes |
 | The config schema in RULES.md equals `config.schema.json` | tests/validate.test.ts | `reference config` | Yes |
+| Status donut as a filter: several statuses at once, combined with the search; segment shapes | tests/ui-logic.test.ts | `toggled`, `filterProjects`, `donutArc` | Yes |
+| Project filter of the results: all selected equals no filter, unknown ids are dropped | tests/ui-logic.test.ts | `appliedSelection` | Yes |
+| Most frequent failures leave out rules that are not scored | tests/ui-logic.test.ts | `failureCounts` | Yes |
+| Projects of the card Score by Project: latest, top, average and worst 10 | tests/ui-logic.test.ts | `selectScores` | Yes |
 | Newest run per variant, dashboard key figures, API cost of the next test | tests/ui-logic.test.ts | `lastRunOfVariant`, `runKpis`, `nextRunApiCost`, `knownVariantIds` | Yes |
 | App state: flavor, toasts, job polling, resuming a running job | tests/ui-state.test.ts | `initFlavor`, `toast`, `startEvaluation`, `startEvaluationAndWait`, `resumeJob`, `dismissJob` | Yes |
 | Project tabs: restored from the session, opened, closed, without storage | tests/ui-open-tabs.test.ts | `openProject`, `closeProject`, `refreshName` | Yes |

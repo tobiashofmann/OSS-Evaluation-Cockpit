@@ -14,7 +14,6 @@ import '@ui5/webcomponents-icons/dist/navigation-left-arrow.js';
 import '@ui5/webcomponents-icons/dist/navigation-right-arrow.js';
 import '@ui5/webcomponents-icons/dist/refresh.js';
 import '@ui5/webcomponents-icons/dist/favorite.js';
-import { passRate } from '../../core/results';
 import type { ProjectSummary, RulesData, RunDetail } from '../../core/results';
 import { ADHOC_VARIANT_ID, DEFAULT_VARIANT_ID } from '../../core/variants';
 import { ApiError, api } from '../api';
@@ -71,8 +70,8 @@ watch([run, previousLine], async ([r, prev]) => {
 }, { immediate: true });
 const results = computed(() => (detail.value ? hydrateResults(detail.value, rules.value?.rules) : []));
 const busy = computed(() => activeJob.job?.status === 'running');
-const score = computed(() => (run.value ? passRate(run.value.counts) : undefined));
-const delta = computed(() => scoreDelta(score.value, previousLine.value ? passRate(previousLine.value.counts) : undefined));
+const score = computed(() => run.value?.counts.score);
+const delta = computed(() => scoreDelta(score.value, previousLine.value?.counts.score));
 const variantId = computed(() => run.value?.variantId ?? DEFAULT_VARIANT_ID);
 const variantLabel = computed(() => run.value?.variantName ?? t('variants.builtin'));
 const isAdHoc = computed(() => variantId.value === ADHOC_VARIANT_ID);
@@ -157,7 +156,7 @@ async function saveAsVariant(v: { name: string; description: string }): Promise<
       <template #facts>
         <div><div class="l">{{ t('project.status') }}</div><StatusBadge :status="run.status" large /></div>
         <div>
-          <div class="l">{{ t('project.passRate') }}</div>
+          <div class="l" :title="t('legend.scoreText')">{{ t('project.passRate') }}</div>
           <div class="v-big num">
             {{ score === undefined ? '–' : `${score}%` }}
             <small v-if="delta !== undefined" :class="delta > 0 ? 'up' : delta < 0 ? 'down' : 'muted'">{{ delta > 0 ? '+' : '' }}{{ delta }} {{ t('run.pts') }}</small>

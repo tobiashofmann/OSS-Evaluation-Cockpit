@@ -9,6 +9,26 @@
   "url": "https://github.com/abapGit/abapGit",
   "runs": [
     {
+      "id": "20261219T164541Z-default",
+      "at": "2026-12-19T16:45:41.440Z",
+      "status": "red",
+      "counts": { "passed": 31, "failed": 8, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule12", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule42", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261219T111143Z-default",
       "at": "2026-12-19T11:11:43.338Z",
       "status": "red",

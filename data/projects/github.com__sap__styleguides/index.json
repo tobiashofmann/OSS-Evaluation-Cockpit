@@ -9,6 +9,23 @@
   "url": "https://github.com/SAP/styleguides",
   "runs": [
     {
+      "id": "20261219T164555Z-default",
+      "at": "2026-12-19T16:45:55.409Z",
+      "status": "green",
+      "counts": { "passed": 19, "failed": 5, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T111157Z-default",
       "at": "2026-12-19T11:11:57.296Z",
       "status": "green",

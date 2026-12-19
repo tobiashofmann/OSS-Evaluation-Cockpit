@@ -10,6 +10,23 @@
   "description": "CDS base database service",
   "runs": [
     {
+      "id": "20261219T165255Z-default",
+      "at": "2026-12-19T16:52:55.792Z",
+      "status": "green",
+      "counts": { "passed": 41, "failed": 5, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261219T111942Z-default",
       "at": "2026-12-19T11:19:42.044Z",
       "status": "green",

@@ -10,6 +10,31 @@
   "description": "SAP BTP feature toggle library enables Node.js applications using the SAP Cloud Application Programming Model to maintain live-updatable feature toggles via Redis.",
   "runs": [
     {
+      "id": "20261219T165628Z-default",
+      "at": "2026-12-19T16:56:28.813Z",
+      "status": "red",
+      "counts": { "passed": 33, "failed": 13, "errors": 1 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T112258Z-default",
       "at": "2026-12-19T11:22:58.796Z",
       "status": "red",

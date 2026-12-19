@@ -10,6 +10,37 @@
   "description": "UI5 library to collect all javascript errors",
   "runs": [
     {
+      "id": "20261219T165153Z-default",
+      "at": "2026-12-19T16:51:53.826Z",
+      "status": "red",
+      "counts": { "passed": 27, "failed": 19, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule17", "prio": 2 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule43", "prio": 2 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule45", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T111840Z-default",
       "at": "2026-12-19T11:18:40.104Z",
       "status": "red",

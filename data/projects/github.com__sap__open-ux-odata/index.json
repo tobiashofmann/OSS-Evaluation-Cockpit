@@ -10,6 +10,27 @@
   "description": "SAP Fiori tools - UI5 middleware for the Fiori elements mock server",
   "runs": [
     {
+      "id": "20261219T164759Z-default",
+      "at": "2026-12-19T16:47:59.429Z",
+      "status": "blue",
+      "counts": { "passed": 34, "failed": 9, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule3", "prio": 3 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261219T111444Z-default",
       "at": "2026-12-19T11:14:44.745Z",
       "status": "blue",

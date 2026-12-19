@@ -10,6 +10,35 @@
   "description": "Core ABAP artifacts",
   "runs": [
     {
+      "id": "20261219T164442Z-default",
+      "at": "2026-12-19T16:44:42.181Z",
+      "status": "red",
+      "counts": { "passed": 23, "failed": 17, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule11", "prio": 2 },
+        { "id": "rule12", "prio": 2 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule42", "prio": 3 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule47", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T111044Z-default",
       "at": "2026-12-19T11:10:44.455Z",
       "status": "red",

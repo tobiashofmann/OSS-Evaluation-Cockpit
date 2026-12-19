@@ -10,6 +10,25 @@
   "description": "Type definitions for main packages of CAP, like `@sap/cds`",
   "runs": [
     {
+      "id": "20261219T165333Z-default",
+      "at": "2026-12-19T16:53:33.914Z",
+      "status": "blue",
+      "counts": { "passed": 36, "failed": 7, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule47", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T112019Z-default",
       "at": "2026-12-19T11:20:19.784Z",
       "status": "blue",

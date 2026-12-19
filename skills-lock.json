@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "action-canvas": {
+      "source": "tobiashofmann/action-canvas",
+      "commit": "261d329344efcac9bc2593288c4d38a6afffabbe",
+      "sourceType": "github",
+      "skillPath": "skills/action-canvas/SKILL.md",
+      "computedHash": "e65683226bf446f64bf2967f9265e0942212d1de4897dc315efcce8eec8cbf5d"
+    },
+    "caveman": {
+      "source": "JuliusBrussee/caveman",
+      "commit": "e74a11ccdb38b98d15c9f9545787c907dd15f0ab",
+      "sourceType": "github",
+      "skillPath": "skills/caveman/SKILL.md",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31"
+    }
+  }
+}

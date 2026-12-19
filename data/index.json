@@ -1,0 +1,1354 @@
+{
+  "generatedAt": "2026-12-19T11:25:32.498Z",
+  "projects": [
+    {
+      "id": "github.com__tobiashofmann__sap-dev-tech-radar",
+      "name": "SAP Development Technology Radar",
+      "type": "guidance",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "tobiashofmann",
+      "repo": "sap-dev-tech-radar",
+      "url": "https://github.com/tobiashofmann/sap-dev-tech-radar",
+      "status": "green",
+      "counts": { "passed": 24, "failed": 1, "errors": 0 },
+      "at": "2026-12-19T11:09:52.111Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "itsfullofstars"
+      ]
+    },
+    {
+      "id": "github.com__tobiashofmann__adt-bundle-builder",
+      "name": "ADT Bundle Builder",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "tobiashofmann",
+      "repo": "adt-bundle-builder",
+      "url": "https://github.com/tobiashofmann/adt-bundle-builder",
+      "description": "Eclipse with ADT bundle builder for SAP developers",
+      "status": "red",
+      "counts": { "passed": 25, "failed": 14, "errors": 0 },
+      "at": "2026-12-19T11:10:03.012Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "itsfullofstars"
+      ]
+    },
+    {
+      "id": "github.com__abaplint__abaplint",
+      "name": "abaplint/abaplint",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "abaplint",
+      "repo": "abaplint",
+      "url": "https://github.com/abaplint/abaplint",
+      "status": "red",
+      "counts": { "passed": 32, "failed": 12, "errors": 0 },
+      "at": "2026-12-19T11:10:14.993Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__abaplint__transpiler",
+      "name": "abaplint/transpiler",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "abaplint",
+      "repo": "transpiler",
+      "url": "https://github.com/abaplint/transpiler",
+      "status": "red",
+      "counts": { "passed": 29, "failed": 15, "errors": 0 },
+      "at": "2026-12-19T11:10:32.126Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__open-abap__open-abap-core",
+      "name": "open-abap/open-abap-core",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "open-abap",
+      "repo": "open-abap-core",
+      "url": "https://github.com/open-abap/open-abap-core",
+      "description": "Core ABAP artifacts",
+      "status": "red",
+      "counts": { "passed": 23, "failed": 17, "errors": 0 },
+      "at": "2026-12-19T11:10:44.455Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__sap-samples__abap-cheat-sheets",
+      "name": "ABAP Cheat Sheets",
+      "type": "guidance",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "SAP-samples",
+      "repo": "abap-cheat-sheets",
+      "url": "https://github.com/SAP-samples/abap-cheat-sheets",
+      "status": "green",
+      "counts": { "passed": 19, "failed": 5, "errors": 0 },
+      "at": "2026-12-19T11:10:55.338Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__sap-samples__cloud-abap-rap",
+      "name": "RAP Generator",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "SAP-samples",
+      "repo": "cloud-abap-rap",
+      "url": "https://github.com/SAP-samples/cloud-abap-rap",
+      "status": "red",
+      "counts": { "passed": 15, "failed": 23, "errors": 0 },
+      "at": "2026-12-19T11:11:07.421Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__brandeis-consulting__abap-prc-tools",
+      "name": "brandeis-consulting/abap-prc-tools",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "brandeis-consulting",
+      "repo": "abap-prc-tools",
+      "url": "https://github.com/brandeis-consulting/abap-prc-tools",
+      "status": "red",
+      "counts": { "passed": 12, "failed": 26, "errors": 0 },
+      "at": "2026-12-19T11:11:19.271Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__sap__project-kernseife",
+      "name": "SAP/project-kernseife",
+      "type": "guidance",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "SAP",
+      "repo": "project-kernseife",
+      "url": "https://github.com/SAP/project-kernseife",
+      "status": "green",
+      "counts": { "passed": 23, "failed": 1, "errors": 0 },
+      "at": "2026-12-19T11:11:31.216Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__abapgit__abapgit",
+      "name": "abapGit/abapGit",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "abapGit",
+      "repo": "abapGit",
+      "url": "https://github.com/abapGit/abapGit",
+      "status": "red",
+      "counts": { "passed": 31, "failed": 8, "errors": 0 },
+      "at": "2026-12-19T11:11:43.338Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__sap__styleguides",
+      "name": "SAP/styleguides",
+      "type": "guidance",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "SAP",
+      "repo": "styleguides",
+      "url": "https://github.com/SAP/styleguides",
+      "status": "green",
+      "counts": { "passed": 19, "failed": 5, "errors": 0 },
+      "at": "2026-12-19T11:11:57.296Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__abap2xlsx__abap2xlsx",
+      "name": "abap2xlsx/abap2xlsx",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "abap2xlsx",
+      "repo": "abap2xlsx",
+      "url": "https://github.com/abap2xlsx/abap2xlsx",
+      "status": "red",
+      "counts": { "passed": 26, "failed": 14, "errors": 0 },
+      "at": "2026-12-19T11:12:09.373Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "id": "github.com__ui5__openui5",
+      "name": "UI5/openui5",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "UI5",
+      "repo": "openui5",
+      "url": "https://github.com/UI5/openui5",
+      "description": "OpenUI5",
+      "status": "yellow",
+      "counts": { "passed": 39, "failed": 7, "errors": 0 },
+      "at": "2026-12-19T11:12:21.187Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5__cli",
+      "name": "UI5/cli",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "UI5",
+      "repo": "cli",
+      "url": "https://github.com/UI5/cli",
+      "status": "yellow",
+      "counts": { "passed": 36, "failed": 7, "errors": 0 },
+      "at": "2026-12-19T11:12:33.400Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5__linter",
+      "name": "UI5/linter",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "UI5",
+      "repo": "linter",
+      "url": "https://github.com/UI5/linter",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0 },
+      "at": "2026-12-19T11:12:45.407Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__ui5-ecosystem-showcase",
+      "name": "ui5-community/ui5-ecosystem-showcase",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "ui5-ecosystem-showcase",
+      "url": "https://github.com/ui5-community/ui5-ecosystem-showcase",
+      "description": "UI5 CLI middleware embedding the CDS server middlewares (CAP)",
+      "status": "yellow",
+      "counts": { "passed": 38, "failed": 5, "errors": 0 },
+      "at": "2026-12-19T11:12:57.399Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__sap__open-ux-tools",
+      "name": "SAP/open-ux-tools",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "SAP",
+      "repo": "open-ux-tools",
+      "url": "https://github.com/SAP/open-ux-tools",
+      "description": "SAP backend proxy middleware",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0 },
+      "at": "2026-12-19T11:13:09.365Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "Fiori"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__wdi5",
+      "name": "ui5-community/wdi5",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "wdi5",
+      "url": "https://github.com/ui5-community/wdi5",
+      "description": "WebdriverIO plugin for testing UI5 browser-based apps",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 9, "errors": 0 },
+      "at": "2026-12-19T11:14:09.538Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5__mcp-server",
+      "name": "UI5/mcp-server",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "UI5",
+      "repo": "mcp-server",
+      "url": "https://github.com/UI5/mcp-server",
+      "description": "MCP server for SAPUI5/OpenUI5 development",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0 },
+      "at": "2026-12-19T11:14:20.672Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__generator-easy-ui5",
+      "name": "ui5-community/generator-easy-ui5",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "generator-easy-ui5",
+      "url": "https://github.com/ui5-community/generator-easy-ui5",
+      "description": "Generator for UI5-based project",
+      "status": "red",
+      "counts": { "passed": 35, "failed": 8, "errors": 0 },
+      "at": "2026-12-19T11:14:32.736Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__sap__open-ux-odata",
+      "name": "SAP/open-ux-odata",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "SAP",
+      "repo": "open-ux-odata",
+      "url": "https://github.com/SAP/open-ux-odata",
+      "description": "SAP Fiori tools - UI5 middleware for the Fiori elements mock server",
+      "status": "blue",
+      "counts": { "passed": 34, "failed": 9, "errors": 0 },
+      "at": "2026-12-19T11:14:44.745Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "Fiori"
+      ]
+    },
+    {
+      "id": "github.com__odata2ts__odata2ts",
+      "name": "odata2ts/odata2ts",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "odata2ts",
+      "repo": "odata2ts",
+      "url": "https://github.com/odata2ts/odata2ts",
+      "description": "Flexible generator to produce various TypeScript artefacts (from simple model interfaces to complete odata clients) from OData metadata files",
+      "status": "red",
+      "counts": { "passed": 32, "failed": 11, "errors": 0 },
+      "at": "2026-12-19T11:14:56.669Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5",
+        "general"
+      ]
+    },
+    {
+      "id": "github.com__arnaudbuchholz__ui5-test-runner",
+      "name": "ArnaudBuchholz/ui5-test-runner",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ArnaudBuchholz",
+      "repo": "ui5-test-runner",
+      "url": "https://github.com/ArnaudBuchholz/ui5-test-runner",
+      "description": "Standalone test runner for UI5",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 10, "errors": 0 },
+      "at": "2026-12-19T11:15:08.782Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__spreadsheetimporter__ui5-cc-spreadsheetimporter",
+      "name": "spreadsheetimporter/ui5-cc-spreadsheetimporter",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "spreadsheetimporter",
+      "repo": "ui5-cc-spreadsheetimporter",
+      "url": "https://github.com/spreadsheetimporter/ui5-cc-spreadsheetimporter",
+      "description": "A UI5 Module to integrate a Spreadsheet Upload for Fiori Element Apps.",
+      "status": "red",
+      "counts": { "passed": 33, "failed": 13, "errors": 0 },
+      "at": "2026-12-19T11:15:25.313Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__iljapostnovs__ui5plugin-linter",
+      "name": "iljapostnovs/ui5plugin-linter",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "iljapostnovs",
+      "repo": "ui5plugin-linter",
+      "url": "https://github.com/iljapostnovs/ui5plugin-linter",
+      "description": "UI5 Class linter",
+      "status": "red",
+      "counts": { "passed": 19, "failed": 24, "errors": 0 },
+      "at": "2026-12-19T11:15:36.101Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__ui5-deployer",
+      "name": "mauriciolauffer/ui5-deployer",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "ui5-deployer",
+      "url": "https://github.com/mauriciolauffer/ui5-deployer",
+      "description": "UI5 Deployer",
+      "status": "red",
+      "counts": { "passed": 24, "failed": 20, "errors": 0 },
+      "at": "2026-12-19T11:15:48.065Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__openui5-validator",
+      "name": "mauriciolauffer/openui5-validator",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-validator",
+      "url": "https://github.com/mauriciolauffer/openui5-validator",
+      "description": "An OpenUI5 library to validate fields",
+      "status": "red",
+      "counts": { "passed": 32, "failed": 15, "errors": 0 },
+      "at": "2026-12-19T11:16:00.068Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__ui5-cc-md",
+      "name": "ui5-community/ui5-cc-md",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "ui5-cc-md",
+      "url": "https://github.com/ui5-community/ui5-cc-md",
+      "description": "UI5 custom (notepad) control rendering markdown into html on-the-fly",
+      "status": "red",
+      "counts": { "passed": 16, "failed": 30, "errors": 0 },
+      "at": "2026-12-19T11:16:12.048Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__wdio-qunit-service",
+      "name": "mauriciolauffer/wdio-qunit-service",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "wdio-qunit-service",
+      "url": "https://github.com/mauriciolauffer/wdio-qunit-service",
+      "description": "WebdriverIO service for running QUnit browser-based tests and dynamically converting them to wdio test suites.",
+      "status": "red",
+      "counts": { "passed": 29, "failed": 15, "errors": 0 },
+      "at": "2026-12-19T11:16:24.105Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__openui5-tour",
+      "name": "mauriciolauffer/openui5-tour",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-tour",
+      "url": "https://github.com/mauriciolauffer/openui5-tour",
+      "description": "An OpenUI5 library to give a guided tour through your UI5 webapp.",
+      "status": "red",
+      "counts": { "passed": 29, "failed": 18, "errors": 0 },
+      "at": "2026-12-19T11:16:36.037Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__openui5-smart-mockserver",
+      "name": "mauriciolauffer/openui5-smart-mockserver",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-smart-mockserver",
+      "url": "https://github.com/mauriciolauffer/openui5-smart-mockserver",
+      "description": "An extended version of UI5 MockServer which generates meaningful mock data.",
+      "status": "red",
+      "counts": { "passed": 28, "failed": 16, "errors": 0 },
+      "at": "2026-12-19T11:16:48.036Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__lemaiwo__ui5-middleware-route-proxy",
+      "name": "lemaiwo/ui5-middleware-route-proxy",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "lemaiwo",
+      "repo": "ui5-middleware-route-proxy",
+      "url": "https://github.com/lemaiwo/ui5-middleware-route-proxy",
+      "description": "UI5tooling middleware route proxy",
+      "status": "red",
+      "counts": { "passed": 15, "failed": 28, "errors": 0 },
+      "at": "2026-12-19T11:17:00.061Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5__cli-extensions",
+      "name": "UI5/cli-extensions",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "UI5",
+      "repo": "cli-extensions",
+      "url": "https://github.com/UI5/cli-extensions",
+      "description": "UI5 CLI middleware to instrument code coverage with Istanbul",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0 },
+      "at": "2026-12-19T11:17:12.056Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__sap__ui5-language-assistant",
+      "name": "SAP/ui5-language-assistant",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "SAP",
+      "repo": "ui5-language-assistant",
+      "url": "https://github.com/SAP/ui5-language-assistant",
+      "description": "Language Support For SAPUI5",
+      "status": "red",
+      "counts": { "passed": 26, "failed": 12, "errors": 0 },
+      "at": "2026-12-19T11:17:26.200Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__openui5-model-json-crud",
+      "name": "mauriciolauffer/openui5-model-json-crud",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-model-json-crud",
+      "url": "https://github.com/mauriciolauffer/openui5-model-json-crud",
+      "description": "An OpenUI5 library which extends JSONModel to support CRUD (Create, Read, Update, Delete) operations.",
+      "status": "red",
+      "counts": { "passed": 32, "failed": 15, "errors": 0 },
+      "at": "2026-12-19T11:17:38.183Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__iljapostnovs__vscodeui5plugin",
+      "name": "iljapostnovs/VSCodeUI5Plugin",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "iljapostnovs",
+      "repo": "VSCodeUI5Plugin",
+      "url": "https://github.com/iljapostnovs/VSCodeUI5Plugin",
+      "description": "Extension for working with UI5 projects",
+      "status": "red",
+      "counts": { "passed": 16, "failed": 22, "errors": 0 },
+      "at": "2026-12-19T11:17:50.264Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__generator-ui5-project",
+      "name": "ui5-community/generator-ui5-project",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "generator-ui5-project",
+      "url": "https://github.com/ui5-community/generator-ui5-project",
+      "description": "(Sub-)generator for a project UI5 project",
+      "status": "red",
+      "counts": { "passed": 21, "failed": 17, "errors": 0 },
+      "at": "2026-12-19T11:18:02.145Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__iljapostnovs__ui5plugin-parser",
+      "name": "iljapostnovs/ui5plugin-parser",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "iljapostnovs",
+      "repo": "ui5plugin-parser",
+      "url": "https://github.com/iljapostnovs/ui5plugin-parser",
+      "description": "UI5 Class parser",
+      "status": "red",
+      "counts": { "passed": 19, "failed": 24, "errors": 0 },
+      "at": "2026-12-19T11:18:14.074Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__generator-ui5-ts-app",
+      "name": "ui5-community/generator-ui5-ts-app",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "generator-ui5-ts-app",
+      "url": "https://github.com/ui5-community/generator-ui5-ts-app",
+      "description": "Yeoman-based (sub-)generator for a basic UI5 application based on TypeScript",
+      "status": "red",
+      "counts": { "passed": 20, "failed": 18, "errors": 0 },
+      "at": "2026-12-19T11:18:28.075Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__openui5-error-collector",
+      "name": "mauriciolauffer/openui5-error-collector",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-error-collector",
+      "url": "https://github.com/mauriciolauffer/openui5-error-collector",
+      "description": "UI5 library to collect all javascript errors",
+      "status": "red",
+      "counts": { "passed": 27, "failed": 19, "errors": 0 },
+      "at": "2026-12-19T11:18:40.104Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__mauriciolauffer__openui5-password",
+      "name": "mauriciolauffer/openui5-password",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-password",
+      "url": "https://github.com/mauriciolauffer/openui5-password",
+      "description": "An OpenUI5 Control which checks password strength and validates it against predefined rules",
+      "status": "red",
+      "counts": { "passed": 30, "failed": 17, "errors": 0 },
+      "at": "2026-12-19T11:18:51.997Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__create-wdi5",
+      "name": "ui5-community/create-wdi5",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "create-wdi5",
+      "url": "https://github.com/ui5-community/create-wdi5",
+      "description": "a quick bootstrap for using wdi5 (wdio-ui5-service)",
+      "status": "red",
+      "counts": { "passed": 17, "failed": 26, "errors": 0 },
+      "at": "2026-12-19T11:19:04.095Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__marianfoo__ui5-cc-pdfviewer",
+      "name": "marianfoo/ui5-cc-pdfviewer",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "marianfoo",
+      "repo": "ui5-cc-pdfviewer",
+      "url": "https://github.com/marianfoo/ui5-cc-pdfviewer",
+      "description": "A library with a PDF control that will show a PDF based on a base64 data uri",
+      "status": "red",
+      "counts": { "passed": 18, "failed": 28, "errors": 0 },
+      "at": "2026-12-19T11:19:16.074Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__ui5-community__generator-ui5-library",
+      "name": "ui5-community/generator-ui5-library",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "ui5-community",
+      "repo": "generator-ui5-library",
+      "url": "https://github.com/ui5-community/generator-ui5-library",
+      "description": "Yeoman-based (sub-)generator for a basic UI5 library",
+      "status": "red",
+      "counts": { "passed": 17, "failed": 21, "errors": 0 },
+      "at": "2026-12-19T11:19:30.210Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__cap-js__cds-dbs",
+      "name": "cap-js/cds-dbs",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js",
+      "repo": "cds-dbs",
+      "url": "https://github.com/cap-js/cds-dbs",
+      "description": "CDS base database service",
+      "status": "green",
+      "counts": { "passed": 41, "failed": 5, "errors": 0 },
+      "at": "2026-12-19T11:19:42.044Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js__cds-typer",
+      "name": "cap-js/cds-typer",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js",
+      "repo": "cds-typer",
+      "url": "https://github.com/cap-js/cds-typer",
+      "description": "Generates .ts files for a CDS model to receive code completion in VS Code",
+      "status": "green",
+      "counts": { "passed": 38, "failed": 5, "errors": 0 },
+      "at": "2026-12-19T11:19:54.166Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js__change-tracking",
+      "name": "cap-js/change-tracking",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js",
+      "repo": "change-tracking",
+      "url": "https://github.com/cap-js/change-tracking",
+      "description": "CDS plugin providing out-of-the box support for automatic capturing, storing, and viewing of the change records of modeled entities.",
+      "status": "green",
+      "counts": { "passed": 40, "failed": 6, "errors": 0 },
+      "at": "2026-12-19T11:20:06.172Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js__cds-types",
+      "name": "cap-js/cds-types",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js",
+      "repo": "cds-types",
+      "url": "https://github.com/cap-js/cds-types",
+      "description": "Type definitions for main packages of CAP, like `@sap/cds`",
+      "status": "blue",
+      "counts": { "passed": 36, "failed": 7, "errors": 0 },
+      "at": "2026-12-19T11:20:19.784Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__gavdilabs__cap-mcp-plugin",
+      "name": "gavdilabs/cap-mcp-plugin",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "gavdilabs",
+      "repo": "cap-mcp-plugin",
+      "url": "https://github.com/gavdilabs/cap-mcp-plugin",
+      "description": "MCP Plugin for CAP",
+      "status": "red",
+      "counts": { "passed": 39, "failed": 7, "errors": 0 },
+      "at": "2026-12-19T11:20:30.890Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js-community__odata-v2-adapter",
+      "name": "cap-js-community/odata-v2-adapter",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js-community",
+      "repo": "odata-v2-adapter",
+      "url": "https://github.com/cap-js-community/odata-v2-adapter",
+      "description": "OData V2 adapter for CDS",
+      "status": "red",
+      "counts": { "passed": 36, "failed": 10, "errors": 0 },
+      "at": "2026-12-19T11:20:42.796Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__geert-janklaps__cds-launchpad-plugin",
+      "name": "geert-janklaps/cds-launchpad-plugin",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "geert-janklaps",
+      "repo": "cds-launchpad-plugin",
+      "url": "https://github.com/geert-janklaps/cds-launchpad-plugin",
+      "description": "Launchpad Plugin for demo / development / testing SAP CAP-based projects",
+      "status": "red",
+      "counts": { "passed": 25, "failed": 18, "errors": 0 },
+      "at": "2026-12-19T11:20:54.800Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__mikezaschka__cds-caching",
+      "name": "mikezaschka/cds-caching",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mikezaschka",
+      "repo": "cds-caching",
+      "url": "https://github.com/mikezaschka/cds-caching",
+      "description": "A caching plugin for SAP CAP applications",
+      "status": "red",
+      "counts": { "passed": 30, "failed": 16, "errors": 0 },
+      "at": "2026-12-19T11:21:06.802Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js__audit-logging",
+      "name": "cap-js/audit-logging",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js",
+      "repo": "audit-logging",
+      "url": "https://github.com/cap-js/audit-logging",
+      "description": "CDS plugin providing integration to the SAP Audit Log service as well as out-of-the-box personal data-related audit logging based on annotations.",
+      "status": "blue",
+      "counts": { "passed": 35, "failed": 11, "errors": 0 },
+      "at": "2026-12-19T11:21:18.856Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js__notifications",
+      "name": "cap-js/notifications",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js",
+      "repo": "notifications",
+      "url": "https://github.com/cap-js/notifications",
+      "description": "CDS plugin providing support for business notifications in SAP Build WorkZone.",
+      "status": "red",
+      "counts": { "passed": 37, "failed": 9, "errors": 0 },
+      "at": "2026-12-19T11:21:32.892Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js-community__event-queue",
+      "name": "cap-js-community/event-queue",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js-community",
+      "repo": "event-queue",
+      "url": "https://github.com/cap-js-community/event-queue",
+      "description": "An event queue that enables secure transactional processing of asynchronous and periodic events, featuring instant event processing with Redis Pub/Sub and load distribution across all application instances.",
+      "status": "blue",
+      "counts": { "passed": 36, "failed": 10, "errors": 0 },
+      "at": "2026-12-19T11:21:44.866Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js-community__websocket",
+      "name": "cap-js-community/websocket",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js-community",
+      "repo": "websocket",
+      "url": "https://github.com/cap-js-community/websocket",
+      "description": "WebSocket adapter for CDS",
+      "status": "red",
+      "counts": { "passed": 36, "failed": 10, "errors": 0 },
+      "at": "2026-12-19T11:21:56.839Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__mrbandler__cds-routing-handlers",
+      "name": "mrbandler/cds-routing-handlers",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mrbandler",
+      "repo": "cds-routing-handlers",
+      "url": "https://github.com/mrbandler/cds-routing-handlers",
+      "description": "Package to route and implement CDS handlers via a class based approach in Typescript.",
+      "status": "red",
+      "counts": { "passed": 18, "failed": 29, "errors": 0 },
+      "at": "2026-12-19T11:22:08.788Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js-community__mtx-tool",
+      "name": "cap-js-community/mtx-tool",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js-community",
+      "repo": "mtx-tool",
+      "url": "https://github.com/cap-js-community/mtx-tool",
+      "description": "Multitenancy and Extensibility Tool is a cli to reduce operational overhead for multitenant Cloud Foundry applications",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 9, "errors": 0 },
+      "at": "2026-12-19T11:22:20.704Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__mikezaschka__cds-kafka",
+      "name": "mikezaschka/cds-kafka",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mikezaschka",
+      "repo": "cds-kafka",
+      "url": "https://github.com/mikezaschka/cds-kafka",
+      "description": "Kafka messaging adapter for the SAP Cloud Application Programming Model",
+      "status": "red",
+      "counts": { "passed": 18, "failed": 28, "errors": 0 },
+      "at": "2026-12-19T11:22:34.834Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__abdulbasitg__cds-numberrange-plugin",
+      "name": "abdulbasitg/cds-numberrange-plugin",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "abdulbasitg",
+      "repo": "cds-numberrange-plugin",
+      "url": "https://github.com/abdulbasitg/cds-numberrange-plugin",
+      "description": "CDS plugin for easy implementation of number range fields.",
+      "status": "red",
+      "counts": { "passed": 19, "failed": 27, "errors": 0 },
+      "at": "2026-12-19T11:22:46.694Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__cap-js-community__feature-toggle-library",
+      "name": "cap-js-community/feature-toggle-library",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "cap-js-community",
+      "repo": "feature-toggle-library",
+      "url": "https://github.com/cap-js-community/feature-toggle-library",
+      "description": "SAP BTP feature toggle library enables Node.js applications using the SAP Cloud Application Programming Model to maintain live-updatable feature toggles via Redis.",
+      "status": "red",
+      "counts": { "passed": 33, "failed": 13, "errors": 0 },
+      "at": "2026-12-19T11:22:58.796Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__mertsap__capval",
+      "name": "MertSAP/CAPVAL",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "MertSAP",
+      "repo": "CAPVAL",
+      "url": "https://github.com/MertSAP/CAPVAL",
+      "description": "SAP CAP Validation Plugin",
+      "status": "red",
+      "counts": { "passed": 26, "failed": 20, "errors": 0 },
+      "at": "2026-12-19T11:23:10.861Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__mikezaschka__cds-data",
+      "name": "mikezaschka/cds-data",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "mikezaschka",
+      "repo": "cds-data",
+      "url": "https://github.com/mikezaschka/cds-data",
+      "description": "A data federation plugin for SAP CAP applications supporting delegation, caching, and replication strategies via declarative CDS annotations.",
+      "status": "red",
+      "counts": { "passed": 27, "failed": 19, "errors": 0 },
+      "at": "2026-12-19T11:23:22.674Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__sapmentors__cds-azure-ad",
+      "name": "sapmentors/cds-azure-ad",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "sapmentors",
+      "repo": "cds-azure-ad",
+      "url": "https://github.com/sapmentors/cds-azure-ad",
+      "description": "Azure AD and Azure AD B2C Custom-Defined Authentication for SAP CDS (CAP)",
+      "status": "red",
+      "counts": { "passed": 23, "failed": 24, "errors": 0 },
+      "at": "2026-12-19T11:23:36.790Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "id": "github.com__ui5__webcomponents",
+      "name": "UI5/webcomponents",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "UI5",
+      "repo": "webcomponents",
+      "url": "https://github.com/UI5/webcomponents",
+      "status": "blue",
+      "counts": { "passed": 40, "failed": 6, "errors": 0 },
+      "at": "2026-12-19T11:23:48.727Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "id": "github.com__vuejs__core",
+      "name": "vuejs/core",
+      "type": "component",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "vuejs",
+      "repo": "core",
+      "url": "https://github.com/vuejs/core",
+      "status": "red",
+      "counts": { "passed": 40, "failed": 7, "errors": 0 },
+      "at": "2026-12-19T11:24:00.838Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "id": "github.com__eslint__eslint",
+      "name": "eslint/eslint",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "eslint",
+      "repo": "eslint",
+      "url": "https://github.com/eslint/eslint",
+      "status": "green",
+      "counts": { "passed": 41, "failed": 3, "errors": 0 },
+      "at": "2026-12-19T11:24:19.581Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "id": "github.com__microsoft__typescript",
+      "name": "microsoft/TypeScript",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "microsoft",
+      "repo": "TypeScript",
+      "url": "https://github.com/microsoft/TypeScript",
+      "status": "blue",
+      "counts": { "passed": 39, "failed": 5, "errors": 0 },
+      "at": "2026-12-19T11:24:30.413Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "id": "github.com__typestrong__typedoc",
+      "name": "TypeStrong/TypeDoc",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "TypeStrong",
+      "repo": "TypeDoc",
+      "url": "https://github.com/TypeStrong/TypeDoc",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 10, "errors": 0 },
+      "at": "2026-12-19T11:24:42.409Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "id": "github.com__vitejs__vite",
+      "name": "vitejs/vite",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "vitejs",
+      "repo": "vite",
+      "url": "https://github.com/vitejs/vite",
+      "status": "green",
+      "counts": { "passed": 41, "failed": 3, "errors": 0 },
+      "at": "2026-12-19T11:24:54.507Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "id": "github.com__vitejs__vite-plugin-vue",
+      "name": "vitejs/vite-plugin-vue",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "vitejs",
+      "repo": "vite-plugin-vue",
+      "url": "https://github.com/vitejs/vite-plugin-vue",
+      "status": "yellow",
+      "counts": { "passed": 34, "failed": 9, "errors": 0 },
+      "at": "2026-12-19T11:25:06.490Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "id": "github.com__vitest-dev__vitest",
+      "name": "vitest-dev/vitest",
+      "type": "tooling",
+      "platform": "github",
+      "host": "github.com",
+      "owner": "vitest-dev",
+      "repo": "vitest",
+      "url": "https://github.com/vitest-dev/vitest",
+      "status": "green",
+      "counts": { "passed": 42, "failed": 1, "errors": 0 },
+      "at": "2026-12-19T11:25:18.439Z",
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "tags": [
+        "general"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Variant: config/variants/<id>.json",
+  "type": "object",
+  "required": [
+    "name"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "infoTolerance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 0,
+      "description": "Informative rules allowed to fail for status green."
+    },
+    "optionalTolerance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 0,
+      "description": "Optional rules allowed to fail for status green or blue."
+    },
+    "rules": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "config": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "uniqueItems": true,
+      "default": [],
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9._-]+(__[a-z0-9._-]+)+$"
+      },
+      "description": "Ids of linked projects (host__owner__repo)."
+    }
+  }
+}

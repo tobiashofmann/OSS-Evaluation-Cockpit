@@ -1,0 +1,58 @@
+# Copyright 2026 Tobias Hofmann
+# SPDX-License-Identifier: Apache-2.0
+name: CI
+
+on:
+  # Every push to another branch than main is checked here; a push to main is checked once, by the deployment.
+  push:
+    branches-ignore: [main]
+  # Only runs for pull requests from a fork (see the job condition); branches of this repository are checked on push.
+  pull_request:
+  # The deployment runs these checks first (deploy.yml).
+  workflow_call:
+    inputs:
+      ref:
+        description: Branch or commit to check; empty means the commit that started the run
+        type: string
+        default: ''
+    outputs:
+      sha:
+        description: The commit that was checked
+        value: ${{ jobs.verify.outputs.sha }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: reports/junit.xml
+      - run: npm run build
+      # Fails for dead links in the documentation.
+      - run: npm run docs:build
+      - run: npm run sbom
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: reports/sbom/

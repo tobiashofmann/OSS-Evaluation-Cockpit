@@ -1,0 +1,25 @@
+# ADR-017: Code that runs npm packages has no write access
+
+- Status: accepted
+- Date: 2026-11-27
+
+## Context
+The `evaluate` job of `.github/workflows/evaluate.yml` ran `npm ci`, every rule and every plugin rule (`pluginRules`) with `contents: write`. `actions/checkout` left that token in `.git/config`, and without the secret `EVAL_GITHUB_TOKEN` the same write token was passed to the rules as `token`. One compromised npm package or plugin rule could therefore push code to `main`, and the deployment that follows would publish it.
+
+## Decision
+- The workflow has two jobs. `evaluate` has `contents: read`, checks out without stored credentials (`persist-credentials: false`), runs the rules and uploads `data/` as an artifact.
+- `commit` has `contents: write` and runs no npm code: it replaces `data/` with the artifact, commits and pushes. Files that the evaluation removed (old runs) are removed in the commit as well.
+- `commit` accepts only regular `.json` and `.md` files in the artifact. Any other file, or a link, fails the job, so the evaluation cannot add a page or script to the published site.
+- `deploy` runs after `commit` (ADR-015).
+
+- The deployment follows the same idea: `build` runs the npm code and can only read, `deploy` publishes the finished artifact and runs no npm code.
+
+## Options considered
+- **Keep one job, only set `persist-credentials: false`.** Smaller change, but the job token still has write access and reaches the rules as `token` when `EVAL_GITHUB_TOKEN` is missing.
+- **Push with a separate deploy key.** Removes the write token from the job, but needs a key to manage and still runs npm code next to it.
+- **Two jobs with an artifact (chosen).** The code that reads untrusted data from other repositories and the code that can write never share a job.
+
+## Consequences
+- Code that runs during the evaluation can no longer push to the repository. Through the artifact it can only change result data, in JSON or Markdown, which the app shows as text or escaped Markdown.
+- Limits that remain: the `evaluate` job still holds `EVAL_GITHUB_TOKEN` and `EVAL_GITLAB_TOKEN`, so a compromised dependency could read and send them out (keep their scopes read-only). A compromised build dependency could still put changed content into the published site, but it gets no token that can publish. Pinning actions to commit SHAs is a separate step.
+- A run uploads one short-lived artifact (kept for one day).

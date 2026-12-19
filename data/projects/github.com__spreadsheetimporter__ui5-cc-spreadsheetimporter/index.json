@@ -1,0 +1,38 @@
+{
+  "id": "github.com__spreadsheetimporter__ui5-cc-spreadsheetimporter",
+  "name": "spreadsheetimporter/ui5-cc-spreadsheetimporter",
+  "type": "component",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "spreadsheetimporter",
+  "repo": "ui5-cc-spreadsheetimporter",
+  "url": "https://github.com/spreadsheetimporter/ui5-cc-spreadsheetimporter",
+  "description": "A UI5 Module to integrate a Spreadsheet Upload for Fiori Element Apps.",
+  "runs": [
+    {
+      "id": "20261219T111525Z-default",
+      "at": "2026-12-19T11:15:25.313Z",
+      "status": "red",
+      "counts": { "passed": 33, "failed": 13, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    }
+  ]
+}

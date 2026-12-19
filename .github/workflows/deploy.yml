@@ -1,0 +1,81 @@
+# Copyright 2026 Tobias Hofmann
+# SPDX-License-Identifier: Apache-2.0
+name: Deploy to GitHub Pages
+
+on:
+  # Every push to main is checked and published, once (ADR-015).
+  push:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Lint, tests with coverage and build must pass; otherwise nothing is deployed.
+  verify:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+    with:
+      # The tip of the branch, so a call from evaluate.yml includes the result commit made in the same run.
+      ref: ${{ github.ref }}
+
+  # Runs npm code (dependencies, tests, Allure, VitePress), so it must not be able to publish (ADR-017).
+  build:
+    needs: verify
+    # Also a manual or scheduled run on another branch never publishes. The checks must still pass.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Exactly the commit that passed the checks, even if the branch moved on in the meantime.
+          ref: ${{ needs.verify.outputs.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm run build
+      - run: npm run docs:build
+        env:
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+      # The trend charts of the Allure report need the history that the last deployment published.
+      - name: Previous Allure history
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir -p reports/site
+          curl -fsSL --max-time 60 "$BASE_URL/reports/allure-history.jsonl" -o reports/site/allure-history.jsonl \
+            || echo "No Allure history yet, starting a new one"
+      - run: npm run reports
+      - run: npm run site:assemble
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

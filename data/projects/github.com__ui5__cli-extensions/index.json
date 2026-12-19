@@ -1,0 +1,31 @@
+{
+  "id": "github.com__ui5__cli-extensions",
+  "name": "UI5/cli-extensions",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "UI5",
+  "repo": "cli-extensions",
+  "url": "https://github.com/UI5/cli-extensions",
+  "description": "UI5 CLI middleware to instrument code coverage with Istanbul",
+  "runs": [
+    {
+      "id": "20261219T111712Z-default",
+      "at": "2026-12-19T11:17:12.056Z",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    }
+  ]
+}

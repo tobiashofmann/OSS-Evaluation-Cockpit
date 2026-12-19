@@ -1,0 +1,35 @@
+{
+  "id": "github.com__cap-js-community__websocket",
+  "name": "cap-js-community/websocket",
+  "type": "component",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "cap-js-community",
+  "repo": "websocket",
+  "url": "https://github.com/cap-js-community/websocket",
+  "description": "WebSocket adapter for CDS",
+  "runs": [
+    {
+      "id": "20261219T112156Z-default",
+      "at": "2026-12-19T11:21:56.839Z",
+      "status": "red",
+      "counts": { "passed": 36, "failed": 10, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    }
+  ]
+}

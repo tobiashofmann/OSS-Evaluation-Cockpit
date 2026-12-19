@@ -1,0 +1,47 @@
+{
+  "id": "github.com__iljapostnovs__vscodeui5plugin",
+  "name": "iljapostnovs/VSCodeUI5Plugin",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "iljapostnovs",
+  "repo": "VSCodeUI5Plugin",
+  "url": "https://github.com/iljapostnovs/VSCodeUI5Plugin",
+  "description": "Extension for working with UI5 projects",
+  "runs": [
+    {
+      "id": "20261219T111750Z-default",
+      "at": "2026-12-19T11:17:50.264Z",
+      "status": "red",
+      "counts": { "passed": 16, "failed": 22, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule47", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    }
+  ]
+}

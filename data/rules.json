@@ -1,0 +1,588 @@
+{
+  "generatedAt": "2026-12-19T11:25:32.498Z",
+  "rules": {
+    "rule1": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Number of branches",
+      "description": "The project has more than one branch (for example production and development).",
+      "config": {
+        "ignoreBranchPatterns": [
+          "dependabot/*",
+          "renovate/*"
+        ],
+        "min": 2
+      }
+    },
+    "rule2": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Number of protected branches",
+      "description": "At least one branch is protected.",
+      "config": {
+        "branchPatterns": [
+          "*"
+        ],
+        "minProtectedBranches": 1
+      }
+    },
+    "rule3": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Share of open issues",
+      "description": "Recently active issues get closed instead of staying open.",
+      "config": {
+        "excludePullRequests": true,
+        "onIssuesDisabled": "pass",
+        "onNoIssues": "pass",
+        "days": 365,
+        "maxOpenPercentage": 50
+      }
+    },
+    "rule4": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 2,
+      "title": "Number of contributors",
+      "description": "The project has a minimum number of contributors (community size, bus factor).",
+      "config": { "excludeBots": true, "min": 5 }
+    },
+    "rule5": {
+      "enabled": true,
+      "projectTypes": [
+        "component"
+      ],
+      "prio": 1,
+      "title": "License",
+      "description": "The project uses an allowed license (allow list).",
+      "config": {
+        "licenses": [
+          "MIT",
+          "Apache-2.0"
+        ]
+      }
+    },
+    "rule6": {
+      "enabled": true,
+      "prio": 3,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "title": "Wiki has content",
+      "description": "If the project has an enabled wiki, the wiki has at least one page.",
+      "config": { "requireContent": true, "available": true, "onDisabled": "pass" }
+    },
+    "rule7": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Forks",
+      "description": "The project was forked often enough (adoption).",
+      "config": { "min": 10 }
+    },
+    "rule8": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Stars",
+      "description": "The project has enough stars (popularity).",
+      "config": { "min": 20 }
+    },
+    "rule9": {
+      "enabled": false,
+      "prio": 3,
+      "title": "Watching",
+      "description": "The project has enough watchers (GitHub only).",
+      "config": { "min": 20 },
+      "platforms": [
+        "github"
+      ]
+    },
+    "rule10": {
+      "enabled": true,
+      "prio": 1,
+      "title": "Project is not archived nor disabled",
+      "description": "The project is active: neither archived nor disabled.",
+      "config": { "requirePublic": false, "archived": false, "disabled": false }
+    },
+    "rule11": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Readme available",
+      "description": "The project has a sufficiently long README.",
+      "config": { "minLength": 1000 }
+    },
+    "rule12": {
+      "enabled": true,
+      "prio": 2,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "title": "Releases available",
+      "description": "The project publishes releases.",
+      "config": { "includePrereleases": false, "min": 1 }
+    },
+    "rule13": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Community health",
+      "description": "The project meets common community standards (health score and required files).",
+      "config": {
+        "code_of_conduct": false,
+        "contributing": true,
+        "issue_template": false,
+        "pull_request_template": false,
+        "license": true,
+        "readme": true,
+        "min_health_percentage": 60
+      }
+    },
+    "rule14": {
+      "enabled": true,
+      "prio": 1,
+      "title": "Main branch is protected",
+      "description": "The default branch is protected by branch protection.",
+      "config": {
+        "acceptRulesets": true,
+        "minRequiredApprovals": 0,
+        "disallowForcePushes": false,
+        "disallowDeletions": false
+      }
+    },
+    "rule15": {
+      "enabled": true,
+      "prio": 1,
+      "title": "Project age",
+      "description": "The project is mature and at least a minimum number of days old.",
+      "config": { "min_days_old": 180 }
+    },
+    "rule16": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Last update",
+      "description": "The project is maintained: the last activity is recent.",
+      "config": { "dateField": "lastCodeActivity", "last_updated_days": 365 }
+    },
+    "rule17": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 2,
+      "title": "NPM downloads",
+      "description": "The npm package is used enough.",
+      "config": {
+        "last-year": true,
+        "last-month": false,
+        "last-week": false,
+        "verifyRepositoryLink": true,
+        "onMissingPackage": "skip",
+        "downloads": 1000
+      }
+    },
+    "rule18": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 1,
+      "title": "Check for security",
+      "description": "The project has a security policy.",
+      "config": {
+        "searchPaths": [
+          "",
+          ".github",
+          ".gitlab",
+          "docs"
+        ],
+        "requireNonEmpty": true,
+        "includeOrgDefaults": true,
+        "filename": "SECURITY.md"
+      }
+    },
+    "rule19": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Website available",
+      "description": "The project names a website (homepage or Pages) and it is reachable.",
+      "config": {
+        "requireWebsite": true,
+        "sources": [
+          "homepage",
+          "pages"
+        ],
+        "timeoutMs": 10000,
+        "maxRedirects": 5
+      }
+    },
+    "rule20": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 2,
+      "title": "CI workflow",
+      "description": "The project has a CI pipeline and it succeeds.",
+      "config": { "runsToCheck": 6, "minSuccessRate": 60, "maxRunAgeDays": 90 }
+    },
+    "rule21": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 2,
+      "title": "PR/MR checked by CI",
+      "description": "Pull and merge requests are checked automatically and the checks pass.",
+      "config": { "prsToCheck": 5, "days": 180, "minPassedPercentage": 60, "onNoPullRequests": "fail" }
+    },
+    "rule22": {
+      "enabled": true,
+      "prio": 0,
+      "title": "Security alerts active",
+      "description": "Vulnerability and secret monitoring is enabled (needs admin rights or a license tier).",
+      "config": {
+        "checks": [
+          "dependencyAlerts",
+          "secretScanning"
+        ],
+        "mode": "any"
+      }
+    },
+    "rule23": {
+      "enabled": true,
+      "prio": 0,
+      "title": "Project board assigned",
+      "description": "A project board is assigned to the project.",
+      "config": { "min": 1, "includeClosed": false }
+    },
+    "rule24": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Community score green",
+      "description": "The community score is complete: all community standards are met.",
+      "config": { "min_health_percentage": 100 }
+    },
+    "rule25": {
+      "enabled": true,
+      "prio": 3,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "title": "Issue template",
+      "description": "At least one issue template exists.",
+      "config": { "minTemplates": 1, "includeOrgDefaults": true }
+    },
+    "rule26": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Old issues handled",
+      "description": "Old issues (older than 18 months) are still being handled.",
+      "config": { "olderThanMonths": 18, "activityDays": 180, "minHandledPercentage": 50, "onNoOldIssues": "pass" }
+    },
+    "rule27": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 0,
+      "title": "No critical vulnerabilities",
+      "description": "There are no unresolved critical vulnerabilities (CVSS 9.0 and higher) in the latest release.",
+      "config": {
+        "sources": [
+          "osv",
+          "alerts"
+        ],
+        "maxCritical": 0
+      }
+    },
+    "rule28": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 0,
+      "title": "High vulnerabilities",
+      "description": "There are only a few unresolved high vulnerabilities (CVSS 7.0 to 8.9).",
+      "config": {
+        "sources": [
+          "osv",
+          "alerts"
+        ],
+        "maxHigh": 3
+      }
+    },
+    "rule29": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 1,
+      "title": "Active maintainers",
+      "description": "Enough people with merge rights are active, so there is no single point of failure.",
+      "config": { "min": 2, "activityDays": 180, "excludeBots": true }
+    },
+    "rule30": {
+      "enabled": true,
+      "prio": 2,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "title": "OpenSSF Scorecard",
+      "description": "The aggregated OpenSSF Scorecard score reaches the threshold.",
+      "config": { "minScore": 5, "onNoScore": "skip" }
+    },
+    "rule31": {
+      "enabled": true,
+      "prio": 2,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "title": "Release cadence",
+      "description": "The project publishes releases regularly.",
+      "config": { "windowDays": 365, "minReleases": 2, "includePrereleases": false, "includeNpmVersions": true }
+    },
+    "rule32": {
+      "enabled": true,
+      "prio": 2,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "title": "Issue response time",
+      "description": "New issues get a quick first response from a maintainer.",
+      "config": {
+        "issuesToCheck": 20,
+        "days": 365,
+        "graceDays": 14,
+        "responseDays": 7,
+        "minRespondedPercentage": 70,
+        "onNoIssues": "pass",
+        "excludeTeam": true
+      }
+    },
+    "rule33": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 2,
+      "title": "Dependency freshness",
+      "description": "Most direct dependencies allow the current major version.",
+      "config": {
+        "ecosystem": "npm",
+        "minCurrentPercentage": 80,
+        "maxDependencies": 100,
+        "includeDevDependencies": false,
+        "onMissingPackage": "skip"
+      }
+    },
+    "rule34": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Code of conduct",
+      "description": "The project has a code of conduct.",
+      "config": {
+        "searchPaths": [
+          "",
+          ".github",
+          ".gitlab",
+          "docs"
+        ],
+        "requireNonEmpty": true,
+        "includeOrgDefaults": true,
+        "filename": "CODE_OF_CONDUCT.md"
+      }
+    },
+    "rule35": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Contribution guide",
+      "description": "A CONTRIBUTING file explains how to contribute.",
+      "config": {
+        "searchPaths": [
+          "",
+          ".github",
+          ".gitlab",
+          "docs"
+        ],
+        "requireNonEmpty": true,
+        "includeOrgDefaults": true,
+        "filename": "CONTRIBUTING.md"
+      }
+    },
+    "rule36": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 3,
+      "title": "Private vulnerability reporting",
+      "description": "Vulnerabilities can be reported privately through the Security tab of the repository (GitHub only).",
+      "config": {},
+      "platforms": [
+        "github"
+      ]
+    },
+    "rule37": {
+      "enabled": true,
+      "prio": 3,
+      "title": "Issue closure rate",
+      "description": "Most issues opened in the last year are closed.",
+      "config": { "days": 365, "minClosedPercentage": 60, "onNoIssues": "pass" }
+    },
+    "rule38": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Default branch activity",
+      "description": "The default branch received a recent commit.",
+      "config": { "last_commit_days": 90, "excludeBots": false }
+    },
+    "rule39": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 1,
+      "title": "Security checks configured",
+      "description": "Automatic security checks are set up (dependency updates, code scanning).",
+      "config": {
+        "checks": [
+          "dependencyUpdates",
+          "codeScanning"
+        ],
+        "mode": "any"
+      }
+    },
+    "rule40": {
+      "enabled": true,
+      "prio": 1,
+      "title": "README has content",
+      "description": "The project has a README with at least some text.",
+      "config": { "minLength": 10 }
+    },
+    "rule41": {
+      "enabled": true,
+      "prio": 1,
+      "title": "License present",
+      "description": "The project states a license that the platform recognizes.",
+      "config": {
+        "acceptLicenseFiles": true,
+        "filenames": [
+          "LICENSE",
+          "LICENSE.md",
+          "LICENSE.txt",
+          "COPYING"
+        ]
+      }
+    },
+    "rule42": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 3,
+      "title": "Changelog",
+      "description": "Changes are documented in a changelog or in the release notes.",
+      "config": {
+        "acceptReleaseNotes": true,
+        "searchPaths": [
+          "",
+          "docs"
+        ],
+        "filenames": [
+          "CHANGELOG.md",
+          "CHANGES.md",
+          "HISTORY.md"
+        ]
+      }
+    },
+    "rule43": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 2,
+      "title": "Package maintained",
+      "description": "The npm package is not deprecated and its latest version is recent.",
+      "config": { "maxAgeDays": 730, "onMissingPackage": "skip" }
+    },
+    "rule44": {
+      "enabled": true,
+      "projectTypes": [
+        "component",
+        "tooling"
+      ],
+      "prio": 2,
+      "title": "Bus factor",
+      "description": "Not almost all commits come from a single person.",
+      "config": { "maxTopSharePercentage": 80, "excludeBots": true }
+    },
+    "rule45": {
+      "enabled": true,
+      "projectTypes": [
+        "component"
+      ],
+      "prio": 2,
+      "title": "Owned by an organization",
+      "description": "The project belongs to an organization or group, not to a personal account.",
+      "config": {}
+    },
+    "rule46": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Not a fork",
+      "description": "The project is an original repository, not a fork.",
+      "config": {}
+    },
+    "rule47": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Documentation",
+      "description": "The project has documentation: a docs folder or a website.",
+      "config": {
+        "docsPaths": [
+          "docs",
+          "doc",
+          "documentation"
+        ],
+        "acceptWebsite": true,
+        "guidanceReadmeMinLength": 2000
+      }
+    },
+    "rule48": {
+      "enabled": true,
+      "projectTypes": [
+        "component"
+      ],
+      "prio": 2,
+      "title": "npm license matches",
+      "description": "The license of the npm package is the license of the repository.",
+      "config": { "onMissingPackage": "skip" }
+    },
+    "rule49": {
+      "enabled": true,
+      "prio": 2,
+      "title": "Merged feature branches",
+      "description": "Changes reach the project through branches that are merged as pull or merge requests, not counting bots.",
+      "config": { "days": 365, "min": 5, "excludeBots": true }
+    }
+  }
+}

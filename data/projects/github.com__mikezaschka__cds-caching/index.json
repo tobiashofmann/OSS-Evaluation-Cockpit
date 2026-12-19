@@ -1,0 +1,41 @@
+{
+  "id": "github.com__mikezaschka__cds-caching",
+  "name": "mikezaschka/cds-caching",
+  "type": "component",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "mikezaschka",
+  "repo": "cds-caching",
+  "url": "https://github.com/mikezaschka/cds-caching",
+  "description": "A caching plugin for SAP CAP applications",
+  "runs": [
+    {
+      "id": "20261219T112106Z-default",
+      "at": "2026-12-19T11:21:06.802Z",
+      "status": "red",
+      "counts": { "passed": 30, "failed": 16, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule2", "prio": 2 },
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule14", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule45", "prio": 2 }
+      ]
+    }
+  ]
+}

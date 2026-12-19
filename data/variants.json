@@ -1,0 +1,357 @@
+{
+  "generatedAt": "2026-12-19T11:25:32.498Z",
+  "variants": [
+    {
+      "id": "default",
+      "name": "All Checks (Defaults)",
+      "builtin": true,
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "counts": { "mandatory": 9, "optional": 22, "informative": 13 },
+      "projects": [],
+      "rules": {
+        "rule1": {
+          "enabled": true,
+          "config": {
+            "ignoreBranchPatterns": [
+              "dependabot/*",
+              "renovate/*"
+            ],
+            "min": 2
+          }
+        },
+        "rule2": {
+          "enabled": true,
+          "config": {
+            "branchPatterns": [
+              "*"
+            ],
+            "minProtectedBranches": 1
+          }
+        },
+        "rule3": {
+          "enabled": true,
+          "config": {
+            "excludePullRequests": true,
+            "onIssuesDisabled": "pass",
+            "onNoIssues": "pass",
+            "days": 365,
+            "maxOpenPercentage": 50
+          }
+        },
+        "rule4": {
+          "enabled": true,
+          "config": { "excludeBots": true, "min": 5 }
+        },
+        "rule5": {
+          "enabled": true,
+          "config": {
+            "licenses": [
+              "MIT",
+              "Apache-2.0"
+            ]
+          }
+        },
+        "rule6": {
+          "enabled": true,
+          "config": { "requireContent": true, "available": true, "onDisabled": "pass" }
+        },
+        "rule7": {
+          "enabled": true,
+          "config": { "min": 10 }
+        },
+        "rule8": {
+          "enabled": true,
+          "config": { "min": 20 }
+        },
+        "rule9": {
+          "enabled": false,
+          "config": { "min": 20 }
+        },
+        "rule10": {
+          "enabled": true,
+          "config": { "requirePublic": false, "archived": false, "disabled": false }
+        },
+        "rule11": {
+          "enabled": true,
+          "config": { "minLength": 1000 }
+        },
+        "rule12": {
+          "enabled": true,
+          "config": { "includePrereleases": false, "min": 1 }
+        },
+        "rule13": {
+          "enabled": true,
+          "config": {
+            "code_of_conduct": false,
+            "contributing": true,
+            "issue_template": false,
+            "pull_request_template": false,
+            "license": true,
+            "readme": true,
+            "min_health_percentage": 60
+          }
+        },
+        "rule14": {
+          "enabled": true,
+          "config": {
+            "acceptRulesets": true,
+            "minRequiredApprovals": 0,
+            "disallowForcePushes": false,
+            "disallowDeletions": false
+          }
+        },
+        "rule15": {
+          "enabled": true,
+          "config": { "min_days_old": 180 }
+        },
+        "rule16": {
+          "enabled": true,
+          "config": { "dateField": "lastCodeActivity", "last_updated_days": 365 }
+        },
+        "rule17": {
+          "enabled": true,
+          "config": {
+            "last-year": true,
+            "last-month": false,
+            "last-week": false,
+            "verifyRepositoryLink": true,
+            "onMissingPackage": "skip",
+            "downloads": 1000
+          }
+        },
+        "rule18": {
+          "enabled": true,
+          "config": {
+            "searchPaths": [
+              "",
+              ".github",
+              ".gitlab",
+              "docs"
+            ],
+            "requireNonEmpty": true,
+            "includeOrgDefaults": true,
+            "filename": "SECURITY.md"
+          }
+        },
+        "rule19": {
+          "enabled": true,
+          "config": {
+            "requireWebsite": true,
+            "sources": [
+              "homepage",
+              "pages"
+            ],
+            "timeoutMs": 10000,
+            "maxRedirects": 5
+          }
+        },
+        "rule20": {
+          "enabled": true,
+          "config": { "runsToCheck": 6, "minSuccessRate": 60, "maxRunAgeDays": 90 }
+        },
+        "rule21": {
+          "enabled": true,
+          "config": { "prsToCheck": 5, "days": 180, "minPassedPercentage": 60, "onNoPullRequests": "fail" }
+        },
+        "rule22": {
+          "enabled": true,
+          "config": {
+            "checks": [
+              "dependencyAlerts",
+              "secretScanning"
+            ],
+            "mode": "any"
+          }
+        },
+        "rule23": {
+          "enabled": true,
+          "config": { "min": 1, "includeClosed": false }
+        },
+        "rule24": {
+          "enabled": true,
+          "config": { "min_health_percentage": 100 }
+        },
+        "rule25": {
+          "enabled": true,
+          "config": { "minTemplates": 1, "includeOrgDefaults": true }
+        },
+        "rule26": {
+          "enabled": true,
+          "config": { "olderThanMonths": 18, "activityDays": 180, "minHandledPercentage": 50, "onNoOldIssues": "pass" }
+        },
+        "rule27": {
+          "enabled": true,
+          "config": {
+            "sources": [
+              "osv",
+              "alerts"
+            ],
+            "maxCritical": 0
+          }
+        },
+        "rule28": {
+          "enabled": true,
+          "config": {
+            "sources": [
+              "osv",
+              "alerts"
+            ],
+            "maxHigh": 3
+          }
+        },
+        "rule29": {
+          "enabled": true,
+          "config": { "min": 2, "activityDays": 180, "excludeBots": true }
+        },
+        "rule30": {
+          "enabled": true,
+          "config": { "minScore": 5, "onNoScore": "skip" }
+        },
+        "rule31": {
+          "enabled": true,
+          "config": { "windowDays": 365, "minReleases": 2, "includePrereleases": false, "includeNpmVersions": true }
+        },
+        "rule32": {
+          "enabled": true,
+          "config": {
+            "issuesToCheck": 20,
+            "days": 365,
+            "graceDays": 14,
+            "responseDays": 7,
+            "minRespondedPercentage": 70,
+            "onNoIssues": "pass",
+            "excludeTeam": true
+          }
+        },
+        "rule33": {
+          "enabled": true,
+          "config": {
+            "ecosystem": "npm",
+            "minCurrentPercentage": 80,
+            "maxDependencies": 100,
+            "includeDevDependencies": false,
+            "onMissingPackage": "skip"
+          }
+        },
+        "rule34": {
+          "enabled": true,
+          "config": {
+            "searchPaths": [
+              "",
+              ".github",
+              ".gitlab",
+              "docs"
+            ],
+            "requireNonEmpty": true,
+            "includeOrgDefaults": true,
+            "filename": "CODE_OF_CONDUCT.md"
+          }
+        },
+        "rule35": {
+          "enabled": true,
+          "config": {
+            "searchPaths": [
+              "",
+              ".github",
+              ".gitlab",
+              "docs"
+            ],
+            "requireNonEmpty": true,
+            "includeOrgDefaults": true,
+            "filename": "CONTRIBUTING.md"
+          }
+        },
+        "rule36": {
+          "enabled": true,
+          "config": {}
+        },
+        "rule37": {
+          "enabled": true,
+          "config": { "days": 365, "minClosedPercentage": 60, "onNoIssues": "pass" }
+        },
+        "rule38": {
+          "enabled": true,
+          "config": { "last_commit_days": 90, "excludeBots": false }
+        },
+        "rule39": {
+          "enabled": true,
+          "config": {
+            "checks": [
+              "dependencyUpdates",
+              "codeScanning"
+            ],
+            "mode": "any"
+          }
+        },
+        "rule40": {
+          "enabled": true,
+          "config": { "minLength": 10 }
+        },
+        "rule41": {
+          "enabled": true,
+          "config": {
+            "acceptLicenseFiles": true,
+            "filenames": [
+              "LICENSE",
+              "LICENSE.md",
+              "LICENSE.txt",
+              "COPYING"
+            ]
+          }
+        },
+        "rule42": {
+          "enabled": true,
+          "config": {
+            "acceptReleaseNotes": true,
+            "searchPaths": [
+              "",
+              "docs"
+            ],
+            "filenames": [
+              "CHANGELOG.md",
+              "CHANGES.md",
+              "HISTORY.md"
+            ]
+          }
+        },
+        "rule43": {
+          "enabled": true,
+          "config": { "maxAgeDays": 730, "onMissingPackage": "skip" }
+        },
+        "rule44": {
+          "enabled": true,
+          "config": { "maxTopSharePercentage": 80, "excludeBots": true }
+        },
+        "rule45": {
+          "enabled": true,
+          "config": {}
+        },
+        "rule46": {
+          "enabled": true,
+          "config": {}
+        },
+        "rule47": {
+          "enabled": true,
+          "config": {
+            "docsPaths": [
+              "docs",
+              "doc",
+              "documentation"
+            ],
+            "acceptWebsite": true,
+            "guidanceReadmeMinLength": 2000
+          }
+        },
+        "rule48": {
+          "enabled": true,
+          "config": { "onMissingPackage": "skip" }
+        },
+        "rule49": {
+          "enabled": true,
+          "config": { "days": 365, "min": 5, "excludeBots": true }
+        }
+      }
+    }
+  ]
+}

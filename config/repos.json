@@ -1,0 +1,764 @@
+{
+  "$schema": "./repos.schema.json",
+  "repos": [
+    {
+      "name": "SAP Development Technology Radar",
+      "type": "guidance",
+      "platform": "github",
+      "owner": "tobiashofmann",
+      "repo": "sap-dev-tech-radar",
+      "tags": [
+        "itsfullofstars"
+      ]
+    },
+    {
+      "name": "ADT Bundle Builder",
+      "type": "tooling",
+      "owner": "tobiashofmann",
+      "repo": "adt-bundle-builder",
+      "description": "Eclipse with ADT bundle builder for SAP developers",
+      "tags": [
+        "itsfullofstars"
+      ]
+    },
+    {
+      "name": "abaplint/abaplint",
+      "type": "tooling",
+      "owner": "abaplint",
+      "repo": "abaplint",
+      "npmPackage": "@abaplint/cli",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "abaplint/transpiler",
+      "type": "tooling",
+      "owner": "abaplint",
+      "repo": "transpiler",
+      "npmPackage": "@abaplint/transpiler-cli",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "open-abap/open-abap-core",
+      "type": "component",
+      "owner": "open-abap",
+      "repo": "open-abap-core",
+      "description": "Core ABAP artifacts",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "ABAP Cheat Sheets",
+      "type": "guidance",
+      "owner": "SAP-samples",
+      "repo": "abap-cheat-sheets",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "RAP Generator",
+      "type": "tooling",
+      "owner": "SAP-samples",
+      "repo": "cloud-abap-rap",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "brandeis-consulting/abap-prc-tools",
+      "type": "tooling",
+      "owner": "brandeis-consulting",
+      "repo": "abap-prc-tools",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "SAP/project-kernseife",
+      "type": "guidance",
+      "owner": "SAP",
+      "repo": "project-kernseife",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "abapGit/abapGit",
+      "type": "tooling",
+      "owner": "abapGit",
+      "repo": "abapGit",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "SAP/styleguides",
+      "type": "guidance",
+      "owner": "SAP",
+      "repo": "styleguides",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "abap2xlsx/abap2xlsx",
+      "type": "component",
+      "owner": "abap2xlsx",
+      "repo": "abap2xlsx",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
+      "name": "UI5/openui5",
+      "type": "component",
+      "owner": "UI5",
+      "repo": "openui5",
+      "npmPackage": "@openui5/sap.ui.core",
+      "description": "OpenUI5",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "UI5/cli",
+      "type": "tooling",
+      "owner": "UI5",
+      "repo": "cli",
+      "npmPackage": "@ui5/cli",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "UI5/linter",
+      "type": "tooling",
+      "owner": "UI5",
+      "repo": "linter",
+      "npmPackage": "@ui5/linter",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "ui5-community/ui5-ecosystem-showcase",
+      "type": "tooling",
+      "owner": "ui5-community",
+      "repo": "ui5-ecosystem-showcase",
+      "npmPackage": "ui5-task-zipper",
+      "description": "UI5 CLI middleware embedding the CDS server middlewares (CAP)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "SAP/open-ux-tools",
+      "type": "tooling",
+      "owner": "SAP",
+      "repo": "open-ux-tools",
+      "npmPackage": "@sap-ux/fiori-mcp-server",
+      "description": "SAP backend proxy middleware",
+      "tags": [
+        "Fiori"
+      ]
+    },
+    {
+      "name": "ui5-community/wdi5",
+      "type": "tooling",
+      "owner": "ui5-community",
+      "repo": "wdi5",
+      "npmPackage": "wdio-ui5-service",
+      "description": "WebdriverIO plugin for testing UI5 browser-based apps",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "UI5/mcp-server",
+      "type": "tooling",
+      "owner": "UI5",
+      "repo": "mcp-server",
+      "npmPackage": "@ui5/mcp-server",
+      "description": "MCP server for SAPUI5/OpenUI5 development",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "ui5-community/generator-easy-ui5",
+      "type": "tooling",
+      "owner": "ui5-community",
+      "repo": "generator-easy-ui5",
+      "npmPackage": "generator-easy-ui5",
+      "description": "Generator for UI5-based project",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "SAP/open-ux-odata",
+      "type": "tooling",
+      "owner": "SAP",
+      "repo": "open-ux-odata",
+      "npmPackage": "@sap-ux/ui5-middleware-fe-mockserver",
+      "description": "SAP Fiori tools - UI5 middleware for the Fiori elements mock server",
+      "tags": [
+        "Fiori"
+      ]
+    },
+    {
+      "name": "odata2ts/odata2ts",
+      "type": "tooling",
+      "owner": "odata2ts",
+      "repo": "odata2ts",
+      "npmPackage": "@odata2ts/odata2ts",
+      "description": "Flexible generator to produce various TypeScript artefacts (from simple model interfaces to complete odata clients) from OData metadata files",
+      "tags": [
+        "ui5",
+        "general"
+      ]
+    },
+    {
+      "name": "ArnaudBuchholz/ui5-test-runner",
+      "type": "tooling",
+      "owner": "ArnaudBuchholz",
+      "repo": "ui5-test-runner",
+      "npmPackage": "ui5-test-runner",
+      "description": "Standalone test runner for UI5",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "spreadsheetimporter/ui5-cc-spreadsheetimporter",
+      "type": "component",
+      "owner": "spreadsheetimporter",
+      "repo": "ui5-cc-spreadsheetimporter",
+      "npmPackage": "ui5-cc-spreadsheetimporter",
+      "description": "A UI5 Module to integrate a Spreadsheet Upload for Fiori Element Apps.",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "iljapostnovs/ui5plugin-linter",
+      "type": "tooling",
+      "owner": "iljapostnovs",
+      "repo": "ui5plugin-linter",
+      "npmPackage": "ui5plugin-linter",
+      "description": "UI5 Class linter",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/ui5-deployer",
+      "type": "tooling",
+      "owner": "mauriciolauffer",
+      "repo": "ui5-deployer",
+      "npmPackage": "ui5-deployer",
+      "description": "UI5 Deployer",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/openui5-validator",
+      "type": "component",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-validator",
+      "npmPackage": "openui5-validator",
+      "description": "An OpenUI5 library to validate fields",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "ui5-community/ui5-cc-md",
+      "type": "component",
+      "owner": "ui5-community",
+      "repo": "ui5-cc-md",
+      "npmPackage": "ui5-cc-md",
+      "description": "UI5 custom (notepad) control rendering markdown into html on-the-fly",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/wdio-qunit-service",
+      "type": "tooling",
+      "owner": "mauriciolauffer",
+      "repo": "wdio-qunit-service",
+      "npmPackage": "wdio-qunit-service",
+      "description": "WebdriverIO service for running QUnit browser-based tests and dynamically converting them to wdio test suites.",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/openui5-tour",
+      "type": "component",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-tour",
+      "npmPackage": "openui5-tour",
+      "description": "An OpenUI5 library to give a guided tour through your UI5 webapp.",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/openui5-smart-mockserver",
+      "type": "tooling",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-smart-mockserver",
+      "npmPackage": "openui5-smart-mockserver",
+      "description": "An extended version of UI5 MockServer which generates meaningful mock data.",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "lemaiwo/ui5-middleware-route-proxy",
+      "type": "tooling",
+      "owner": "lemaiwo",
+      "repo": "ui5-middleware-route-proxy",
+      "npmPackage": "ui5-middleware-route-proxy",
+      "description": "UI5tooling middleware route proxy",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "UI5/cli-extensions",
+      "type": "tooling",
+      "owner": "UI5",
+      "repo": "cli-extensions",
+      "npmPackage": "@ui5/middleware-code-coverage",
+      "description": "UI5 CLI middleware to instrument code coverage with Istanbul",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "SAP/ui5-language-assistant",
+      "type": "tooling",
+      "owner": "SAP",
+      "repo": "ui5-language-assistant",
+      "description": "Language Support For SAPUI5",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/openui5-model-json-crud",
+      "type": "component",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-model-json-crud",
+      "npmPackage": "openui5-model-json-crud",
+      "description": "An OpenUI5 library which extends JSONModel to support CRUD (Create, Read, Update, Delete) operations.",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "iljapostnovs/VSCodeUI5Plugin",
+      "type": "tooling",
+      "owner": "iljapostnovs",
+      "repo": "VSCodeUI5Plugin",
+      "description": "Extension for working with UI5 projects",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "ui5-community/generator-ui5-project",
+      "type": "tooling",
+      "owner": "ui5-community",
+      "repo": "generator-ui5-project",
+      "description": "(Sub-)generator for a project UI5 project",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "iljapostnovs/ui5plugin-parser",
+      "type": "tooling",
+      "owner": "iljapostnovs",
+      "repo": "ui5plugin-parser",
+      "npmPackage": "ui5plugin-parser",
+      "description": "UI5 Class parser",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "ui5-community/generator-ui5-ts-app",
+      "type": "tooling",
+      "owner": "ui5-community",
+      "repo": "generator-ui5-ts-app",
+      "description": "Yeoman-based (sub-)generator for a basic UI5 application based on TypeScript",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/openui5-error-collector",
+      "type": "component",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-error-collector",
+      "npmPackage": "openui5-error-collector",
+      "description": "UI5 library to collect all javascript errors",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "mauriciolauffer/openui5-password",
+      "type": "component",
+      "owner": "mauriciolauffer",
+      "repo": "openui5-password",
+      "npmPackage": "openui5-password",
+      "description": "An OpenUI5 Control which checks password strength and validates it against predefined rules",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "ui5-community/create-wdi5",
+      "type": "tooling",
+      "owner": "ui5-community",
+      "repo": "create-wdi5",
+      "npmPackage": "create-wdi5",
+      "description": "a quick bootstrap for using wdi5 (wdio-ui5-service)",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "marianfoo/ui5-cc-pdfviewer",
+      "type": "component",
+      "owner": "marianfoo",
+      "repo": "ui5-cc-pdfviewer",
+      "npmPackage": "ui5-cc-pdfviewer",
+      "description": "A library with a PDF control that will show a PDF based on a base64 data uri",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "ui5-community/generator-ui5-library",
+      "type": "tooling",
+      "owner": "ui5-community",
+      "repo": "generator-ui5-library",
+      "description": "Yeoman-based (sub-)generator for a basic UI5 library",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "cap-js/cds-dbs",
+      "type": "component",
+      "owner": "cap-js",
+      "repo": "cds-dbs",
+      "npmPackage": "@cap-js/db-service",
+      "description": "CDS base database service",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js/cds-typer",
+      "type": "tooling",
+      "owner": "cap-js",
+      "repo": "cds-typer",
+      "npmPackage": "@cap-js/cds-typer",
+      "description": "Generates .ts files for a CDS model to receive code completion in VS Code",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js/change-tracking",
+      "type": "component",
+      "owner": "cap-js",
+      "repo": "change-tracking",
+      "npmPackage": "@cap-js/change-tracking",
+      "description": "CDS plugin providing out-of-the box support for automatic capturing, storing, and viewing of the change records of modeled entities.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js/cds-types",
+      "type": "tooling",
+      "owner": "cap-js",
+      "repo": "cds-types",
+      "npmPackage": "@cap-js/cds-types",
+      "description": "Type definitions for main packages of CAP, like `@sap/cds`",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "gavdilabs/cap-mcp-plugin",
+      "type": "component",
+      "owner": "gavdilabs",
+      "repo": "cap-mcp-plugin",
+      "npmPackage": "@gavdi/cap-mcp",
+      "description": "MCP Plugin for CAP",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js-community/odata-v2-adapter",
+      "type": "component",
+      "owner": "cap-js-community",
+      "repo": "odata-v2-adapter",
+      "npmPackage": "@cap-js-community/odata-v2-adapter",
+      "description": "OData V2 adapter for CDS",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "geert-janklaps/cds-launchpad-plugin",
+      "type": "tooling",
+      "owner": "geert-janklaps",
+      "repo": "cds-launchpad-plugin",
+      "npmPackage": "cds-launchpad-plugin",
+      "description": "Launchpad Plugin for demo / development / testing SAP CAP-based projects",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "mikezaschka/cds-caching",
+      "type": "component",
+      "owner": "mikezaschka",
+      "repo": "cds-caching",
+      "npmPackage": "cds-caching",
+      "description": "A caching plugin for SAP CAP applications",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js/audit-logging",
+      "type": "component",
+      "owner": "cap-js",
+      "repo": "audit-logging",
+      "npmPackage": "@cap-js/audit-logging",
+      "description": "CDS plugin providing integration to the SAP Audit Log service as well as out-of-the-box personal data-related audit logging based on annotations.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js/notifications",
+      "type": "component",
+      "owner": "cap-js",
+      "repo": "notifications",
+      "npmPackage": "@cap-js/notifications",
+      "description": "CDS plugin providing support for business notifications in SAP Build WorkZone.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js-community/event-queue",
+      "type": "component",
+      "owner": "cap-js-community",
+      "repo": "event-queue",
+      "npmPackage": "@cap-js-community/event-queue",
+      "description": "An event queue that enables secure transactional processing of asynchronous and periodic events, featuring instant event processing with Redis Pub/Sub and load distribution across all application instances.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js-community/websocket",
+      "type": "component",
+      "owner": "cap-js-community",
+      "repo": "websocket",
+      "npmPackage": "@cap-js-community/websocket",
+      "description": "WebSocket adapter for CDS",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "mrbandler/cds-routing-handlers",
+      "type": "component",
+      "owner": "mrbandler",
+      "repo": "cds-routing-handlers",
+      "npmPackage": "cds-routing-handlers",
+      "description": "Package to route and implement CDS handlers via a class based approach in Typescript.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js-community/mtx-tool",
+      "type": "tooling",
+      "owner": "cap-js-community",
+      "repo": "mtx-tool",
+      "npmPackage": "@cap-js-community/mtx-tool",
+      "description": "Multitenancy and Extensibility Tool is a cli to reduce operational overhead for multitenant Cloud Foundry applications",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "mikezaschka/cds-kafka",
+      "type": "component",
+      "owner": "mikezaschka",
+      "repo": "cds-kafka",
+      "npmPackage": "cds-kafka",
+      "description": "Kafka messaging adapter for the SAP Cloud Application Programming Model",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "abdulbasitg/cds-numberrange-plugin",
+      "type": "component",
+      "owner": "abdulbasitg",
+      "repo": "cds-numberrange-plugin",
+      "npmPackage": "cds-numberrange-plugin",
+      "description": "CDS plugin for easy implementation of number range fields.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "cap-js-community/feature-toggle-library",
+      "type": "component",
+      "owner": "cap-js-community",
+      "repo": "feature-toggle-library",
+      "npmPackage": "@cap-js-community/feature-toggle-library",
+      "description": "SAP BTP feature toggle library enables Node.js applications using the SAP Cloud Application Programming Model to maintain live-updatable feature toggles via Redis.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "MertSAP/CAPVAL",
+      "type": "component",
+      "owner": "MertSAP",
+      "repo": "CAPVAL",
+      "npmPackage": "capval",
+      "description": "SAP CAP Validation Plugin",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "mikezaschka/cds-data",
+      "type": "component",
+      "owner": "mikezaschka",
+      "repo": "cds-data",
+      "npmPackage": "cds-data-federation",
+      "description": "A data federation plugin for SAP CAP applications supporting delegation, caching, and replication strategies via declarative CDS annotations.",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "sapmentors/cds-azure-ad",
+      "type": "component",
+      "owner": "sapmentors",
+      "repo": "cds-azure-ad",
+      "npmPackage": "cds-azure-ad",
+      "description": "Azure AD and Azure AD B2C Custom-Defined Authentication for SAP CDS (CAP)",
+      "tags": [
+        "CAP"
+      ]
+    },
+    {
+      "name": "UI5/webcomponents",
+      "type": "component",
+      "owner": "UI5",
+      "repo": "webcomponents",
+      "npmPackage": "@ui5/webcomponents",
+      "tags": [
+        "ui5"
+      ]
+    },
+    {
+      "name": "vuejs/core",
+      "type": "component",
+      "owner": "vuejs",
+      "repo": "core",
+      "npmPackage": "vue",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "name": "eslint/eslint",
+      "type": "tooling",
+      "owner": "eslint",
+      "repo": "eslint",
+      "npmPackage": "eslint",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "name": "microsoft/TypeScript",
+      "type": "tooling",
+      "owner": "microsoft",
+      "repo": "TypeScript",
+      "npmPackage": "typescript",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "name": "TypeStrong/TypeDoc",
+      "type": "tooling",
+      "owner": "TypeStrong",
+      "repo": "TypeDoc",
+      "npmPackage": "typedoc",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "name": "vitejs/vite",
+      "type": "tooling",
+      "owner": "vitejs",
+      "repo": "vite",
+      "npmPackage": "vite",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "name": "vitejs/vite-plugin-vue",
+      "type": "tooling",
+      "owner": "vitejs",
+      "repo": "vite-plugin-vue",
+      "npmPackage": "@vitejs/plugin-vue",
+      "tags": [
+        "general"
+      ]
+    },
+    {
+      "name": "vitest-dev/vitest",
+      "type": "tooling",
+      "owner": "vitest-dev",
+      "repo": "vitest",
+      "npmPackage": "vitest",
+      "tags": [
+        "general"
+      ]
+    }
+  ]
+}

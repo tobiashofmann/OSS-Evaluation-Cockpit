@@ -1,0 +1,95 @@
+# Copyright 2026 Tobias Hofmann
+# SPDX-License-Identifier: Apache-2.0
+name: Evaluate projects
+
+# Runs the rules for all repositories in config/repos.json, commits the result files in data/
+# (this is the result history) and republishes the site.
+# The evaluation runs npm code (dependencies, plugin rules) and gets no write access; only the commit job,
+# which runs no npm code, may push (ADR-017).
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: evaluate
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # No token stays in .git/config for the npm code that runs below.
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Run rules
+        run: npm run evaluate -- --variant all
+        env:
+          # A personal access token with the scopes listed in RULES.md gives more rules a result than the default
+          # token. The default token of this job can only read.
+          token: ${{ secrets.EVAL_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+          gitlab_token: ${{ secrets.EVAL_GITLAB_TOKEN }}
+          # Other hosts get their own token (docs/GITHUB-TOKEN.md), for example:
+          # token__github_example_com: ${{ secrets.EVAL_EXAMPLE_TOKEN }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: data
+          path: data/
+          if-no-files-found: error
+          retention-days: 1
+
+  commit:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The history is needed to rebase the result commit before the push.
+          fetch-depth: 0
+      # The whole folder is replaced, so files the evaluation removed (old runs) are removed here as well.
+      - run: rm -rf data
+      - uses: actions/download-artifact@v8
+        with:
+          name: data
+          path: data
+      - name: Accept only result files
+        run: |
+          unexpected="$(find data ! -type d ! \( -type f \( -name '*.json' -o -name '*.md' \) \))"
+          if [ -n "$unexpected" ]; then
+            echo "Unexpected files in the evaluation result:"
+            echo "$unexpected"
+            exit 1
+          fi
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore(data): update evaluation results"
+            # The branch may have moved during the evaluation; a conflict fails the job.
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push
+          fi
+
+  deploy:
+    needs: commit
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

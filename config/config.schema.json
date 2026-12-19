@@ -1,0 +1,1968 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repo health check: config.json",
+  "type": "object",
+  "required": [
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customRulesOverride": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/ruleBase",
+        "description": "Rule provided by a plugin listed in pluginRules; its id is the key."
+      },
+      "required": [
+        "rule1",
+        "rule2",
+        "rule3",
+        "rule4",
+        "rule5",
+        "rule6",
+        "rule7",
+        "rule8",
+        "rule9",
+        "rule10",
+        "rule11",
+        "rule12",
+        "rule13",
+        "rule14",
+        "rule15",
+        "rule16",
+        "rule17",
+        "rule18",
+        "rule19",
+        "rule20",
+        "rule21",
+        "rule22",
+        "rule23",
+        "rule24",
+        "rule25",
+        "rule26",
+        "rule27",
+        "rule28",
+        "rule29",
+        "rule30",
+        "rule31",
+        "rule32",
+        "rule33",
+        "rule34",
+        "rule35",
+        "rule36",
+        "rule37",
+        "rule38",
+        "rule39",
+        "rule40",
+        "rule41",
+        "rule42",
+        "rule43",
+        "rule44",
+        "rule45",
+        "rule46",
+        "rule47",
+        "rule48",
+        "rule49"
+      ],
+      "properties": {
+        "rule1": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "min"
+                  ],
+                  "properties": {
+                    "min": {
+                      "$ref": "#/$defs/posInt"
+                    },
+                    "ignoreBranchPatterns": {
+                      "$ref": "#/$defs/globList",
+                      "default": [
+                        "dependabot/*",
+                        "renovate/*"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule2": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "minProtectedBranches"
+                  ],
+                  "properties": {
+                    "minProtectedBranches": {
+                      "$ref": "#/$defs/posInt"
+                    },
+                    "branchPatterns": {
+                      "$ref": "#/$defs/globList",
+                      "default": [
+                        "*"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule3": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "days",
+                    "maxOpenPercentage"
+                  ],
+                  "properties": {
+                    "days": {
+                      "$ref": "#/$defs/posInt"
+                    },
+                    "maxOpenPercentage": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "excludePullRequests": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Nur GitHub."
+                    },
+                    "onIssuesDisabled": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ],
+                      "default": "pass"
+                    },
+                    "onNoIssues": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ],
+                      "default": "pass"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule4": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "min"
+                  ],
+                  "properties": {
+                    "min": {
+                      "$ref": "#/$defs/nonNegInt"
+                    },
+                    "excludeBots": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule5": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "licenses"
+                  ],
+                  "properties": {
+                    "licenses": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9.+-]+$",
+                        "not": {
+                          "enum": [
+                            "NOASSERTION",
+                            "NONE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule6": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "available"
+                  ],
+                  "properties": {
+                    "available": {
+                      "type": "boolean"
+                    },
+                    "requireContent": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "onDisabled": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ],
+                      "default": "fail",
+                      "description": "Ergebnis, wenn available = true ist, das Wiki aber deaktiviert ist."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule7": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "$ref": "#/$defs/minOnly"
+                }
+              }
+            }
+          ]
+        },
+        "rule8": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "$ref": "#/$defs/minOnly"
+                }
+              }
+            }
+          ]
+        },
+        "rule9": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "$ref": "#/$defs/minOnly"
+                }
+              }
+            }
+          ]
+        },
+        "rule10": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "archived",
+                    "disabled"
+                  ],
+                  "properties": {
+                    "archived": {
+                      "type": "boolean"
+                    },
+                    "disabled": {
+                      "type": "boolean",
+                      "description": "Auf GitLab ohne Wirkung."
+                    },
+                    "requirePublic": {
+                      "type": "boolean",
+                      "default": false
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule11": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "minLength"
+                  ],
+                  "properties": {
+                    "minLength": {
+                      "$ref": "#/$defs/nonNegInt"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule12": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "min"
+                  ],
+                  "properties": {
+                    "min": {
+                      "$ref": "#/$defs/nonNegInt"
+                    },
+                    "includePrereleases": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Nur GitHub."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule13": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "min_health_percentage"
+                  ],
+                  "properties": {
+                    "min_health_percentage": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "code_of_conduct": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "contributing": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "issue_template": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "pull_request_template": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "license": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "readme": {
+                      "type": "boolean",
+                      "default": false
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule14": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "acceptRulesets": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Nur GitHub."
+                    },
+                    "minRequiredApprovals": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 6,
+                      "default": 0,
+                      "description": "Nur GitHub."
+                    },
+                    "disallowForcePushes": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "disallowDeletions": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Auf GitLab implizit erfüllt."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule15": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "min_days_old"
+                  ],
+                  "properties": {
+                    "min_days_old": {
+                      "$ref": "#/$defs/nonNegInt"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule16": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "last_updated_days"
+                  ],
+                  "properties": {
+                    "last_updated_days": {
+                      "$ref": "#/$defs/posInt"
+                    },
+                    "dateField": {
+                      "enum": [
+                        "lastCodeActivity",
+                        "lastProjectActivity"
+                      ],
+                      "default": "lastCodeActivity"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule17": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "downloads"
+                  ],
+                  "properties": {
+                    "downloads": {
+                      "$ref": "#/$defs/nonNegInt"
+                    },
+                    "last-year": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "last-month": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "last-week": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "verifyRepositoryLink": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "onMissingPackage": {
+                      "enum": [
+                        "fail",
+                        "skip"
+                      ],
+                      "default": "fail"
+                    }
+                  },
+                  "anyOf": [
+                    {
+                      "required": [
+                        "last-year"
+                      ],
+                      "properties": {
+                        "last-year": {
+                          "const": true
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "last-month"
+                      ],
+                      "properties": {
+                        "last-month": {
+                          "const": true
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "last-week"
+                      ],
+                      "properties": {
+                        "last-week": {
+                          "const": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "rule18": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "$ref": "#/$defs/communityFile"
+                }
+              }
+            }
+          ]
+        },
+        "rule19": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "requireWebsite": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "sources": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "homepage",
+                          "pages"
+                        ]
+                      },
+                      "default": [
+                        "homepage",
+                        "pages"
+                      ],
+                      "description": "homepage wirkt nur auf GitHub."
+                    },
+                    "timeoutMs": {
+                      "type": "integer",
+                      "minimum": 1000,
+                      "maximum": 60000,
+                      "default": 10000
+                    },
+                    "maxRedirects": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 10,
+                      "default": 5
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule20": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "runsToCheck": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 20,
+                      "default": 6
+                    },
+                    "minSuccessRate": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 60
+                    },
+                    "maxRunAgeDays": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 90
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule21": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "prsToCheck": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 30,
+                      "default": 5
+                    },
+                    "days": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 180
+                    },
+                    "minPassedPercentage": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 60
+                    },
+                    "onNoPullRequests": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ],
+                      "default": "fail"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule22": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 0
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "checks": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "dependencyAlerts",
+                          "secretScanning"
+                        ]
+                      },
+                      "default": [
+                        "dependencyAlerts",
+                        "secretScanning"
+                      ]
+                    },
+                    "mode": {
+                      "enum": [
+                        "any",
+                        "all"
+                      ],
+                      "default": "any"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule23": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 0
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 1
+                    },
+                    "includeClosed": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Nur GitHub."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule24": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min_health_percentage": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "default": 100
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule25": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "minTemplates": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 1
+                    },
+                    "includeOrgDefaults": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Nur GitHub."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule26": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "olderThanMonths": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 18
+                    },
+                    "activityDays": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 180
+                    },
+                    "minHandledPercentage": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 50
+                    },
+                    "onNoOldIssues": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ],
+                      "default": "pass"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule27": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 0
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sources": {
+                      "$ref": "#/$defs/vulnSources"
+                    },
+                    "maxCritical": {
+                      "$ref": "#/$defs/nonNegInt",
+                      "default": 0
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule28": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 0
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "sources": {
+                      "$ref": "#/$defs/vulnSources"
+                    },
+                    "maxHigh": {
+                      "$ref": "#/$defs/nonNegInt",
+                      "default": 3
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule29": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 2
+                    },
+                    "activityDays": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 180
+                    },
+                    "excludeBots": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule30": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "minScore": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10,
+                      "default": 5
+                    },
+                    "onNoScore": {
+                      "enum": [
+                        "fail",
+                        "skip"
+                      ],
+                      "default": "skip"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule31": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "windowDays": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 365
+                    },
+                    "minReleases": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 2
+                    },
+                    "includePrereleases": {
+                      "type": "boolean",
+                      "default": false,
+                      "description": "Nur GitHub."
+                    },
+                    "includeNpmVersions": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Mit npmPackage zählen auch die auf npm veröffentlichten Versionen; die größere Anzahl entscheidet."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule32": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "issuesToCheck": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 50,
+                      "default": 20
+                    },
+                    "days": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 365
+                    },
+                    "graceDays": {
+                      "$ref": "#/$defs/nonNegInt",
+                      "default": 7
+                    },
+                    "responseDays": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 7
+                    },
+                    "minRespondedPercentage": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 70
+                    },
+                    "onNoIssues": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ],
+                      "default": "pass"
+                    },
+                    "excludeTeam": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Issues, die das Team (OWNER, MEMBER, COLLABORATOR bzw. Developer+) oder Bots eröffnet haben, nicht werten."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule33": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ecosystem": {
+                      "enum": [
+                        "npm"
+                      ],
+                      "default": "npm"
+                    },
+                    "minCurrentPercentage": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 80
+                    },
+                    "maxDependencies": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 500,
+                      "default": 100
+                    },
+                    "includeDevDependencies": {
+                      "type": "boolean",
+                      "default": false
+                    },
+                    "onMissingPackage": {
+                      "enum": [
+                        "fail",
+                        "skip"
+                      ],
+                      "default": "skip"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule34": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "$ref": "#/$defs/communityFile"
+                }
+              }
+            }
+          ]
+        },
+        "rule35": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "$ref": "#/$defs/communityFile"
+                }
+              }
+            }
+          ]
+        },
+        "rule36": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          ]
+        },
+        "rule37": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "days": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 365
+                    },
+                    "minClosedPercentage": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 60
+                    },
+                    "onNoIssues": {
+                      "enum": [
+                        "pass",
+                        "fail"
+                      ],
+                      "default": "pass"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule38": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "last_commit_days": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 90
+                    },
+                    "excludeBots": {
+                      "type": "boolean",
+                      "default": false
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule39": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "checks": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "enum": [
+                          "dependencyUpdates",
+                          "codeScanning"
+                        ]
+                      },
+                      "default": [
+                        "dependencyUpdates",
+                        "codeScanning"
+                      ]
+                    },
+                    "mode": {
+                      "enum": [
+                        "any",
+                        "all"
+                      ],
+                      "default": "any"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule40": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "minLength": {
+                      "$ref": "#/$defs/nonNegInt",
+                      "default": 10
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule41": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 1
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "acceptLicenseFiles": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "filenames": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[^/\\\\]+$"
+                      },
+                      "default": [
+                        "LICENSE",
+                        "LICENSE.md",
+                        "LICENSE.txt",
+                        "COPYING"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule42": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 3
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "acceptReleaseNotes": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "searchPaths": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string"
+                      },
+                      "default": [
+                        "",
+                        "docs"
+                      ]
+                    },
+                    "filenames": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[^/\\\\]+$"
+                      },
+                      "default": [
+                        "CHANGELOG.md",
+                        "CHANGES.md",
+                        "HISTORY.md"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule43": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxAgeDays": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 730
+                    },
+                    "onMissingPackage": {
+                      "enum": [
+                        "skip",
+                        "fail"
+                      ],
+                      "default": "skip"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule44": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "maxTopSharePercentage": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 80
+                    },
+                    "excludeBots": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule45": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          ]
+        },
+        "rule46": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          ]
+        },
+        "rule47": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "docsPaths": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "default": [
+                        "docs",
+                        "doc",
+                        "documentation"
+                      ]
+                    },
+                    "acceptWebsite": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "guidanceReadmeMinLength": {
+                      "$ref": "#/$defs/nonNegInt",
+                      "default": 2000,
+                      "description": "0: README zählt nicht."
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule48": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "onMissingPackage": {
+                      "enum": [
+                        "skip",
+                        "fail"
+                      ],
+                      "default": "skip"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "rule49": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ruleBase"
+            },
+            {
+              "properties": {
+                "prio": {
+                  "default": 2
+                },
+                "config": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "days": {
+                      "$ref": "#/$defs/posInt",
+                      "default": 365
+                    },
+                    "min": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 5,
+                      "description": "Mindestzahl gemergter PRs/MRs im Zeitraum; höchstens 100, weil nur die 100 zuletzt aktualisierten gelesen werden."
+                    },
+                    "excludeBots": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "pluginRules": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Module paths of user-provided rules (ADR-003)."
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Tolerances of the built-in variant (ADR-008).",
+      "properties": {
+        "infoTolerance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "default": 0,
+          "description": "Informative rules allowed to fail for status green."
+        },
+        "optionalTolerance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "default": 0,
+          "description": "Optional rules allowed to fail for status green or blue."
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxRunsPerProject"
+      ],
+      "properties": {
+        "maxRunsPerProject": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Keep at most this many runs per project; older run files are deleted after a new run. Default: keep all."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonNegInt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "posInt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "globList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "ruleBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "prio",
+        "title",
+        "description",
+        "config"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "false: Regel wird nicht ausgeführt und zählt nicht zum Gesamtstatus."
+        },
+        "projectTypes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "component",
+              "tooling",
+              "guidance"
+            ]
+          },
+          "description": "Projekttypen, für die die Regel gilt. Ohne Angabe: alle Typen."
+        },
+        "platforms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "github",
+              "gitlab"
+            ]
+          },
+          "default": [
+            "github",
+            "gitlab"
+          ],
+          "description": "Plattformen, auf denen die Regel laufen soll (Schnittmenge mit der Plattformunterstützung der Regel)."
+        },
+        "prio": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": "0 bedingt: nur aktiv, wenn die Voraussetzung aus Abschnitt 5 erfüllt ist, kein Einfluss auf den Gesamtstatus. 1 kritisch (rot), 2 Warnung (gelb), 3 Information (blau)."
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config": {
+          "type": "object"
+        }
+      }
+    },
+    "minOnly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min"
+      ],
+      "properties": {
+        "min": {
+          "$ref": "#/$defs/nonNegInt"
+        }
+      }
+    },
+    "fileCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\\\]+$"
+        },
+        "searchPaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "",
+            ".github",
+            ".gitlab",
+            "docs"
+          ]
+        },
+        "requireNonEmpty": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "communityFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "filename"
+      ],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\\\]+$"
+        },
+        "searchPaths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "",
+            ".github",
+            ".gitlab",
+            "docs"
+          ]
+        },
+        "requireNonEmpty": {
+          "type": "boolean",
+          "default": true
+        },
+        "includeOrgDefaults": {
+          "type": "boolean",
+          "default": true,
+          "description": "Nur GitHub."
+        }
+      }
+    },
+    "vulnSources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "osv",
+          "alerts"
+        ]
+      },
+      "default": [
+        "osv",
+        "alerts"
+      ],
+      "description": "osv: Schwachstellen des neuesten Release-Pakets (OSV). alerts: offene Alerts des Repos (GitHub Dependabot, GitLab Ultimate)."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "github.com__tobiashofmann__sap-dev-tech-radar",
+  "name": "SAP Development Technology Radar",
+  "type": "guidance",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "tobiashofmann",
+  "repo": "sap-dev-tech-radar",
+  "url": "https://github.com/tobiashofmann/sap-dev-tech-radar",
+  "runs": [
+    {
+      "id": "20261219T110952Z-default",
+      "at": "2026-12-19T11:09:52.111Z",
+      "status": "green",
+      "counts": { "passed": 24, "failed": 1, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule24", "prio": 3 }
+      ]
+    }
+  ]
+}

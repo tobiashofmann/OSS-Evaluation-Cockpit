@@ -1,0 +1,34 @@
+{
+  "id": "github.com__cap-js__notifications",
+  "name": "cap-js/notifications",
+  "type": "component",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "cap-js",
+  "repo": "notifications",
+  "url": "https://github.com/cap-js/notifications",
+  "description": "CDS plugin providing support for business notifications in SAP Build WorkZone.",
+  "runs": [
+    {
+      "id": "20261219T112132Z-default",
+      "at": "2026-12-19T11:21:32.892Z",
+      "status": "red",
+      "counts": { "passed": 37, "failed": 9, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 }
+      ]
+    }
+  ]
+}

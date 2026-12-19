@@ -1,0 +1,34 @@
+{
+  "id": "github.com__cap-js-community__mtx-tool",
+  "name": "cap-js-community/mtx-tool",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "cap-js-community",
+  "repo": "mtx-tool",
+  "url": "https://github.com/cap-js-community/mtx-tool",
+  "description": "Multitenancy and Extensibility Tool is a cli to reduce operational overhead for multitenant Cloud Foundry applications",
+  "runs": [
+    {
+      "id": "20261219T112220Z-default",
+      "at": "2026-12-19T11:22:20.704Z",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 9, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    }
+  ]
+}

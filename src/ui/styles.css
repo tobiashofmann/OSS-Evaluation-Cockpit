@@ -1,0 +1,66 @@
+/* Copyright 2026 Tobias Hofmann */
+/* SPDX-License-Identifier: Apache-2.0 */
+/* All colors come from the Fiori Horizon theme parameters (--sap*), set by UI5 for light and dark. */
+:root {
+  --st-green: var(--sapPositiveColor);
+  --st-blue: var(--sapInformationColor);
+  --st-yellow: var(--sapCriticalColor);
+  --st-red: var(--sapNegativeColor);
+  --st-none: var(--sapNeutralColor);
+  --st-green-text: var(--sapPositiveTextColor);
+  --st-blue-text: var(--sapInformativeTextColor);
+  --st-yellow-text: var(--sapCriticalTextColor);
+  --st-red-text: var(--sapNegativeTextColor);
+  --st-none-text: var(--sapNeutralTextColor);
+  --font-mono: '72Mono', '72Monofull', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--sapBackgroundColor);
+  color: var(--sapTextColor);
+  font-family: var(--sapFontFamily, '72', Arial, Helvetica, sans-serif);
+  font-size: var(--sapFontSize, .875rem);
+}
+a { color: var(--sapLinkColor); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--sapContent_FocusColor); outline-offset: 2px; }
+.gutter { padding-inline: max(16px, env(safe-area-inset-left)); }
+@media (min-width: 900px) { .gutter { padding-inline: max(2rem, env(safe-area-inset-left)); } }
+.content { display: flex; flex-direction: column; gap: 1.25rem; padding-block: 1.25rem 2rem; }
+.grid { display: grid; gap: 1.25rem; }
+.grid.g2 { grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); }
+.grid.g3 { grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+.kpis { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); }
+.kpi { background: var(--sapTile_Background); border-radius: 1rem; box-shadow: var(--sapContent_Shadow0); padding: 1rem; }
+.kpi .t { font-weight: 700; }
+.kpi .v { font-size: 2.25rem; font-weight: 300; font-variant-numeric: tabular-nums; }
+.card, .grp { background: var(--sapTile_Background); border-radius: 1rem; box-shadow: var(--sapContent_Shadow0); overflow: hidden; }
+.card-h { padding: 1rem 1rem .5rem; }
+.card-h h3, .grp > h3 { margin: 0; font-size: .875rem; font-weight: 700; }
+.card-h p { margin: .25rem 0 0; color: var(--sapContent_LabelColor); font-size: .75rem; }
+.card-b { padding: .5rem 1rem 1rem; }
+.grp { border-radius: .75rem; }
+.grp > h3 { font-size: 1rem; padding: 1rem 1rem .5rem; }
+.grp-b { padding: .5rem 1rem 1rem; }
+.muted { color: var(--sapContent_LabelColor); }
+.num { font-variant-numeric: tabular-nums; }
+.end { text-align: end; }
+.mono { font-family: var(--font-mono); font-size: .8125rem; }
+.cell2 { color: var(--sapContent_LabelColor); font-size: .75rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; }
+.toolbar h3 { margin: 0; font-size: 1rem; }
+.tbl-wrap { background: var(--sapTile_Background); border-radius: .75rem; box-shadow: var(--sapContent_Shadow0); overflow-x: auto; }
+.facts { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin-top: 1rem; }
+.facts .l { color: var(--sapContent_LabelColor); font-size: .75rem; }
+.facts .v-big { font-size: 1.25rem; font-weight: 700; }
+.hit { cursor: pointer; }
+.hit:hover { outline: 1px solid var(--sapContent_FocusColor); }
+.legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .5rem; font-size: .75rem; color: var(--sapContent_LabelColor); list-style: none; padding: 0; }
+.dot { display: inline-block; width: .625rem; height: .625rem; border-radius: 50%; margin-inline-end: .375rem; }
+.spacer { flex: 1; }
+/* Floating footer of editing pages, and the button row of a dialog (docs/UI-DESIGN.md). */
+.footer { position: sticky; bottom: max(.75rem, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .625rem 1rem; background: var(--sapTile_Background); border: 1px solid var(--sapList_BorderColor); border-radius: 1rem; box-shadow: var(--sapContent_Shadow1); z-index: 5; }
+/* `height: auto` replaces the fixed footer height of ui5-dialog, which leaves no room around the buttons. */
+.dfoot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; box-sizing: border-box; height: auto; padding: .75rem 0; width: 100%; justify-content: flex-end; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

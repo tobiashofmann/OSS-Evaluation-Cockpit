@@ -1,0 +1,31 @@
+{
+  "id": "github.com__sap__open-ux-tools",
+  "name": "SAP/open-ux-tools",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "SAP",
+  "repo": "open-ux-tools",
+  "url": "https://github.com/SAP/open-ux-tools",
+  "description": "SAP backend proxy middleware",
+  "runs": [
+    {
+      "id": "20261219T111309Z-default",
+      "at": "2026-12-19T11:13:09.365Z",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    }
+  ]
+}

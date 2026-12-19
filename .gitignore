@@ -1,0 +1,9 @@
+dist/
+coverage/
+reports/
+_site/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+node_modules/
+.DS_Store
+.env

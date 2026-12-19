@@ -1,0 +1,25 @@
+{
+  "id": "github.com__vitest-dev__vitest",
+  "name": "vitest-dev/vitest",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "vitest-dev",
+  "repo": "vitest",
+  "url": "https://github.com/vitest-dev/vitest",
+  "runs": [
+    {
+      "id": "20261219T112518Z-default",
+      "at": "2026-12-19T11:25:18.439Z",
+      "status": "green",
+      "counts": { "passed": 42, "failed": 1, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule23", "prio": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "github.com__cap-js__cds-typer",
+  "name": "cap-js/cds-typer",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "cap-js",
+  "repo": "cds-typer",
+  "url": "https://github.com/cap-js/cds-typer",
+  "description": "Generates .ts files for a CDS model to receive code completion in VS Code",
+  "runs": [
+    {
+      "id": "20261219T111954Z-default",
+      "at": "2026-12-19T11:19:54.166Z",
+      "status": "green",
+      "counts": { "passed": 38, "failed": 5, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule47", "prio": 2 }
+      ]
+    }
+  ]
+}

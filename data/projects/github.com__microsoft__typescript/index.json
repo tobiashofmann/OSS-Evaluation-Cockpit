@@ -1,0 +1,29 @@
+{
+  "id": "github.com__microsoft__typescript",
+  "name": "microsoft/TypeScript",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "microsoft",
+  "repo": "TypeScript",
+  "url": "https://github.com/microsoft/TypeScript",
+  "runs": [
+    {
+      "id": "20261219T112430Z-default",
+      "at": "2026-12-19T11:24:30.413Z",
+      "status": "blue",
+      "counts": { "passed": 39, "failed": 5, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    }
+  ]
+}

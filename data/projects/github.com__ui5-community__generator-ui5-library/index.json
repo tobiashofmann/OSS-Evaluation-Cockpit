@@ -1,0 +1,46 @@
+{
+  "id": "github.com__ui5-community__generator-ui5-library",
+  "name": "ui5-community/generator-ui5-library",
+  "type": "tooling",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "ui5-community",
+  "repo": "generator-ui5-library",
+  "url": "https://github.com/ui5-community/generator-ui5-library",
+  "description": "Yeoman-based (sub-)generator for a basic UI5 library",
+  "runs": [
+    {
+      "id": "20261219T111930Z-default",
+      "at": "2026-12-19T11:19:30.210Z",
+      "status": "red",
+      "counts": { "passed": 17, "failed": 21, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule42", "prio": 3 },
+        { "id": "rule47", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    }
+  ]
+}

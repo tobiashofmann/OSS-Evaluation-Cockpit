@@ -1,0 +1,32 @@
+{
+  "id": "github.com__gavdilabs__cap-mcp-plugin",
+  "name": "gavdilabs/cap-mcp-plugin",
+  "type": "component",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "gavdilabs",
+  "repo": "cap-mcp-plugin",
+  "url": "https://github.com/gavdilabs/cap-mcp-plugin",
+  "description": "MCP Plugin for CAP",
+  "runs": [
+    {
+      "id": "20261219T112030Z-default",
+      "at": "2026-12-19T11:20:30.890Z",
+      "status": "red",
+      "counts": { "passed": 39, "failed": 7, "errors": 0 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule5", "prio": 1 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule48", "prio": 2 }
+      ]
+    }
+  ]
+}

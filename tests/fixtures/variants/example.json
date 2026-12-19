@@ -1,0 +1,11 @@
+{
+  "name": "Example",
+  "description": "Variant for the tests only; the app never reads it.",
+  "optionalTolerance": 1,
+  "infoTolerance": 4,
+  "rules": {
+    "rule1": { "enabled": false },
+    "rule21": { "config": { "minPassedPercentage": 80 } }
+  },
+  "projects": ["github.com__acme__portal"]
+}

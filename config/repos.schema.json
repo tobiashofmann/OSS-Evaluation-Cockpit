@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repo health check: repos.json",
+  "type": "object",
+  "required": [
+    "repos"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "repos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repo"
+      }
+    }
+  },
+  "$defs": {
+    "ruleId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "Built-in (ruleN) or plugin rule id; checked against config.rules at load time."
+    },
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "owner",
+        "repo"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "component",
+            "tooling",
+            "guidance"
+          ],
+          "description": "Verwendung des Projekts: component = Teil dessen, was ausgeliefert wird; tooling = zum Entwickeln, Bauen oder Betreiben genutzt, nicht ausgeliefert; guidance = Governance, Richtlinien, Audit."
+        },
+        "platform": {
+          "enum": [
+            "github",
+            "gitlab"
+          ],
+          "default": "github"
+        },
+        "baseUrl": {
+          "type": "string",
+          "pattern": "^https://[^\\s/]+(/\\S*)?$",
+          "description": "Web-URL der Instanz (nur https). Standard: https://github.com bzw. https://gitlab.com."
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "npmPackage": {
+          "type": "string",
+          "pattern": "^(@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*$"
+        },
+        "disabledRules": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/ruleId"
+          }
+        },
+        "default": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/ruleId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result"
+            ],
+            "properties": {
+              "result": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} ._&+-]{0,39}$"
+          },
+          "description": "Optionale Tags, z. B. Entwicklungsprojekt oder Abteilung (ADR-008). Projekte mit gleichem Tag werden gemeinsam mit einem Gesamtstatus gezeigt."
+        }
+      },
+      "if": {
+        "required": [
+          "platform"
+        ],
+        "properties": {
+          "platform": {
+            "const": "gitlab"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "owner": {
+            "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "owner": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+          }
+        }
+      }
+    }
+  }
+}

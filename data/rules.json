@@ -289,7 +289,7 @@
     "rule24": {
       "enabled": true,
       "prio": 3,
-      "complexity": "medium",
+      "complexity": "low",
       "title": "Community score green",
       "description": "The community score is complete: all community standards are met.",
       "config": { "min_health_percentage": 100 }
@@ -563,7 +563,7 @@
         "tooling"
       ],
       "prio": 2,
-      "complexity": "medium",
+      "complexity": "low",
       "title": "Package maintained",
       "description": "The npm package is not deprecated and its latest version is recent.",
       "config": { "maxAgeDays": 730, "onMissingPackage": "skip" }
@@ -602,7 +602,7 @@
     "rule47": {
       "enabled": true,
       "prio": 2,
-      "complexity": "medium",
+      "complexity": "low",
       "title": "Documentation",
       "description": "The project has documentation: a docs folder or a website.",
       "config": {

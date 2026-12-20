@@ -133,7 +133,7 @@ Einstufung je Regel (Werte aus `config.json`):
 | rule21 | PR/MR checked by CI | `medium` |
 | rule22 | Security alerts active | `low` |
 | rule23 | Project board assigned | `low` |
-| rule24 | Community score green | `medium` |
+| rule24 | Community score green | `low` |
 | rule25 | Issue template | `low` |
 | rule26 | Old issues handled | `medium` |
 | rule27 | No critical vulnerabilities | `medium` |
@@ -152,11 +152,11 @@ Einstufung je Regel (Werte aus `config.json`):
 | rule40 | README has content | `low` |
 | rule41 | License present | `low` |
 | rule42 | Changelog | `low` |
-| rule43 | Package maintained | `medium` |
+| rule43 | Package maintained | `low` |
 | rule44 | Bus factor | `high` |
 | rule45 | Owned by an organization | `high` |
 | rule46 | Not a fork | `medium` |
-| rule47 | Documentation | `medium` |
+| rule47 | Documentation | `low` |
 | rule48 | npm license matches | `low` |
 | rule49 | Merged feature branches | `low` |
 

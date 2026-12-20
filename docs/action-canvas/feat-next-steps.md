@@ -1,6 +1,6 @@
 # Nächste Schritte je Projekt: Was fehlt bis zur blauen oder grünen Bewertung
 
-<!-- canvas-meta: branch=feat/next-steps; lang=de; phase=ongoing; created=2026-12-20; updated=2026-12-20 -->
+<!-- canvas-meta: branch=feat/next-steps; lang=de; phase=final; created=2026-12-20; updated=2026-12-20 -->
 
 ![Action Canvas](feat-next-steps.png)
 
@@ -14,8 +14,8 @@
 - Ziel: auf einen Blick sehen, was für eine bessere Bewertung zu tun ist
 
 ## Hintergrund
-- (Annahme) Die Ergebnisse zeigen, was fehlschlägt, aber nicht, was für einen besseren Status genügt
-- (Annahme) Der Aufwand der Aufgaben ist nicht erkennbar
+- Die Ergebnisse zeigen, was fehlschlägt, aber nicht, was für einen besseren Status genügt
+- Der Aufwand der Aufgaben ist nicht erkennbar
 
 ## Mehrwert
 - Einfache Verbesserungen sind sofort zu finden

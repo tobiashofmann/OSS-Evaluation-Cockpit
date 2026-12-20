@@ -91,6 +91,11 @@ const ptBR: Messages = {
     deleteTitle: 'Excluir projeto?', deleteText: 'O projeto "{name}" e suas {n} execuções de teste serão excluídos. Isso não pode ser desfeito.', deleteConfirm: 'Excluir', deleted: 'Projeto excluído.',
     error: 'O projeto não pôde ser avaliado: {reason}',
   },
+  steps: {
+    title: 'Próximos passos', subtitle: 'O que falta ao projeto para um status melhor, segundo o último teste. A complexidade é uma estimativa geral por verificação, não específica deste projeto.',
+    blue: 'Para “Aprovado com observações”', green: 'Para “Aprovado”', greenAfter: 'Além disso, para “Aprovado”',
+    all: 'todas as {n}', some: 'pelo menos {k} de {n}, à escolha', complexity: 'Complexidade: {level}', low: 'baixa', medium: 'média', high: 'alta', unrated: 'não avaliada',
+  },
   run: {
     title: 'Execução de teste {date}', subtitle: 'Execução {i} de {n} para {project}', again: 'Executar novamente', deleteRun: 'Excluir execução', deleteTitle: 'Excluir execução de teste?', deleteText: 'A execução de teste de {date} será excluída. As outras permanecem.', deleted: 'Execução de teste excluída.', saveAsVariant: 'Salvar como variante', variant: 'Variante:', optTolerance: 'Tolerância opcional:', tolerance: 'Tolerância informativa:', pts: 'pts', kpiFailedN: '{n} reprovadas', colCondition: 'Condição', previous: 'Execução anterior', next: 'Próxima execução', latest: 'Mais recente',
     notRun: 'Não executada', notInVariant: 'Não faz parte desta variante ({n})', colResult: 'Resultado', colRule: 'Verificação', colPrio: 'Tipo', colChange: 'Desde a execução anterior',     group: '{prio} ({n})', notFound: 'Avaliação não encontrada.',

@@ -80,6 +80,8 @@ Both files are validated before the first API call. Tokens come from environment
 Priorities: 1 critical (failed rule makes the project red), 2 warning (yellow), 3 information (blue), 0 not scored
 (shown but not part of the status; most of these rules need admin rights or a license tier and are skipped without them).
 
+The optional `complexity` of a rule (`low`, `medium`, `high`) is a general estimate of the effort to fulfil it. The project page shows it in the next steps of yellow and red projects.
+
 ## Writing your own rule
 
 A rule implements `Rule` from `src/core/types.ts`:

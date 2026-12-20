@@ -89,6 +89,11 @@ const en = {
     deleteTitle: 'Delete Project?', deleteText: 'The project "{name}" and its {n} test runs will be deleted. This cannot be undone.', deleteConfirm: 'Delete', deleted: 'Project deleted.',
     error: 'The project could not be evaluated: {reason}',
   },
+  steps: {
+    title: 'Next Steps', subtitle: 'What this project needs for a better status, based on the latest test run. The complexity is a general estimate per check, not specific to this project.',
+    blue: 'To Reach “Passed with Notes”', green: 'To Reach “Passed”', greenAfter: 'Additionally, to Reach “Passed”',
+    all: 'all {n}', some: 'at least {k} of {n}, free choice', complexity: 'Complexity: {level}', low: 'low', medium: 'medium', high: 'high', unrated: 'not rated',
+  },
   run: {
     title: 'Test Run {date}', subtitle: 'Run {i} of {n} for {project}', again: 'Run Again', deleteRun: 'Delete Run', deleteTitle: 'Delete Test Run?', deleteText: 'The test run of {date} will be deleted. Other runs stay.', deleted: 'Test run deleted.', saveAsVariant: 'Save as Variant', variant: 'Variant:', optTolerance: 'Optional Tolerance:', tolerance: 'Informative Tolerance:', pts: 'pts', kpiFailedN: '{n} failed', colCondition: 'Condition', previous: 'Previous Run', next: 'Next Run', latest: 'Latest',
     notRun: 'Not run', notInVariant: 'Not part of this variant ({n})', colResult: 'Result', colRule: 'Check', colPrio: 'Type', colChange: 'Since Previous Run',     group: '{prio} ({n})', notFound: 'Evaluation not found.',

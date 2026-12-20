@@ -8,7 +8,7 @@ import ptBR from '../src/ui/i18n/pt-BR';
 import ruleDe from '../src/ui/i18n/ruleTexts.de';
 import ruleEn from '../src/ui/i18n/ruleTexts.en';
 import ruleBr from '../src/ui/i18n/ruleTexts.pt-BR';
-import { detectLocale, i18n, reasonText, ruleText } from '../src/ui/i18n';
+import { detectLocale, i18n, reasonText, ruleTask, ruleText } from '../src/ui/i18n';
 import { themeName } from '../src/ui/theme';
 
 const keys = (o: object, prefix = ''): string[] =>
@@ -55,6 +55,19 @@ describe('ruleText', () => {
     expect(ruleText('rule99', 'de', fallback)).toBe(fallback); // unknown id: removed or plugin rule
     expect(ruleText('toString', 'de', fallback)).toBe(fallback);
     expect(ruleText('rule1', 'fr', fallback)).toBe(fallback);
+  });
+});
+
+describe('ruleTask', () => {
+  it('gives every built-in rule a task and a complexity, and plugin rules their title', () => {
+    const { rules } = JSON.parse(readFileSync('config/config.json', 'utf8')) as { rules: Record<string, { complexity?: string }> };
+    for (const [id, rule] of Object.entries(rules)) {
+      expect(['low', 'medium', 'high'], id).toContain(rule.complexity);
+      for (const locale of ['en', 'de', 'pt-BR']) expect(ruleTask(id, locale, ''), id).not.toBe('');
+    }
+    expect(ruleTask('rule25', 'de', 'T')).toBe('Issue-Template anlegen');
+    expect(ruleTask('my-rule', 'de', 'T')).toBe('T');
+    expect(ruleTask('rule1', 'fr', 'T')).toBe('T');
   });
 });
 

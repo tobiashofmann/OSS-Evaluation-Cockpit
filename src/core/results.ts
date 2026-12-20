@@ -1,7 +1,7 @@
 // Copyright 2026 Tobias Hofmann
 // SPDX-License-Identifier: Apache-2.0
 import type { ProjectType } from './projectTypes';
-import type { Platform, Prio, RuleReason, RuleResult } from './types';
+import type { Complexity, Platform, Prio, RuleReason, RuleResult } from './types';
 import { computeScore } from './status';
 import type { Status } from './status';
 import { DEFAULT_VARIANT_ID } from './variants';
@@ -107,6 +107,8 @@ export interface RuleInfo {
   title: string;
   description: string;
   prio: Prio;
+  /** General effort to fulfil the rule; missing if not rated. */
+  complexity?: Complexity;
   enabled: boolean;
   platforms?: Platform[];
   projectTypes?: ProjectType[];

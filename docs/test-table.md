@@ -5,6 +5,10 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Functional area | Test file | Methods / cases | Implemented |
 | --- | --- | --- | --- |
 | Status ordering | tests/status.test.ts | `STATUS_ORDER` best first, `none` last | Yes |
+| Next steps of a yellow or red run: tasks for blue and green, tolerances of the run, easiest first, none for other statuses | tests/improvement.test.ts | `improvementPlan` | Yes |
+| Every rule has a complexity and a task text in three languages; plugin rules show their title | tests/i18n.test.ts | `locales`, `ruleTask` | Yes |
+| Complexity table in RULES.md matches config.json | tests/validate.test.ts | `reference config` | Yes |
+| Next Steps section on the project page | - | UI, no UI tests by decision | No |
 | Rule execution gating (enabled, platforms, disabledRules, missing config, precondition) | tests/engine.test.ts | `runRules` skip cases | Yes |
 | Rule result shape and error handling (not determinable, unexpected, non-Error) | tests/engine.test.ts | `runRules` | Yes |
 | Overall status roll-up (prio 1/2/3, prio 0 ignored, none) | tests/core-helpers.test.ts | `computeStatus` | Yes |

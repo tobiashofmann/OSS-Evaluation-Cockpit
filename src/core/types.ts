@@ -13,6 +13,9 @@ export type Platform = 'github' | 'gitlab';
  */
 export type Prio = 0 | 1 | 2 | 3;
 
+/** General effort to fulfil a failed rule, the same for every project (RULES.md section 2.1). */
+export type Complexity = 'low' | 'medium' | 'high';
+
 /** Per-rule entry of `config.rules.ruleN`. `config` holds the thresholds of the rule. */
 export interface RuleConfig {
   enabled: boolean;
@@ -20,6 +23,8 @@ export interface RuleConfig {
   /** Project types the rule applies to; all types if missing. */
   projectTypes?: ProjectType[];
   prio: Prio;
+  /** Not rated if missing. */
+  complexity?: Complexity;
   title: string;
   description: string;
   config: Record<string, unknown>;

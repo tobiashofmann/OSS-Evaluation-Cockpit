@@ -15,7 +15,7 @@ export const LOCALES = ['en', 'de', 'pt-BR'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 const STORAGE_KEY = 'cockpit.locale';
-const RULE_TEXTS: Record<Locale, Readonly<Record<string, readonly [string, string]>>> = { en: ruleEn, de: ruleDe, 'pt-BR': ruleBr };
+const RULE_TEXTS: Record<Locale, Readonly<Record<string, readonly [string, string, string]>>> = { en: ruleEn, de: ruleDe, 'pt-BR': ruleBr };
 
 /**
  * Picks the initial locale: stored choice, else the browser language (`de*`, `pt*`), else English.
@@ -83,9 +83,20 @@ export function initLocale(): Promise<void> {
  * @param fallback text stored with the result
  */
 export function ruleText(id: string, locale: string, fallback: { title: string; description: string }): { title: string; description: string } {
-  const texts = RULE_TEXTS[locale as Locale] as Readonly<Record<string, readonly [string, string]>> | undefined;
+  const texts = RULE_TEXTS[locale as Locale] as Readonly<Record<string, readonly [string, string, string]>> | undefined;
   const entry = texts && Object.hasOwn(texts, id) ? texts[id] : undefined;
   return entry ? { title: entry[0], description: entry[1] } : fallback;
+}
+
+/**
+ * What to do to fulfil a built-in rule, as a short task; plugin rules have none and show their title.
+ * @param id rule id, e.g. `rule5`
+ * @param locale current locale
+ * @param fallback text for rules without a task
+ */
+export function ruleTask(id: string, locale: string, fallback: string): string {
+  const texts = RULE_TEXTS[locale as Locale] as (typeof RULE_TEXTS)[Locale] | undefined;
+  return texts && Object.hasOwn(texts, id) ? texts[id]![2] : fallback;
 }
 
 /**

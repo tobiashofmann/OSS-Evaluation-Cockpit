@@ -26,6 +26,7 @@ import { formatDate } from '../format';
 import { failedByType, hydrateResults } from '../logic';
 import { activeJob, toast, useFlavor } from '../state';
 import EmptyState from '../components/EmptyState.vue';
+import NextSteps from '../components/NextSteps.vue';
 import PageHeader from '../components/PageHeader.vue';
 import ProjectDialog from '../components/ProjectDialog.vue';
 import { closeProject } from '../openTabs';
@@ -217,6 +218,8 @@ async function remove(): Promise<void> {
       </EmptyState>
 
       <template v-else>
+        <NextSteps v-if="latest" :run="latest" :results="latestResults" :rules="rules?.rules" />
+
         <section class="card">
           <div class="card-h"><h3>{{ t('project.trend') }}</h3><p>{{ t('project.trendSub') }}</p></div>
           <div class="card-b">

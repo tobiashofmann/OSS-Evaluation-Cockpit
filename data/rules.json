@@ -4,6 +4,7 @@
     "rule1": {
       "enabled": true,
       "prio": 3,
+      "complexity": "low",
       "title": "Number of branches",
       "description": "The project has more than one branch (for example production and development).",
       "config": {
@@ -17,6 +18,7 @@
     "rule2": {
       "enabled": true,
       "prio": 2,
+      "complexity": "low",
       "title": "Number of protected branches",
       "description": "At least one branch is protected.",
       "config": {
@@ -29,6 +31,7 @@
     "rule3": {
       "enabled": true,
       "prio": 3,
+      "complexity": "medium",
       "title": "Share of open issues",
       "description": "Recently active issues get closed instead of staying open.",
       "config": {
@@ -46,6 +49,7 @@
         "tooling"
       ],
       "prio": 2,
+      "complexity": "high",
       "title": "Number of contributors",
       "description": "The project has a minimum number of contributors (community size, bus factor).",
       "config": { "excludeBots": true, "min": 5 }
@@ -56,6 +60,7 @@
         "component"
       ],
       "prio": 1,
+      "complexity": "high",
       "title": "License",
       "description": "The project uses an allowed license (allow list).",
       "config": {
@@ -69,6 +74,7 @@
     "rule6": {
       "enabled": true,
       "prio": 3,
+      "complexity": "low",
       "projectTypes": [
         "component",
         "tooling"
@@ -80,6 +86,7 @@
     "rule7": {
       "enabled": true,
       "prio": 3,
+      "complexity": "high",
       "title": "Forks",
       "description": "The project was forked often enough (adoption).",
       "config": { "min": 10 }
@@ -87,6 +94,7 @@
     "rule8": {
       "enabled": true,
       "prio": 2,
+      "complexity": "high",
       "title": "Stars",
       "description": "The project has enough stars (popularity).",
       "config": { "min": 20 }
@@ -94,6 +102,7 @@
     "rule9": {
       "enabled": false,
       "prio": 3,
+      "complexity": "high",
       "title": "Watching",
       "description": "The project has enough watchers (GitHub only).",
       "config": { "min": 20 },
@@ -104,6 +113,7 @@
     "rule10": {
       "enabled": true,
       "prio": 1,
+      "complexity": "low",
       "title": "Project is not archived nor disabled",
       "description": "The project is active: neither archived nor disabled.",
       "config": { "requirePublic": false, "archived": false, "disabled": false }
@@ -111,6 +121,7 @@
     "rule11": {
       "enabled": true,
       "prio": 2,
+      "complexity": "low",
       "title": "Readme available",
       "description": "The project has a sufficiently long README.",
       "config": { "minLength": 1000 }
@@ -118,6 +129,7 @@
     "rule12": {
       "enabled": true,
       "prio": 2,
+      "complexity": "low",
       "projectTypes": [
         "component",
         "tooling"
@@ -129,6 +141,7 @@
     "rule13": {
       "enabled": true,
       "prio": 2,
+      "complexity": "low",
       "title": "Community health",
       "description": "The project meets common community standards (health score and required files).",
       "config": {
@@ -144,6 +157,7 @@
     "rule14": {
       "enabled": true,
       "prio": 1,
+      "complexity": "low",
       "title": "Main branch is protected",
       "description": "The default branch is protected by branch protection.",
       "config": {
@@ -156,6 +170,7 @@
     "rule15": {
       "enabled": true,
       "prio": 1,
+      "complexity": "high",
       "title": "Project age",
       "description": "The project is mature and at least a minimum number of days old.",
       "config": { "min_days_old": 180 }
@@ -163,6 +178,7 @@
     "rule16": {
       "enabled": true,
       "prio": 3,
+      "complexity": "low",
       "title": "Last update",
       "description": "The project is maintained: the last activity is recent.",
       "config": { "dateField": "lastCodeActivity", "last_updated_days": 365 }
@@ -174,6 +190,7 @@
         "tooling"
       ],
       "prio": 2,
+      "complexity": "high",
       "title": "NPM downloads",
       "description": "The npm package is used enough.",
       "config": {
@@ -192,6 +209,7 @@
         "tooling"
       ],
       "prio": 1,
+      "complexity": "low",
       "title": "Check for security",
       "description": "The project has a security policy.",
       "config": {
@@ -209,6 +227,7 @@
     "rule19": {
       "enabled": true,
       "prio": 3,
+      "complexity": "low",
       "title": "Website available",
       "description": "The project names a website (homepage or Pages) and it is reachable.",
       "config": {
@@ -228,6 +247,7 @@
         "tooling"
       ],
       "prio": 2,
+      "complexity": "medium",
       "title": "CI workflow",
       "description": "The project has a CI pipeline and it succeeds.",
       "config": { "runsToCheck": 6, "minSuccessRate": 60, "maxRunAgeDays": 90 }
@@ -239,6 +259,7 @@
         "tooling"
       ],
       "prio": 2,
+      "complexity": "medium",
       "title": "PR/MR checked by CI",
       "description": "Pull and merge requests are checked automatically and the checks pass.",
       "config": { "prsToCheck": 5, "days": 180, "minPassedPercentage": 60, "onNoPullRequests": "fail" }
@@ -246,6 +267,7 @@
     "rule22": {
       "enabled": true,
       "prio": 0,
+      "complexity": "low",
       "title": "Security alerts active",
       "description": "Vulnerability and secret monitoring is enabled (needs admin rights or a license tier).",
       "config": {
@@ -259,6 +281,7 @@
     "rule23": {
       "enabled": true,
       "prio": 0,
+      "complexity": "low",
       "title": "Project board assigned",
       "description": "A project board is assigned to the project.",
       "config": { "min": 1, "includeClosed": false }
@@ -266,6 +289,7 @@
     "rule24": {
       "enabled": true,
       "prio": 3,
+      "complexity": "medium",
       "title": "Community score green",
       "description": "The community score is complete: all community standards are met.",
       "config": { "min_health_percentage": 100 }
@@ -273,6 +297,7 @@
     "rule25": {
       "enabled": true,
       "prio": 3,
+      "complexity": "low",
       "projectTypes": [
         "component",
         "tooling"
@@ -284,6 +309,7 @@
     "rule26": {
       "enabled": true,
       "prio": 3,
+      "complexity": "medium",
       "title": "Old issues handled",
       "description": "Old issues (older than 18 months) are still being handled.",
       "config": { "olderThanMonths": 18, "activityDays": 180, "minHandledPercentage": 50, "onNoOldIssues": "pass" }
@@ -295,6 +321,7 @@
         "tooling"
       ],
       "prio": 0,
+      "complexity": "medium",
       "title": "No critical vulnerabilities",
       "description": "There are no unresolved critical vulnerabilities (CVSS 9.0 and higher) in the latest release.",
       "config": {
@@ -312,6 +339,7 @@
         "tooling"
       ],
       "prio": 0,
+      "complexity": "medium",
       "title": "High vulnerabilities",
       "description": "There are only a few unresolved high vulnerabilities (CVSS 7.0 to 8.9).",
       "config": {
@@ -329,6 +357,7 @@
         "tooling"
       ],
       "prio": 1,
+      "complexity": "high",
       "title": "Active maintainers",
       "description": "Enough people with merge rights are active, so there is no single point of failure.",
       "config": { "min": 2, "activityDays": 180, "excludeBots": true }
@@ -336,6 +365,7 @@
     "rule30": {
       "enabled": true,
       "prio": 2,
+      "complexity": "medium",
       "projectTypes": [
         "component",
         "tooling"
@@ -347,6 +377,7 @@
     "rule31": {
       "enabled": true,
       "prio": 2,
+      "complexity": "medium",
       "projectTypes": [
         "component",
         "tooling"
@@ -358,6 +389,7 @@
     "rule32": {
       "enabled": true,
       "prio": 2,
+      "complexity": "medium",
       "projectTypes": [
         "component",
         "tooling"
@@ -381,6 +413,7 @@
         "tooling"
       ],
       "prio": 2,
+      "complexity": "medium",
       "title": "Dependency freshness",
       "description": "Most direct dependencies allow the current major version.",
       "config": {
@@ -394,6 +427,7 @@
     "rule34": {
       "enabled": true,
       "prio": 3,
+      "complexity": "low",
       "title": "Code of conduct",
       "description": "The project has a code of conduct.",
       "config": {
@@ -411,6 +445,7 @@
     "rule35": {
       "enabled": true,
       "prio": 2,
+      "complexity": "low",
       "title": "Contribution guide",
       "description": "A CONTRIBUTING file explains how to contribute.",
       "config": {
@@ -432,6 +467,7 @@
         "tooling"
       ],
       "prio": 3,
+      "complexity": "low",
       "title": "Private vulnerability reporting",
       "description": "Vulnerabilities can be reported privately through the Security tab of the repository (GitHub only).",
       "config": {},
@@ -442,6 +478,7 @@
     "rule37": {
       "enabled": true,
       "prio": 3,
+      "complexity": "medium",
       "title": "Issue closure rate",
       "description": "Most issues opened in the last year are closed.",
       "config": { "days": 365, "minClosedPercentage": 60, "onNoIssues": "pass" }
@@ -449,6 +486,7 @@
     "rule38": {
       "enabled": true,
       "prio": 2,
+      "complexity": "low",
       "title": "Default branch activity",
       "description": "The default branch received a recent commit.",
       "config": { "last_commit_days": 90, "excludeBots": false }
@@ -460,6 +498,7 @@
         "tooling"
       ],
       "prio": 1,
+      "complexity": "low",
       "title": "Security checks configured",
       "description": "Automatic security checks are set up (dependency updates, code scanning).",
       "config": {
@@ -473,6 +512,7 @@
     "rule40": {
       "enabled": true,
       "prio": 1,
+      "complexity": "low",
       "title": "README has content",
       "description": "The project has a README with at least some text.",
       "config": { "minLength": 10 }
@@ -480,6 +520,7 @@
     "rule41": {
       "enabled": true,
       "prio": 1,
+      "complexity": "low",
       "title": "License present",
       "description": "The project states a license that the platform recognizes.",
       "config": {
@@ -499,6 +540,7 @@
         "tooling"
       ],
       "prio": 3,
+      "complexity": "low",
       "title": "Changelog",
       "description": "Changes are documented in a changelog or in the release notes.",
       "config": {
@@ -521,6 +563,7 @@
         "tooling"
       ],
       "prio": 2,
+      "complexity": "medium",
       "title": "Package maintained",
       "description": "The npm package is not deprecated and its latest version is recent.",
       "config": { "maxAgeDays": 730, "onMissingPackage": "skip" }
@@ -532,6 +575,7 @@
         "tooling"
       ],
       "prio": 2,
+      "complexity": "high",
       "title": "Bus factor",
       "description": "Not almost all commits come from a single person.",
       "config": { "maxTopSharePercentage": 80, "excludeBots": true }
@@ -542,6 +586,7 @@
         "component"
       ],
       "prio": 2,
+      "complexity": "high",
       "title": "Owned by an organization",
       "description": "The project belongs to an organization or group, not to a personal account.",
       "config": {}
@@ -549,6 +594,7 @@
     "rule46": {
       "enabled": true,
       "prio": 2,
+      "complexity": "medium",
       "title": "Not a fork",
       "description": "The project is an original repository, not a fork.",
       "config": {}
@@ -556,6 +602,7 @@
     "rule47": {
       "enabled": true,
       "prio": 2,
+      "complexity": "medium",
       "title": "Documentation",
       "description": "The project has documentation: a docs folder or a website.",
       "config": {
@@ -574,6 +621,7 @@
         "component"
       ],
       "prio": 2,
+      "complexity": "low",
       "title": "npm license matches",
       "description": "The license of the npm package is the license of the repository.",
       "config": { "onMissingPackage": "skip" }
@@ -581,6 +629,7 @@
     "rule49": {
       "enabled": true,
       "prio": 2,
+      "complexity": "low",
       "title": "Merged feature branches",
       "description": "Changes reach the project through branches that are merged as pull or merge requests, not counting bots.",
       "config": { "days": 365, "min": 5, "excludeBots": true }

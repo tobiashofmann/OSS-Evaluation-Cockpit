@@ -19,6 +19,12 @@ describe('reference config', () => {
     const blocks = [...section.matchAll(/```json\n([\s\S]*?)```/g)].map((m) => JSON.parse(m[1]!) as { $schema?: string });
     expect(blocks.find((b) => b.$schema)).toEqual(load('config.schema.json'));
   });
+  it('RULES.md section 2.1 lists the complexity of every rule as in config.json', () => {
+    const section = readFileSync('RULES.md', 'utf8').split('\n### 2.1 ')[1]!.split('\n## 3. ')[0]!;
+    const rows = [...section.matchAll(/^\| (rule\d+) \| (.+) \| `(\w+)` \|$/gm)].map((m) => m.slice(1));
+    const { rules } = JSON.parse(readFileSync('config/config.json', 'utf8')) as { rules: Record<string, { title: string; complexity: string }> };
+    expect(rows).toEqual(Object.entries(rules).map(([id, r]) => [id, r.title, r.complexity]));
+  });
   it('config.json is valid and defines all rules required by the schema', () => {
     const cfg = validateConfigData(load('config.json'));
     expect(Object.keys(cfg.rules).sort()).toEqual([...(load('config.schema.json') as { properties: { rules: { required: string[] } } }).properties.rules.required].sort());

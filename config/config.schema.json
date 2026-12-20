@@ -1851,6 +1851,14 @@
           ],
           "description": "0 bedingt: nur aktiv, wenn die Voraussetzung aus Abschnitt 5 erfüllt ist, kein Einfluss auf den Gesamtstatus. 1 kritisch (rot), 2 Warnung (gelb), 3 Information (blau)."
         },
+        "complexity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "Allgemeiner Aufwand, eine nicht bestandene Regel zu erfüllen, unabhängig vom Projekt (Abschnitt 2.1). Ohne Angabe: nicht eingeschätzt."
+        },
         "url": {
           "type": "string"
         },

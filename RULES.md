@@ -45,7 +45,7 @@ Spalte „Plattform":
 - **nur GH:** auf GL nicht prüfbar. Die Regel wird für GL-Repos übersprungen.
 
 | ID | Name | Prio | Plattform | Was wird geprüft | Wie wird geprüft | Zusätzliche Validierungen | Womit (GitHub) | Womit (GitLab) |
-|----|------|------|-----------|------------------|------------------|---------------------------|----------------|----------------|
+| ---- | ------ | ------ | ----------- | ------------------ | ------------------ | --------------------------- | ---------------- | ---------------- |
 | rule1 | Number of branches | 3 | GH + GL | Das Projekt hat mehrere Branches (z. B. PRD und DEV). | Anzahl der Branches ≥ `min` (2). Nur Information: kurzlebige Branches und Trunk-based Development sind gute Praxis. | Branches, deren Name zu `ignoreBranchPatterns` passt (Standard `dependabot/*`, `renovate/*`), nicht mitzählen, sonst erfüllen Bot-Branches die Regel. Alle Seiten laden. | `GET /repos/{owner}/{repo}/branches`, Länge von `data`. | `GET /projects/:id/repository/branches` (`per_page=100`), Länge der Liste. |
 | rule2 | Number of protected branches | 2 | GH + GL | Mindestens ein Branch ist geschützt. | Anzahl der Branches mit `protected === true` ≥ `minProtectedBranches` (1). | Alle Seiten laden. Nur Branches zählen, deren Name zu `branchPatterns` passt (Standard `*`), z. B. `main`, `release/*`. | `GET /repos/{owner}/{repo}/branches`, Feld `protected` je Branch. | `GET /projects/:id/repository/branches`, Feld `protected` je Branch. |
 | rule3 | Share of open issues | 3 | GH + GL | Kürzlich aktive Issues werden erledigt, statt offen zu bleiben. | Von den Issues, die seit `jetzt − days` (365) geändert wurden, sind höchstens `maxOpenPercentage` (50 %) noch offen ⇒ erfüllt. Keine solchen Issues ⇒ `onNoIssues` (`pass`/`fail`, Standard `pass`). | Ein Anteil statt einer Anzahl, damit große, aktive Projekte nicht wegen ihrer Größe durchfallen. (GH) Pull Requests ausschließen (`excludePullRequests`, Standard true). Issues deaktiviert ⇔ `has_issues` bzw. `issues_enabled === false` im Projektobjekt, nicht auf einen Fehlercode verlassen; dann entscheidet `onIssuesDisabled` (`pass`/`fail`, Standard `pass`). Zwei Zählabfragen statt alle Issues zu laden. | Search API, je Abfrage nur `total_count` (`per_page=1`): `GET /search/issues?q=repo:{owner}/{repo} is:issue updated:>={Datum}` (gesamt) und mit zusätzlichem `is:open` (offen). Ohne `excludePullRequests` entfällt `is:issue`. | `GET /projects/:id/issues?state=all&updated_after={ISO-Datum}` (gesamt) und `state=opened` (offen), jeweils Header `X-Total` (`per_page=1`). Merge Requests sind in dieser Liste nicht enthalten. |
@@ -95,6 +95,70 @@ Spalte „Plattform":
 | rule47 | Documentation | 2 | GH + GL (GL eingeschränkt) | Das Projekt hat eine Dokumentation. | Ein Ordner aus `docsPaths` (`docs`, `doc`, `documentation`) ist nicht leer ODER (mit `acceptWebsite`, Standard true) das Projekt nennt eine Homepage oder hat eine Pages-Seite ODER (nur Projekttyp `guidance`) die README hat mindestens `guidanceReadmeMinLength` (2000) Zeichen ⇒ erfüllt. | Bei Guidance-Projekten ist der Inhalt oft selbst die Dokumentation und liegt in eigenen Ordnern statt in `docs/`; 0 schaltet das aus. Ob die Website erreichbar ist, prüft rule19. Pages-Abfrage und README werden mit rule19 bzw. rule11 und rule40 geteilt. | `GET /repos/{owner}/{repo}/contents/{path}`; Feld `homepage`; `GET /repos/{owner}/{repo}/pages`. | `GET /projects/:id/repository/tree?path={path}`; Pages über `GET /projects/:id/pages`. GL hat kein Homepage-Feld. |
 | rule48 | npm license matches | 2 | GH + GL | Das npm-Paket steht unter derselben Lizenz wie das Repository. | Lizenz der Version `latest` gleich der Repo-Lizenz (ohne Beachtung der Groß- und Kleinschreibung) ⇒ erfüllt. Eine fehlende Lizenz auf einer Seite ⇒ nicht erfüllt. Ohne `npmPackage` entscheidet `onMissingPackage` (`skip`/`fail`, Standard `skip`). | Lizenz als Text oder in der alten Form `{ "type": … }`. SPDX-Ausdrücke wie `(MIT OR Apache-2.0)` werden als Text verglichen. Paket unbekannt (404) ⇒ nicht erfüllt. | npm-Registry: `versions[latest].license`, sonst `license`; Repo-Lizenz wie rule5. | Wie GitHub. |
 | rule49 | Merged feature branches | 2 | GH + GL | Änderungen kommen über Feature-Branches ins Projekt, die als PR/MR gemergt und damit prüfbar werden, statt direkt auf den Hauptbranch zu gehen. Wichtig vor allem bei KI-gestützter Entwicklung. | Anzahl der in den letzten `days` (365) Tagen gemergten PRs/MRs ≥ `min` (5) ⇒ erfüllt. Mit `excludeBots` (Standard true) zählen PRs/MRs von Bots (z. B. Dependabot, Renovate) nicht. | Gelesen werden die 100 zuletzt aktualisierten gemergten PRs/MRs, daher ist `min` auf 100 begrenzt; nach `mergedAt` filtern. (GH) Bot: `author.__typename === "Bot"` oder Login endet auf `[bot]` bzw. beginnt mit `renovate`/`dependabot`. (GL) Bot nur heuristisch über den Benutzernamen. Die Liste wird mit rule32 geteilt. | GraphQL: `repository(owner, name) { pullRequests(states: MERGED, first: 100, orderBy: {field: UPDATED_AT, direction: DESC}) { nodes { mergedAt author { login __typename } } } }`. | `GET /projects/:id/merge_requests?state=merged&order_by=updated_at&sort=desc&per_page=100`, Felder `merged_at`, `author.username`. |
+
+### 2.1 Komplexität der Aufgaben
+
+Die Projektseite zeigt für gelbe und rote Projekte, was bis Blau und Grün zu tun ist. Jede Regel hat dafür in `config.json` eine `complexity`. Sie ist eine allgemeine Einschätzung und hängt nicht vom Projekt ab; auf Status und Score hat sie keinen Einfluss.
+
+| Wert | Kriterium | Beispiele |
+| --- | --- | --- |
+| `low` | Ohne nennenswerten Aufwand machbar: eine Datei anlegen, eine Einstellung ändern oder ein Arbeitsprinzip einhalten. | Issue-Template, SECURITY.md, Branch-Schutz, Webseite mit GitHub Pages, Feature-Branches |
+| `medium` | Mehrere Schritte, Arbeit am Code oder regelmäßiger Fleiß, vom Projekt selbst leistbar. | CI-Pipeline, Abhängigkeiten aktualisieren, Issues zügig beantworten |
+| `high` | Das Projekt kann es nicht allein erreichen: Es hängt von anderen Personen, Organisationen oder von der Zeit ab. | weiterer Maintainer, Übernahme durch eine Organisation, Stars, Lizenzwechsel (Zustimmung aller Beteiligten), Mindestalter |
+
+Einstufung je Regel (Werte aus `config.json`):
+
+| Regel | Titel | Komplexität |
+| --- | --- | --- |
+| rule1 | Number of branches | `low` |
+| rule2 | Number of protected branches | `low` |
+| rule3 | Share of open issues | `medium` |
+| rule4 | Number of contributors | `high` |
+| rule5 | License | `high` |
+| rule6 | Wiki has content | `low` |
+| rule7 | Forks | `high` |
+| rule8 | Stars | `high` |
+| rule9 | Watching | `high` |
+| rule10 | Project is not archived nor disabled | `low` |
+| rule11 | Readme available | `low` |
+| rule12 | Releases available | `low` |
+| rule13 | Community health | `low` |
+| rule14 | Main branch is protected | `low` |
+| rule15 | Project age | `high` |
+| rule16 | Last update | `low` |
+| rule17 | NPM downloads | `high` |
+| rule18 | Check for security | `low` |
+| rule19 | Website available | `low` |
+| rule20 | CI workflow | `medium` |
+| rule21 | PR/MR checked by CI | `medium` |
+| rule22 | Security alerts active | `low` |
+| rule23 | Project board assigned | `low` |
+| rule24 | Community score green | `medium` |
+| rule25 | Issue template | `low` |
+| rule26 | Old issues handled | `medium` |
+| rule27 | No critical vulnerabilities | `medium` |
+| rule28 | High vulnerabilities | `medium` |
+| rule29 | Active maintainers | `high` |
+| rule30 | OpenSSF Scorecard | `medium` |
+| rule31 | Release cadence | `medium` |
+| rule32 | Issue response time | `medium` |
+| rule33 | Dependency freshness | `medium` |
+| rule34 | Code of conduct | `low` |
+| rule35 | Contribution guide | `low` |
+| rule36 | Private vulnerability reporting | `low` |
+| rule37 | Issue closure rate | `medium` |
+| rule38 | Default branch activity | `low` |
+| rule39 | Security checks configured | `low` |
+| rule40 | README has content | `low` |
+| rule41 | License present | `low` |
+| rule42 | Changelog | `low` |
+| rule43 | Package maintained | `medium` |
+| rule44 | Bus factor | `high` |
+| rule45 | Owned by an organization | `high` |
+| rule46 | Not a fork | `medium` |
+| rule47 | Documentation | `medium` |
+| rule48 | npm license matches | `low` |
+| rule49 | Merged feature branches | `low` |
 
 ## 3. JSON-Schema für `config.json`
 
@@ -490,6 +554,7 @@ Beispiel: rule6 und rule9 abschalten, rule12 auch Pre-Releases zählen lassen, r
         },
         "prio": { "enum": [0, 1, 2, 3], "description": "0 bedingt: nur aktiv, wenn die Voraussetzung aus Abschnitt 5 erfüllt ist, kein Einfluss auf den Gesamtstatus. 1 kritisch (rot), 2 Warnung (gelb), 3 Information (blau)." },
         "url": { "type": "string" },
+        "complexity": { "enum": ["low", "medium", "high"], "description": "Allgemeiner Aufwand, eine nicht bestandene Regel zu erfüllen, unabhängig vom Projekt (Abschnitt 2.1). Ohne Angabe: nicht eingeschätzt." },
         "title": { "type": "string", "minLength": 1 },
         "description": { "type": "string", "minLength": 1 },
         "config": { "type": "object" }
@@ -599,7 +664,7 @@ Prio 0 kennzeichnet bedingte Regeln. Sie lassen sich nur prüfen, wenn der Token
 - Die Spalte „Prio ohne Bedingung" nennt die Prio, die die Regel ohne Voraussetzung hätte. Setzt man `prio` in der Config auf diesen Wert, zählt die Regel wieder im Gesamtstatus.
 
 | Regel | Prio ohne Bedingung | Voraussetzung GitHub | Voraussetzung GitLab | Prüfung der Voraussetzung |
-|-------|---------------------|----------------------|----------------------|---------------------------|
+| ------- | --------------------- | ---------------------- | ---------------------- | --------------------------- |
 | rule22 Security alerts active | 1 | Token mit Admin-Recht auf das Repo, denn Dependabot-Alerts und `security_and_analysis` sind sonst nicht lesbar. | Keine technische Voraussetzung, geprüft werden nur Dateien (CI-Templates). Dependency Scanning wirkt nur in der Stufe Ultimate. | GH: `permissions.admin === true` im Repo-Objekt. |
 | rule27 No critical vulnerabilities | 1 | Quelle `alerts`: Token mit Zugriff auf Dependabot-Alerts (Admin oder Security Manager). Quelle `osv`: `npmPackage` ist gesetzt. | Quelle `alerts`: Stufe Ultimate (Vulnerability Report) und Rolle Developer oder höher. Quelle `osv`: `npmPackage` ist gesetzt. | Mindestens eine Quelle aus `sources` ist verfügbar. Probe `alerts` (GH): `GET /repos/{owner}/{repo}/dependabot/alerts?per_page=1` liefert 200. Probe `alerts` (GL): die GraphQL-Abfrage `vulnerabilitySeveritiesCount` liefert einen Wert statt `null` oder eines Fehlers. |
 | rule28 High vulnerabilities | 2 | Wie rule27. | Wie rule27. | Wie rule27 (die Daten werden gemeinsam abgerufen). |

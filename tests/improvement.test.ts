@@ -11,7 +11,7 @@ const run = (list: FailedRule[], optionalTolerance?: number, infoTolerance?: num
   status: computeStatus(list.map((f) => ({ ...f, title: '', description: '', result: false })), { optionalTolerance, infoTolerance }),
   failed: list, optionalTolerance, infoTolerance,
 });
-const shape = (r: Parameters<typeof improvementPlan>[0]): unknown => improvementPlan(r).map((s) => [s.target, s.groups.map((g) => [g.prio, g.needed, g.rules.length])]);
+const shape = (r: Parameters<typeof improvementPlan>[0]): unknown => improvementPlan(r).map((s) => [s.target, s.groups.map((g) => [g.prio, g.needed, g.total])]);
 
 describe('improvementPlan', () => {
   it('lists what is needed for blue, then what green needs in addition', () => {
@@ -29,8 +29,8 @@ describe('improvementPlan', () => {
     expect(improvementPlan(run(failed(3)))).toEqual([]);
     expect(improvementPlan(run([]))).toEqual([]);
   });
-  it('sorts the easiest task first and rules without a complexity last', () => {
-    const rules = { r0: {}, r1: { complexity: 'high' }, r2: { complexity: 'low' }, r3: { complexity: 'medium' } } as const;
-    expect(improvementPlan(run(failed(1, 1, 1, 1)), rules)[0]!.groups[0]!.rules.map((r) => r.id)).toEqual(['r2', 'r3', 'r1', 'r0']);
+  it('groups the tasks by complexity, easiest first and rules without a complexity last', () => {
+    const rules = { r0: {}, r1: { complexity: 'high' }, r2: { complexity: 'low' }, r3: { complexity: 'low' } } as const;
+    expect(improvementPlan(run(failed(1, 1, 1, 1)), rules)[0]!.groups[0]!.levels.map((l) => [l.complexity, l.rules.map((r) => r.id)])).toEqual([['low', ['r2', 'r3']], ['high', ['r1']], [undefined, ['r0']]]);
   });
 });

@@ -94,7 +94,7 @@ const de: Messages = {
   steps: {
     title: 'Nächste Schritte', subtitle: 'Was dem Projekt für einen besseren Status fehlt, laut letztem Testlauf. Die Komplexität ist eine allgemeine Einschätzung je Check und nicht projektspezifisch.',
     blue: 'Für „Bestanden mit Hinweisen“', green: 'Für „Bestanden“', greenAfter: 'Zusätzlich für „Bestanden“',
-    all: 'alle {n}', some: 'mindestens {k} von {n}, frei wählbar', complexity: 'Komplexität: {level}', low: 'niedrig', medium: 'mittel', high: 'hoch', unrated: 'nicht eingeschätzt',
+    all: 'alle {n}', some: 'mindestens {k} von {n}, frei wählbar', low: 'Niedrig', medium: 'Mittel', high: 'Hoch', unrated: 'Nicht eingeschätzt',
   },
   run: {
     title: 'Testlauf {date}', subtitle: 'Lauf {i} von {n} für {project}', again: 'Erneut ausführen', deleteRun: 'Testlauf löschen', deleteTitle: 'Testlauf löschen?', deleteText: 'Der Testlauf vom {date} wird gelöscht. Andere Läufe bleiben erhalten.', deleted: 'Testlauf gelöscht.', saveAsVariant: 'Als Variante speichern', variant: 'Variante:', optTolerance: 'Optionale Toleranz:', tolerance: 'Informative Toleranz:', pts: 'Pkt.', kpiFailedN: '{n} fehlgeschlagen', colCondition: 'Bedingung', previous: 'Vorheriger Lauf', next: 'Nächster Lauf', latest: 'Aktuell',

@@ -8,8 +8,8 @@
 - Nächste Schritte bis Blau oder Grün
 
 ## Beschreibung
-- Projektseite zeigt bei Gelb und Rot eine Liste der Aufgaben
-- Getrennt nach Blau und zusätzlich Grün, einfachste Aufgabe zuerst
+- Info-Button neben dem Score öffnet bei Gelb und Rot die Liste der Aufgaben
+- Getrennt nach Blau und zusätzlich Grün, nach Komplexität gruppiert, einfachste zuerst
 - Jede Aufgabe mit allgemeiner Komplexität: niedrig, mittel oder hoch
 - Ziel: auf einen Blick sehen, was für eine bessere Bewertung zu tun ist
 
@@ -48,4 +48,4 @@
 - [x] Berechnung, Anzeige und Texte en/de/pt-BR — KI — nächster Schritt
 - [x] Tests, Testtabelle, RULES.md, UI-DESIGN.md — KI — vor dem Merge
 - [x] Einstufungen prüfen und freigeben — Projektverantwortlicher — vor dem Merge
-- [ ] Merge nach main — Projektverantwortlicher — vor dem Merge
+- [x] Merge nach main — Projektverantwortlicher — vor dem Merge

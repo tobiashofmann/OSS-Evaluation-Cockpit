@@ -3,13 +3,21 @@
 import type { FailedRule, RunSummary } from './results';
 import type { Complexity, Prio } from './types';
 
+/** Failed rules with the same complexity; `complexity` is missing for rules that are not rated. */
+export interface ImprovementLevel {
+  complexity?: Complexity;
+  rules: FailedRule[];
+}
+
 /** Failed rules of one priority, of which a number has to be fulfilled. */
 export interface ImprovementGroup {
   prio: Prio;
-  /** How many of `rules` have to pass; the project may choose which. */
+  /** How many of the failed rules have to pass; the project may choose which. */
   needed: number;
-  /** All failed rules of the priority, easiest first. */
-  rules: (FailedRule & { complexity?: Complexity })[];
+  /** Number of failed rules of the priority. */
+  total: number;
+  /** All failed rules of the priority by complexity, easiest first; levels without rules are left out. */
+  levels: ImprovementLevel[];
 }
 
 /** What has to be done to reach a status. */
@@ -34,12 +42,12 @@ export function improvementPlan(
 ): ImprovementStage[] {
   if (run.status !== 'yellow' && run.status !== 'red') return [];
   const group = (prio: Prio, tolerance: number): ImprovementGroup[] => {
-    const failed = run.failed
-      .filter((f) => f.prio === prio)
-      .map((f) => ({ ...f, complexity: rules[f.id]?.complexity }))
-      .sort((a, b) => COMPLEXITY_ORDER.indexOf(a.complexity) - COMPLEXITY_ORDER.indexOf(b.complexity));
+    const failed = run.failed.filter((f) => f.prio === prio);
+    const levels = COMPLEXITY_ORDER
+      .map((complexity) => ({ complexity, rules: failed.filter((f) => rules[f.id]?.complexity === complexity) }))
+      .filter((level) => level.rules.length > 0);
     const needed = failed.length - tolerance;
-    return needed > 0 ? [{ prio, needed, rules: failed }] : [];
+    return needed > 0 ? [{ prio, needed, total: failed.length, levels }] : [];
   };
   const first = [...group(1, 0), ...group(2, run.optionalTolerance ?? 0)];
   const informative = group(3, run.infoTolerance ?? 0);

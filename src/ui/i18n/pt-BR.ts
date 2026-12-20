@@ -94,7 +94,7 @@ const ptBR: Messages = {
   steps: {
     title: 'Próximos passos', subtitle: 'O que falta ao projeto para um status melhor, segundo o último teste. A complexidade é uma estimativa geral por verificação, não específica deste projeto.',
     blue: 'Para “Aprovado com observações”', green: 'Para “Aprovado”', greenAfter: 'Além disso, para “Aprovado”',
-    all: 'todas as {n}', some: 'pelo menos {k} de {n}, à escolha', complexity: 'Complexidade: {level}', low: 'baixa', medium: 'média', high: 'alta', unrated: 'não avaliada',
+    all: 'todas as {n}', some: 'pelo menos {k} de {n}, à escolha', low: 'Baixa', medium: 'Média', high: 'Alta', unrated: 'Não avaliada',
   },
   run: {
     title: 'Execução de teste {date}', subtitle: 'Execução {i} de {n} para {project}', again: 'Executar novamente', deleteRun: 'Excluir execução', deleteTitle: 'Excluir execução de teste?', deleteText: 'A execução de teste de {date} será excluída. As outras permanecem.', deleted: 'Execução de teste excluída.', saveAsVariant: 'Salvar como variante', variant: 'Variante:', optTolerance: 'Tolerância opcional:', tolerance: 'Tolerância informativa:', pts: 'pts', kpiFailedN: '{n} reprovadas', colCondition: 'Condição', previous: 'Execução anterior', next: 'Próxima execução', latest: 'Mais recente',

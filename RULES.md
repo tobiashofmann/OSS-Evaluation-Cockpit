@@ -98,7 +98,7 @@ Spalte „Plattform":
 
 ### 2.1 Komplexität der Aufgaben
 
-Die Projektseite zeigt für gelbe und rote Projekte, was bis Blau und Grün zu tun ist. Jede Regel hat dafür in `config.json` eine `complexity`. Sie ist eine allgemeine Einschätzung und hängt nicht vom Projekt ab; auf Status und Score hat sie keinen Einfluss.
+Die Projektseite zeigt für gelbe und rote Projekte über den Info-Button neben dem Score, was bis Blau und Grün zu tun ist. Jede Regel hat dafür in `config.json` eine `complexity`. Sie ist eine allgemeine Einschätzung und hängt nicht vom Projekt ab; auf Status und Score hat sie keinen Einfluss.
 
 | Wert | Kriterium | Beispiele |
 | --- | --- | --- |

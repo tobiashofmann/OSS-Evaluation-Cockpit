@@ -154,7 +154,7 @@ async function remove(): Promise<void> {
       </template>
       <template #facts>
         <div><div class="l">{{ t('project.status') }}</div><StatusBadge :status="latest?.status ?? 'none'" large /></div>
-        <div><div class="l" :title="t('legend.scoreText')">{{ t('project.passRate') }}</div><div class="v-big num">{{ latest ? score(latest.counts) : '–' }}</div></div>
+        <div><div class="l" :title="t('legend.scoreText')">{{ t('project.passRate') }}</div><div class="score"><span class="v-big num">{{ latest ? score(latest.counts) : '–' }}</span><NextSteps v-if="latest" :run="latest" :results="latestResults" :rules="rules?.rules" /></div></div>
         <div>
           <div class="l">{{ t('project.lastRun') }}</div>
           <div v-if="latest" class="v-big"><router-link :to="`/project/${id}/run/${latest.id}`">{{ formatDate(latest.at, locale) }}</router-link></div>
@@ -218,8 +218,6 @@ async function remove(): Promise<void> {
       </EmptyState>
 
       <template v-else>
-        <NextSteps v-if="latest" :run="latest" :results="latestResults" :rules="rules?.rules" />
-
         <section class="card">
           <div class="card-h"><h3>{{ t('project.trend') }}</h3><p>{{ t('project.trendSub') }}</p></div>
           <div class="card-b">
@@ -285,6 +283,7 @@ async function remove(): Promise<void> {
 <style scoped>
 .h2 { margin: 0; font-size: 1rem; }
 .htags { margin: 0; }
+.score { display: flex; align-items: center; gap: .25rem; }
 .row { display: flex; }
 .pad { padding: 0 1rem 1rem; margin: 0; }
 .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; }

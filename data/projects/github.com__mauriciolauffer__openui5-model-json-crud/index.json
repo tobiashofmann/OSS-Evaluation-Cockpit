@@ -10,6 +10,33 @@
   "description": "An OpenUI5 library which extends JSONModel to support CRUD (Create, Read, Update, Delete) operations.",
   "runs": [
     {
+      "id": "20261220T084520Z-default",
+      "at": "2026-12-20T08:45:20.077Z",
+      "status": "red",
+      "counts": { "passed": 32, "failed": 15, "errors": 0, "score": 76 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule43", "prio": 2 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule45", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T165051Z-default",
       "at": "2026-12-19T16:50:51.968Z",
       "status": "red",

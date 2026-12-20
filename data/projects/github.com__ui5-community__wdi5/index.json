@@ -10,6 +10,27 @@
   "description": "WebdriverIO plugin for testing UI5 browser-based apps",
   "runs": [
     {
+      "id": "20261220T084150Z-default",
+      "at": "2026-12-20T08:41:50.023Z",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 9, "errors": 0, "score": 91 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261219T164721Z-default",
       "at": "2026-12-19T16:47:21.480Z",
       "status": "red",

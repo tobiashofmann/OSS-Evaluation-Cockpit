@@ -9,6 +9,27 @@
   "url": "https://github.com/vitejs/vite-plugin-vue",
   "runs": [
     {
+      "id": "20261220T085250Z-default",
+      "at": "2026-12-20T08:52:50.103Z",
+      "status": "yellow",
+      "counts": { "passed": 34, "failed": 9, "errors": 0, "score": 91 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule37", "prio": 3 },
+        { "id": "rule47", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T165843Z-default",
       "at": "2026-12-19T16:58:43.571Z",
       "status": "yellow",

@@ -10,6 +10,28 @@
   "description": "An event queue that enables secure transactional processing of asynchronous and periodic events, featuring instant event processing with Redis Pub/Sub and load distribution across all application instances.",
   "runs": [
     {
+      "id": "20261220T084928Z-default",
+      "at": "2026-12-20T08:49:28.159Z",
+      "status": "blue",
+      "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 89 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T165459Z-default",
       "at": "2026-12-19T16:54:59.934Z",
       "status": "blue",

@@ -10,6 +10,33 @@
   "description": "WebdriverIO service for running QUnit browser-based tests and dynamically converting them to wdio test suites.",
   "runs": [
     {
+      "id": "20261220T084406Z-default",
+      "at": "2026-12-20T08:44:06.040Z",
+      "status": "red",
+      "counts": { "passed": 29, "failed": 15, "errors": 0, "score": 75 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule37", "prio": 3 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T164937Z-default",
       "at": "2026-12-19T16:49:37.877Z",
       "status": "red",

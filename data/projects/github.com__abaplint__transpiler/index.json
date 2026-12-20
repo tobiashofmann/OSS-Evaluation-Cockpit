@@ -9,6 +9,33 @@
   "url": "https://github.com/abaplint/transpiler",
   "runs": [
     {
+      "id": "20261220T083859Z-default",
+      "at": "2026-12-20T08:38:59.397Z",
+      "status": "red",
+      "counts": { "passed": 29, "failed": 15, "errors": 0, "score": 75 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule12", "prio": 2 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule30", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule41", "prio": 1 },
+        { "id": "rule42", "prio": 3 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T164430Z-default",
       "at": "2026-12-19T16:44:30.774Z",
       "status": "red",

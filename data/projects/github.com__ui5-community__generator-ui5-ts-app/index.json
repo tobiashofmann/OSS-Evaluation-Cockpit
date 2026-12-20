@@ -10,6 +10,36 @@
   "description": "Yeoman-based (sub-)generator for a basic UI5 application based on TypeScript",
   "runs": [
     {
+      "id": "20261220T084609Z-default",
+      "at": "2026-12-20T08:46:09.990Z",
+      "status": "red",
+      "counts": { "passed": 20, "failed": 18, "errors": 0, "score": 62 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule12", "prio": 2 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule42", "prio": 3 },
+        { "id": "rule47", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T165141Z-default",
       "at": "2026-12-19T16:51:41.792Z",
       "status": "red",

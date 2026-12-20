@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:59:07.666Z",
+  "generatedAt": "2026-12-20T08:53:14.074Z",
   "rules": {
     "rule1": {
       "enabled": true,
@@ -61,7 +61,8 @@
       "config": {
         "licenses": [
           "MIT",
-          "Apache-2.0"
+          "Apache-2.0",
+          "ISC"
         ]
       }
     },

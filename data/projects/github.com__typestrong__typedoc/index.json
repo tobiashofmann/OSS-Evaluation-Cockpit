@@ -9,6 +9,28 @@
   "url": "https://github.com/TypeStrong/TypeDoc",
   "runs": [
     {
+      "id": "20261220T085226Z-default",
+      "at": "2026-12-20T08:52:26.144Z",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 10, "errors": 0, "score": 83 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule2", "prio": 2 },
+        { "id": "rule14", "prio": 1 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule30", "prio": 2 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule39", "prio": 1 }
+      ]
+    },
+    {
       "id": "20261219T165819Z-default",
       "at": "2026-12-19T16:58:19.614Z",
       "status": "red",

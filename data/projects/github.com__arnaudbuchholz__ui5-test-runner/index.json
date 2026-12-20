@@ -10,6 +10,28 @@
   "description": "Standalone test runner for UI5",
   "runs": [
     {
+      "id": "20261220T084252Z-default",
+      "at": "2026-12-20T08:42:52.013Z",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 10, "errors": 0, "score": 88 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261219T164823Z-default",
       "at": "2026-12-19T16:48:23.351Z",
       "status": "red",

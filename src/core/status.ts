@@ -59,3 +59,27 @@ export function computeStatus(results: readonly RuleResult[], options: StatusOpt
   if (failures(3) > (options.infoTolerance ?? 0)) return 'blue';
   return 'green';
 }
+
+/** How many more checks may fail before the status drops. */
+export interface StatusBuffer {
+  /** Further optional (prio 2) failures without a change; one more gives yellow, from green as well as from blue. */
+  optional: number;
+  /** Further informative (prio 3) failures without a change; one more gives blue. Missing if the status is blue already. */
+  informative?: number;
+  /** One buffer is used up: a single further failure of this type changes the status. */
+  tight: boolean;
+}
+
+/**
+ * How safe a green or blue status is. Mandatory (prio 1) rules have no buffer: one failure always gives red.
+ * @param run status, failed rules and tolerances of a run
+ * @returns `undefined` for other statuses, which have no tolerance left to use
+ */
+export function statusBuffer(run: StatusOptions & { status: Status; failed: readonly Pick<RuleResult, 'prio'>[] }): StatusBuffer | undefined {
+  if (run.status !== 'green' && run.status !== 'blue') return undefined;
+  const left = (prio: number, tolerance = 0): number => Math.max(0, tolerance - run.failed.filter((f) => f.prio === prio).length);
+  const optional = left(2, run.optionalTolerance);
+  if (run.status === 'blue') return { optional, tight: optional === 0 };
+  const informative = left(3, run.infoTolerance);
+  return { optional, informative, tight: Math.min(optional, informative) === 0 };
+}

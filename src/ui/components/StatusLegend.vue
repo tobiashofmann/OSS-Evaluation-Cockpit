@@ -58,6 +58,7 @@ async function show(full: boolean): Promise<void> {
       <ui5-button ref="closer" class="toggle" design="Transparent" icon="decline" :tooltip="t('legend.collapse')" :accessible-name="t('legend.collapse')" @click="show(false)" />
     </div>
     <p class="score"><strong>{{ t('legend.score') }}</strong> {{ t('legend.scoreText') }}<template v-if="otherVariants"> {{ t('legend.variants') }}</template></p>
+    <p class="score"><strong>{{ t('legend.buffer') }}</strong> {{ t('legend.bufferText') }}</p>
   </section>
 </template>
 

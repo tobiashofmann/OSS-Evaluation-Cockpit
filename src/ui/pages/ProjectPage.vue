@@ -32,6 +32,7 @@ import ProjectDialog from '../components/ProjectDialog.vue';
 import { closeProject } from '../openTabs';
 import RunResults from '../components/RunResults.vue';
 import StatusBadge from '../components/StatusBadge.vue';
+import StatusBuffer from '../components/StatusBuffer.vue';
 import TagLinks from '../components/TagLinks.vue';
 import TrendChart from '../components/TrendChart.vue';
 import { useRowNavigation } from '../composables/useRowNavigation';
@@ -153,7 +154,7 @@ async function remove(): Promise<void> {
         </template>
       </template>
       <template #facts>
-        <div><div class="l">{{ t('project.status') }}</div><StatusBadge :status="latest?.status ?? 'none'" large /></div>
+        <div><div class="l">{{ t('project.status') }}</div><StatusBadge :status="latest?.status ?? 'none'" large /><StatusBuffer :run="latest" /></div>
         <div><div class="l" :title="t('legend.scoreText')">{{ t('project.passRate') }}</div><div class="score"><span class="v-big num">{{ latest ? score(latest.counts) : '–' }}</span><NextSteps v-if="latest" :run="latest" :results="latestResults" :rules="rules?.rules" /></div></div>
         <div>
           <div class="l">{{ t('project.lastRun') }}</div>

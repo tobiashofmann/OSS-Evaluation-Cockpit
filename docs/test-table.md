@@ -9,6 +9,8 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Every rule has a complexity and a task text in three languages; plugin rules show their title | tests/i18n.test.ts | `locales`, `ruleTask` | Yes |
 | Complexity table in RULES.md matches config.json | tests/validate.test.ts | `reference config` | Yes |
 | Next Steps button and dialog on the project page | - | UI, no UI tests by decision | No |
+| Buffer of a green or blue status: failures left per type, checked against `computeStatus`, tight at 0, none for other statuses | tests/status.test.ts | `statusBuffer` | Yes |
+| Buffer line on the project page and in the projects table | - | UI, no UI tests by decision | No |
 | Rule execution gating (enabled, platforms, disabledRules, missing config, precondition) | tests/engine.test.ts | `runRules` skip cases | Yes |
 | Rule result shape and error handling (not determinable, unexpected, non-Error) | tests/engine.test.ts | `runRules` | Yes |
 | Overall status roll-up (prio 1/2/3, prio 0 ignored, none) | tests/core-helpers.test.ts | `computeStatus` | Yes |

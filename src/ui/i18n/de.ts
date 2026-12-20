@@ -62,11 +62,13 @@ const de: Messages = {
   },
   prio: { 0: 'Ohne Wertung', 1: 'Verpflichtend', 2: 'Optional', 3: 'Informativ' },
   common: { platform: 'Plattform', host: 'Host', all: 'Alle', search: 'Suchen', noData: 'Keine Daten.', first: 'Erster Lauf', unchanged: 'Unverändert', nowPassing: 'Jetzt bestanden', nowFailing: 'Jetzt fehlgeschlagen', latest: 'Aktuell', passed: 'Bestanden', failed: 'Fehlgeschlagen', notDetermined: 'Nicht ermittelbar', github: 'GitHub', gitlab: 'GitLab', on: 'Ein', off: 'Aus', yes: 'Ja', no: 'Nein' },
+  buffer: { tight: 'Knapp', optional: 'Puffer: {o} optional', both: 'Puffer: {o} optional, {i} informativ' },
   legend: {
     title: 'Legende', expand: 'Legende ausklappen', collapse: 'Legende einklappen', score: 'Score:',
     use: { green: 'Problemlos nutzbar.', blue: 'Problemlos nutzbar, mit kleinen Hinweisen.', yellow: 'Mit Vorsicht einsetzbar: vorher die fehlgeschlagenen Checks ansehen.', red: 'Eine Mindestanforderung ist nicht erfüllt: vor dem Einsatz klären.' },
     when: { green: 'Alle verpflichtenden Checks bestanden, höchstens {o} optionale und {n} informative fehlgeschlagen.', blue: 'Alle verpflichtenden Checks bestanden, höchstens {o} optionale, aber mehr als {n} informative fehlgeschlagen.', yellow: 'Alle verpflichtenden Checks bestanden, aber mehr als {o} optionale fehlgeschlagen.', red: 'Mindestens ein verpflichtender Check ist fehlgeschlagen.' },
     scoreText: 'wie viel von dem erfüllt ist, was für „Bestanden“ nötig ist. 100 % heißt Bestanden, auch wenn optionale oder informative Checks im erlaubten Rahmen fehlschlagen. Auch mit hohem Score ist ein Projekt fehlgeschlagen, wenn ein verpflichtender Check nicht bestanden ist. Checks ohne Wertung zählen nicht mit.',
+    buffer: 'Puffer:', bufferText: 'wie viele optionale oder informative Checks noch fehlschlagen dürfen, bevor sich der Status eines bestandenen Projekts ändert. „Knapp“ heißt, dass ein weiterer Fehlschlag genügt: ein optionaler führt zu Bedingt, ein informativer zu Bestanden mit Hinweisen. Verpflichtende Checks haben keinen Puffer, ein Fehlschlag führt immer zu Fehlgeschlagen. Ein nicht ermittelbarer Check zählt als fehlgeschlagen.',
     variants: 'Die Zahlen gelten für die eingebaute Variante, andere Varianten können mehr oder weniger Fehlschläge erlauben.',
   },
   projects: {

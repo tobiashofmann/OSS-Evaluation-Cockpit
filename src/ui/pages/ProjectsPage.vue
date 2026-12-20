@@ -39,6 +39,7 @@ import EmptyState from '../components/EmptyState.vue';
 import PageHeader from '../components/PageHeader.vue';
 import ProjectCards from '../components/ProjectCards.vue';
 import StatusBadge from '../components/StatusBadge.vue';
+import StatusBuffer from '../components/StatusBuffer.vue';
 import StatusLegend from '../components/StatusLegend.vue';
 import TagLinks from '../components/TagLinks.vue';
 import { useRowNavigation } from '../composables/useRowNavigation';
@@ -78,6 +79,8 @@ watch(dataVersion, load);
 
 /** The built-in variant, whose tolerances the legend names. */
 const tolerance = computed(() => variants.value?.variants.find((v) => v.builtin));
+/** Newest run of each project, for the buffer of its status. */
+const latestRuns = computed(() => new Map(projects.value.map((p) => [p.id, p.runs[0]])));
 const testAllBusy = computed(() => activeJob.job?.status === 'running');
 const showApiCost = ref(false);
 
@@ -184,7 +187,7 @@ const arrow = (key: ProjectSortKey): string => (sort.value.key !== key ? '' : so
               </div>
             </ui5-table-cell>
             <ui5-table-cell>{{ p.type ? t(`projectType.${p.type}`) : '–' }}</ui5-table-cell>
-            <ui5-table-cell><StatusBadge :status="p.status" /></ui5-table-cell>
+            <ui5-table-cell><div class="stack"><StatusBadge :status="p.status" /><StatusBuffer :run="latestRuns.get(p.id)" /></div></ui5-table-cell>
             <ui5-table-cell><span class="num">{{ p.counts.score === undefined ? '–' : `${p.counts.score}%` }}</span></ui5-table-cell>
             <ui5-table-cell><span class="num">{{ p.counts.passed }} / {{ p.counts.failed }}</span></ui5-table-cell>
             <ui5-table-cell>

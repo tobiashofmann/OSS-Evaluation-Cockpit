@@ -61,7 +61,7 @@ const en = {
   prio: { 0: 'Not Scored', 1: 'Mandatory', 2: 'Optional', 3: 'Informative' },
   common: { platform: 'Platform', host: 'Host', all: 'All', search: 'Search', noData: 'No data.', first: 'First run', unchanged: 'Unchanged', nowPassing: 'Now passing', nowFailing: 'Now failing', latest: 'Latest', passed: 'Passed', failed: 'Failed', notDetermined: 'Not determinable', github: 'GitHub', gitlab: 'GitLab', on: 'On', off: 'Off', yes: 'Yes', no: 'No' },
   legend: {
-    title: 'Legend', subtitle: 'What the status means and how it is determined', score: 'Score:',
+    title: 'Legend', expand: 'Show Legend Details', collapse: 'Collapse Legend', score: 'Score:',
     use: { green: 'Safe to use.', blue: 'Safe to use, with minor notes.', yellow: 'Usable with care: look at the failed checks first.', red: 'A minimum requirement is not met: clarify before use.' },
     when: { green: 'All mandatory checks passed; at most {o} optional and {n} informative checks failed.', blue: 'All mandatory checks passed and at most {o} optional checks failed, but more than {n} informative ones.', yellow: 'All mandatory checks passed, but more than {o} optional checks failed.', red: 'At least one mandatory check failed.' },
     scoreText: 'how much of what “Passed” needs is met. 100% means Passed, even if some optional or informative checks failed within the allowed number. A project with a high score still fails if a mandatory check fails. Checks that are not scored do not count.',

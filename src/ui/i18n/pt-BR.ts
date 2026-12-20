@@ -63,7 +63,7 @@ const ptBR: Messages = {
   prio: { 0: 'Não pontuada', 1: 'Obrigatória', 2: 'Opcional', 3: 'Informativa' },
   common: { platform: 'Plataforma', host: 'Host', all: 'Todos', search: 'Pesquisar', noData: 'Sem dados.', first: 'Primeira execução', unchanged: 'Sem alteração', nowPassing: 'Agora aprovada', nowFailing: 'Agora reprovada', latest: 'Mais recente', passed: 'Aprovada', failed: 'Reprovada', notDetermined: 'Não determinável', github: 'GitHub', gitlab: 'GitLab', on: 'Ativada', off: 'Desativada', yes: 'Sim', no: 'Não' },
   legend: {
-    title: 'Legenda', subtitle: 'O que o status significa e como é determinado', score: 'Pontuação:',
+    title: 'Legenda', expand: 'Expandir legenda', collapse: 'Recolher legenda', score: 'Pontuação:',
     use: { green: 'Pode ser usado sem problemas.', blue: 'Pode ser usado sem problemas, com pequenas observações.', yellow: 'Pode ser usado com cautela: veja antes as verificações que falharam.', red: 'Um requisito mínimo não foi atendido: esclareça antes de usar.' },
     when: { green: 'Todas as verificações obrigatórias aprovadas; no máximo {o} opcionais e {n} informativas falharam.', blue: 'Todas as verificações obrigatórias aprovadas e no máximo {o} opcionais falharam, mas mais de {n} informativas.', yellow: 'Todas as verificações obrigatórias aprovadas, mas mais de {o} opcionais falharam.', red: 'Pelo menos uma verificação obrigatória falhou.' },
     scoreText: 'quanto do necessário para “Aprovado” foi atendido. 100% significa Aprovado, mesmo que verificações opcionais ou informativas falhem dentro do limite permitido. Um projeto com pontuação alta ainda é reprovado se uma verificação obrigatória falhar. Verificações sem pontuação não contam.',

@@ -26,8 +26,11 @@ export interface JobReporter {
   result(projectId: string, status: Status): void;
 }
 
+/** How many jobs stay available for polling. */
+const MAX_JOBS = 10;
+
 /**
- * Runs one evaluation job at a time (they all write the same result files) and keeps the finished ones for polling.
+ * Runs one evaluation job at a time (they all write the same result files) and keeps the latest finished ones for polling.
  */
 export class JobManager {
   private readonly jobs = new Map<string, Job>();
@@ -44,6 +47,8 @@ export class JobManager {
     const job: Job = { id: randomUUID(), status: 'running', label, progress: null, startedAt: new Date().toISOString(), projectIds: [] };
     const counts: Partial<Record<Status, number>> = {};
     this.jobs.set(job.id, job);
+    // A Map keeps the insertion order, so the first key is the oldest job.
+    if (this.jobs.size > MAX_JOBS) this.jobs.delete(this.jobs.keys().next().value!);
     this.current = job;
     void body({
       progress: (p) => {

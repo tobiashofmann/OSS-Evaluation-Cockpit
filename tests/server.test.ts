@@ -111,6 +111,28 @@ describe('data folder at the start', () => {
   });
 });
 
+describe('rules.json at the start', () => {
+  it('follows changes of the config, and is not written without one', async () => {
+    const s = await start();
+    await s.call('GET', '/data/rules.json'); // waits until the data folder is prepared
+    const file = join(s.dir, 'data/rules.json');
+    const restart = async (): Promise<string> => {
+      const app = createApp({ configPath: join(s.dir, 'config.json'), reposPath: join(s.dir, 'repos.json'), dataDir: join(s.dir, 'data'), distDir: join(s.dir, 'nodist'), env: {}, now: () => new Date('2030-01-01T00:00:00Z') });
+      const srv = await new Promise<Server>((done) => { const x = app.listen(0, '127.0.0.1', () => done(x)); });
+      await (await fetch(`http://127.0.0.1:${(srv.address() as { port: number }).port}/data/rules.json`)).text();
+      await new Promise((done) => srv.close(done));
+      return readFile(file, 'utf8');
+    };
+    const first = await readFile(file, 'utf8');
+    expect(await restart()).toBe(first);
+    const config = JSON.parse(await readFile(join(s.dir, 'config.json'), 'utf8')) as { rules: Record<string, { title: string }> };
+    config.rules.rule1!.title = 'Changed';
+    await writeFile(join(s.dir, 'config.json'), JSON.stringify(config));
+    const changed = JSON.parse(await restart()) as { generatedAt: string; rules: Record<string, { title: string }> };
+    expect([changed.rules.rule1!.title, changed.generatedAt]).toEqual(['Changed', '2030-01-01T00:00:00.000Z']);
+  });
+});
+
 describe('variants.json at the start', () => {
   it('is only written if its content changes, so a start leaves no change in Git', async () => {
     const s = await start();

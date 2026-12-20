@@ -12,7 +12,7 @@ import { neededTokens } from '../cli/main';
 import { withKeychainTokens } from '../cli/keychain';
 import { deleteVariant, loadVariants, saveVariant, variantsDir } from '../cli/variants';
 import { RUN_ID_PATTERN, projectId } from '../core/results';
-import type { RulesData, VariantsData } from '../core/results';
+import type { RulesData } from '../core/results';
 import { publicUrl, webUrl } from '../core/hosts';
 import { parseRepoUrl } from '../core/repoUrl';
 import type { Config } from '../core/types';
@@ -119,15 +119,18 @@ export function createApp(opts: ServerOptions): express.Express {
     if (!VARIANT_ID_PATTERN.test(id)) throw new ApiError(400, 'bad-id', 'Invalid variant id.');
     return id;
   };
-  /** Writes `variants.json` if its content changes. A new timestamp alone would show up as a change in Git at every start. */
+  /** Writes `variants.json` and `rules.json` if their content changes. A new timestamp alone would show up as a change in Git at every start. */
   const writeSnapshots = async (config: Config): Promise<void> => {
     const variants = await loadVariants(variantsDir(opts.configPath), config);
-    const data = buildVariantsData(config, variants, now().toISOString());
-    const file = resolve(dataDir, 'variants.json');
-    const current = await readFile(file, 'utf8').then((text) => JSON.parse(text) as Partial<VariantsData> | null).catch(() => undefined);
-    // Compared as JSON text, because the file does not contain undefined properties.
-    if (JSON.stringify(current?.variants) === JSON.stringify(data.variants)) return;
-    await writeJson(file, data);
+    const generatedAt = now().toISOString();
+    const write = async <K extends string>(name: K, data: { generatedAt: string } & Record<K, unknown>): Promise<void> => {
+      const file = resolve(dataDir, `${name}.json`);
+      const current = await readFile(file, 'utf8').then((text) => JSON.parse(text) as Partial<Record<K, unknown>> | null).catch(() => undefined);
+      // Compared as JSON text, because the file does not contain undefined properties.
+      if (JSON.stringify(current?.[name]) !== JSON.stringify(data[name])) await writeJson(file, data);
+    };
+    await write('variants', buildVariantsData(config, variants, generatedAt));
+    await write('rules', { generatedAt, rules: config.rules } satisfies RulesData);
   };
 
   /**
@@ -138,7 +141,6 @@ export function createApp(opts: ServerOptions): express.Express {
     const config = await loadConfig();
     await writeSnapshots(config);
     const generatedAt = now().toISOString();
-    if (!existsSync(resolve(dataDir, 'rules.json'))) await writeJson(resolve(dataDir, 'rules.json'), { generatedAt, rules: config.rules } satisfies RulesData);
     const repos = await (await store()).list();
     let added = false;
     for (const entry of repos) {
@@ -524,7 +526,7 @@ export function createApp(opts: ServerOptions): express.Express {
   });
   api.get('/jobs/:id', (req, res) => {
     const job = jobs.get(String(req.params.id));
-    if (!job) throw new ApiError(404, 'not-found', 'Job not found.');
+    if (!job) throw new ApiError(404, 'job-not-found', 'Job not found.');
     res.json(job);
   });
   api.use((_req, _res, next) => next(new ApiError(404, 'not-found', 'Unknown API route.')));

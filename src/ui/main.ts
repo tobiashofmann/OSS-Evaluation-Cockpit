@@ -19,7 +19,7 @@ const [{ createApp }, { default: App }, { router }, { toast }, { setErrorTransla
   import('./api'),
 ]);
 // The server answers in English; these errors are common enough (a change during a run, a mistyped tag) to show them translated.
-setErrorTranslation((code) => ({ busy: i18n.global.t('app.busy'), 'invalid-tags': i18n.global.t('tags.invalidList') } as Record<string, string>)[code]);
+setErrorTranslation((code) => ({ busy: i18n.global.t('app.busy'), 'job-not-found': i18n.global.t('app.jobLost'), 'invalid-tags': i18n.global.t('tags.invalidList') } as Record<string, string>)[code]);
 
 const app = createApp(App);
 // Errors in event handlers must never be silent: show them and log them.

@@ -142,3 +142,11 @@ describe('write access of the evaluation (ADR-017)', () => {
     expect(jobs.deploy!.needs).toBe('commit');
   });
 });
+
+describe('external actions (ADR-017)', () => {
+  it('are pinned to a commit', () => {
+    const uses = ['ci', 'deploy', 'evaluate'].flatMap((name) => Object.values(load(name).jobs)).flatMap((job) => (job.steps ?? []).flatMap((s) => s.uses ?? []));
+    expect(uses.length).toBeGreaterThan(0);
+    for (const action of uses) expect(action).toMatch(/@[0-9a-f]{40}$/);
+  });
+});

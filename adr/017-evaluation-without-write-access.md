@@ -12,6 +12,7 @@ The `evaluate` job of `.github/workflows/evaluate.yml` ran `npm ci`, every rule 
 - `commit` accepts only regular `.json` and `.md` files in the artifact. Any other file, or a link, fails the job, so the evaluation cannot add a page or script to the published site.
 - `deploy` runs after `commit` (ADR-015).
 
+- Actions are pinned to commit SHAs (the version is in a comment), because a tag can be moved to other code.
 - The deployment follows the same idea: `build` runs the npm code and can only read, `deploy` publishes the finished artifact and runs no npm code.
 
 ## Options considered
@@ -21,5 +22,5 @@ The `evaluate` job of `.github/workflows/evaluate.yml` ran `npm ci`, every rule 
 
 ## Consequences
 - Code that runs during the evaluation can no longer push to the repository. Through the artifact it can only change result data, in JSON or Markdown, which the app shows as text or escaped Markdown.
-- Limits that remain: the `evaluate` job still holds `EVAL_GITHUB_TOKEN` and `EVAL_GITLAB_TOKEN`, so a compromised dependency could read and send them out (keep their scopes read-only). A compromised build dependency could still put changed content into the published site, but it gets no token that can publish. Pinning actions to commit SHAs is a separate step.
+- Limits that remain: the `evaluate` job still holds `EVAL_GITHUB_TOKEN` and `EVAL_GITLAB_TOKEN`, so a compromised dependency could read and send them out (keep their scopes read-only). A compromised build dependency could still put changed content into the published site, but it gets no token that can publish.
 - A run uploads one short-lived artifact (kept for one day).

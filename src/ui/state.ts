@@ -3,7 +3,7 @@
 import { computed, reactive, ref } from 'vue';
 import type { ComputedRef } from 'vue';
 import type { Job } from '../server/jobs';
-import { api, detectCapabilities } from './api';
+import { ApiError, api, detectCapabilities } from './api';
 import type { Capabilities, EvaluateRequest } from './api';
 import { invalidateData } from './data';
 import { groupProjectsByVariant, knownVariantIds } from './logic';
@@ -51,19 +51,28 @@ export function toast(text: string, kind: Toast['kind'] = 'info', ms = 3200): vo
 export const activeJob = reactive<{ job: Job | null; dismissed: boolean }>({ job: null, dismissed: true });
 let poller: ReturnType<typeof setTimeout> | undefined;
 
-async function poll(id: string, onFinish: (job: Job) => void): Promise<void> {
+/**
+ * Asks for the state of a job until it has finished. A failed request is repeated, but a server that does not know the
+ * job (it was restarted) will never report its end, so the job counts as failed.
+ */
+async function poll(started: Job, onFinish: (job: Job) => void): Promise<void> {
+  let job: Job;
   try {
-    const job = await api.job(id);
-    activeJob.job = job;
-    if (job.status === 'running') {
-      poller = setTimeout(() => void poll(id, onFinish), 600);
+    job = await api.job(started.id);
+  } catch (e) {
+    if (!(e instanceof ApiError && e.status === 404)) {
+      poller = setTimeout(() => void poll(started, onFinish), 1500);
       return;
     }
-    invalidateData();
-    onFinish(job);
-  } catch {
-    poller = setTimeout(() => void poll(id, onFinish), 1500);
+    job = { ...started, status: 'failed', error: e.message };
   }
+  activeJob.job = job;
+  if (job.status === 'running') {
+    poller = setTimeout(() => void poll(started, onFinish), 600);
+    return;
+  }
+  invalidateData();
+  onFinish(job);
 }
 
 /**
@@ -78,7 +87,7 @@ export async function startEvaluation(body: EvaluateRequest, onFinish: (job: Job
   activeJob.job = job;
   activeJob.dismissed = false;
   if (poller) clearTimeout(poller);
-  void poll(job.id, onFinish);
+  void poll(job, onFinish);
   return job;
 }
 
@@ -127,7 +136,7 @@ export async function resumeJob(): Promise<void> {
     if (job?.status === 'running') {
       activeJob.job = job;
       activeJob.dismissed = false;
-      void poll(job.id, () => undefined);
+      void poll(job, () => undefined);
     }
   } catch {
     /* no server */

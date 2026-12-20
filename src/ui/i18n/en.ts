@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 /** English UI texts (source language). Other locales must provide the same keys. */
 const en = {
-  app: { title: 'OSS Evaluation', subtitle: 'Open Source Intake', flavorReadonly: 'Read-only', flavorServer: 'Local server', sample: 'Demo data. The next evaluation run replaces it with real results.', loadError: 'The result data could not be loaded.', retry: 'Retry', busy: 'An evaluation is running. Try again when it has finished.' },
+  app: { title: 'OSS Evaluation', subtitle: 'Open Source Intake', flavorReadonly: 'Read-only', flavorServer: 'Local server', sample: 'Demo data. The next evaluation run replaces it with real results.', loadError: 'The result data could not be loaded.', retry: 'Retry', busy: 'An evaluation is running. Try again when it has finished.', jobLost: 'The server no longer knows this evaluation; it was probably restarted. Start the evaluation again.' },
   nav: { label: 'Main navigation', projects: 'Projects', results: 'Results', testSuite: 'Test Suite', variants: 'Variants', tags: 'Tags', tagTab: 'Tag {tag}', closeTag: 'Close tag {tag}', closeProject: 'Close project {name}' },
   job: { rule: 'Check: {title} ({done}/{total})', running: 'Running {label}: project {i} of {n} ({project})', done: '{label} finished: {summary}.', failed: 'The run failed: {error}', showResults: 'Show Results', noResults: 'no results', close: 'Close' },
   apiCost: {

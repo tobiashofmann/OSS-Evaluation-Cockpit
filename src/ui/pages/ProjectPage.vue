@@ -58,26 +58,47 @@ const savingNotes = ref(false);
 const tags = ref<string[]>([]);
 const notesHtml = computed(() => (notes.value ? renderMarkdown(notes.value) : ''));
 
+let loads = 0;
+/** Loads all data of the project and shows it at once. A newer call wins, so data of two projects is never mixed. */
 async function load(): Promise<void> {
+  const current = ++loads;
+  const id = props.id;
   try {
-    missing.value = false;
-    project.value = await loadProject(props.id);
-    variants.value = await loadVariantsData().catch(() => undefined);
-    notes.value = await loadNotes(props.id);
-    tags.value = (await loadIndex().catch(() => undefined))?.projects.find((p) => p.id === props.id)?.tags ?? [];
-    rules.value = await loadRules().catch(() => undefined);
-    // Only the newest two run files are needed for the results table and the change column.
-    const [first, second] = project.value.runs;
-    [latestDetail.value, previousDetail.value] = await Promise.all([
-      first ? loadRun(props.id, first.id).catch(() => undefined) : undefined,
-      second ? loadRun(props.id, second.id).catch(() => undefined) : undefined,
+    const [summary, variantsData, notesText, index, rulesData] = await Promise.all([
+      loadProject(id), loadVariantsData().catch(() => undefined), loadNotes(id), loadIndex().catch(() => undefined), loadRules().catch(() => undefined),
     ]);
+    // Only the newest two run files are needed for the results table and the change column.
+    const [first, second] = summary.runs;
+    const [firstDetail, secondDetail] = await Promise.all([
+      first ? loadRun(id, first.id).catch(() => undefined) : undefined,
+      second ? loadRun(id, second.id).catch(() => undefined) : undefined,
+    ]);
+    if (current !== loads) return;
+    missing.value = false;
+    project.value = summary;
+    variants.value = variantsData;
+    notes.value = notesText;
+    tags.value = index?.projects.find((p) => p.id === id)?.tags ?? [];
+    rules.value = rulesData;
+    latestDetail.value = firstDetail;
+    previousDetail.value = secondDetail;
   } catch {
+    if (current !== loads) return;
     project.value = undefined;
     missing.value = true;
   }
 }
-watch(() => props.id, load, { immediate: true });
+/** Unsaved notes of projects the user left while editing; they come back with the project. */
+const drafts = new Map<string, string>();
+// The page stays mounted when another project is opened, so nothing of the previous project may remain.
+watch(() => props.id, (id, previous) => {
+  if (previous !== undefined && editingNotes.value) drafts.set(previous, draft.value);
+  draft.value = drafts.get(id) ?? '';
+  editingNotes.value = drafts.delete(id);
+  project.value = undefined;
+  missing.value = false;
+  void load();
+}, { immediate: true });
 watch(dataVersion, load);
 
 const history = computed(() => project.value?.runs ?? []);
@@ -104,11 +125,17 @@ function startNotes(): void {
   editingNotes.value = true;
 }
 async function saveNotes(): Promise<void> {
+  const id = props.id;
+  const text = draft.value;
   savingNotes.value = true;
   try {
-    await api.saveNotes(props.id, draft.value);
-    notes.value = draft.value.trim() === '' ? null : draft.value;
-    editingNotes.value = false;
+    await api.saveNotes(id, text);
+    drafts.delete(id);
+    // Another project may have been opened while the request ran.
+    if (props.id === id) {
+      notes.value = text.trim() === '' ? null : text;
+      editingNotes.value = false;
+    }
     toast(t('project.notesSaved'));
     invalidateData();
   } catch (e) {

@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Job } from '../src/server/jobs';
-import { api, detectCapabilities } from '../src/ui/api';
+import { ApiError, api, detectCapabilities } from '../src/ui/api';
 import { dataVersion } from '../src/ui/data';
 import { activeJob, dismissJob, initFlavor, resumeJob, startEvaluation, startEvaluationAndWait, testProjects, toast, toasts, useFlavor } from '../src/ui/state';
 
-vi.mock('../src/ui/api', () => ({ api: { evaluate: vi.fn(), job: vi.fn(), currentJob: vi.fn() }, detectCapabilities: vi.fn() }));
+vi.mock('../src/ui/api', async (original) => ({ ...(await original<typeof import('../src/ui/api')>()), api: { evaluate: vi.fn(), job: vi.fn(), currentJob: vi.fn() }, detectCapabilities: vi.fn() }));
 
 const job = (id: string, status: Job['status']): Job => ({ id, status, label: 'L', progress: null, startedAt: 's', projectIds: [] });
 
@@ -78,6 +78,14 @@ describe('evaluation job', () => {
     const result = startEvaluationAndWait({});
     await vi.advanceTimersByTimeAsync(1500);
     expect((await result).status).toBe('failed');
+  });
+  it('ends a job the server does not know anymore as failed', async () => {
+    vi.mocked(api.evaluate).mockResolvedValue(job('5', 'running'));
+    vi.mocked(api.job).mockRejectedValue(new ApiError(404, 'job-not-found', 'lost'));
+    expect(await startEvaluationAndWait({})).toMatchObject({ id: '5', status: 'failed', error: 'lost' });
+    expect(activeJob.job?.status).toBe('failed');
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(api.job).toHaveBeenCalledTimes(1);
   });
   it('passes on a refused start', async () => {
     vi.mocked(api.evaluate).mockRejectedValue(new Error('busy'));

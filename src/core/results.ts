@@ -116,7 +116,7 @@ export interface RuleInfo {
   config: Record<string, unknown>;
 }
 
-/** `data/rules.json`: snapshot of the rule configuration used by the last run. */
+/** `data/rules.json`: snapshot of the rule configuration, written by a run and refreshed by the local server when it changes. */
 export interface RulesData {
   generatedAt: string;
   rules: Record<string, RuleInfo>;

@@ -34,6 +34,7 @@ import EmptyState from '../components/EmptyState.vue';
 import PageHeader from '../components/PageHeader.vue';
 import ProjectCards from '../components/ProjectCards.vue';
 import StatusBadge from '../components/StatusBadge.vue';
+import StatusBuffer from '../components/StatusBuffer.vue';
 import StatusMix from '../components/StatusMix.vue';
 import TagProjectsDialog from '../components/TagProjectsDialog.vue';
 import { useRowNavigation } from '../composables/useRowNavigation';
@@ -69,6 +70,7 @@ const members = computed(() => all.value.filter((p) => hasTag(p, props.tag)));
 const statuses = ref<Status[]>([]);
 watch(() => props.tag, () => { statuses.value = []; });
 const rows = computed(() => sortProjects(filterProjects(members.value, { query: '', statuses: statuses.value, type: '' }), DEFAULT_PROJECT_SORT));
+const latestRuns = computed(() => new Map(summaries.value.map((p) => [p.id, p.runs[0]])));
 const counts = computed(() => countStatuses(members.value.map((p) => p.status)));
 const status = computed(() => aggregateStatus(members.value.map((p) => p.status)));
 const lastTest = computed(() => members.value.map((p) => p.at).filter(Boolean).sort().at(-1));
@@ -178,7 +180,7 @@ async function removeTag(): Promise<void> {
               </div>
             </ui5-table-cell>
             <ui5-table-cell>{{ p.type ? t(`projectType.${p.type}`) : '–' }}</ui5-table-cell>
-            <ui5-table-cell><StatusBadge :status="p.status" /></ui5-table-cell>
+            <ui5-table-cell><div class="stack"><StatusBadge :status="p.status" /><StatusBuffer :run="latestRuns.get(p.id)" /></div></ui5-table-cell>
             <ui5-table-cell><span class="num">{{ p.counts.score === undefined ? '–' : `${p.counts.score}%` }}</span></ui5-table-cell>
             <ui5-table-cell>
               <div v-if="p.at" class="stack">

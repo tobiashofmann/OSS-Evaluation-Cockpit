@@ -266,3 +266,10 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Deployment publishes the assembled website, and only the job without npm code may publish; dead links in the documentation fail the checks | tests/workflows.test.ts | `deploy.yml`, `ci.yml` | Yes |
 | Homepage, quickstart and quality reports (en, de, pt-BR) | - | Website, checked in the browser; no UI tests by decision | No |
 | Clean removes all generated artifacts and nothing else (results, tokens, dependencies, link targets stay) | tests/clean.test.ts | `clean`, `GENERATED_PATHS` | Yes |
+| Notes: Unicode line separators are line breaks and do not stop the rendering; link addresses are not formatted | tests/markdown.test.ts | `renderMarkdown` | Yes |
+| A job the restarted server does not know ends as failed instead of being polled forever | tests/ui-state.test.ts | `startEvaluationAndWait` | Yes |
+| The local server keeps only the latest ten jobs | tests/jobs.test.ts | `JobManager` | Yes |
+| Local server refreshes `rules.json` at the start only if the config changed | tests/server.test.ts | `createApp` | Yes |
+| Unknown CLI options are rejected; months before a date end on the last day of a shorter month | tests/evaluate.test.ts, tests/rules-20-39.test.ts | `parseArgs`, `monthsBefore` | Yes |
+| External GitHub Actions are pinned to a commit | tests/workflows.test.ts | `ci.yml`, `deploy.yml`, `evaluate.yml` | Yes |
+| Project page: switching projects keeps unsaved notes with their project and never mixes data of two projects | - | UI; no UI tests by decision | No |

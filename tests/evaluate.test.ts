@@ -141,6 +141,7 @@ describe('result helpers', () => {
     expect(() => parseArgs(['--config'])).toThrow(/Usage/);
     expect(() => parseArgs(['config', 'x'])).toThrow(/Usage/);
     expect(() => parseArgs(['config', 'x'])).toThrow(UsageError);
+    expect(() => parseArgs(['--onyl', 'a'])).toThrow(/Usage.*--onyl/);
     expect(parseArgs(['--quiet', '--parallel', '2'])).toEqual({ quiet: 'true', parallel: '2' });
     expect(parseParallel(undefined)).toBeUndefined();
     expect(parseParallel('8')).toBe(8);

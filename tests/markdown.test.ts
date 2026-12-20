@@ -31,6 +31,14 @@ describe('renderMarkdown', () => {
     expect(html).not.toContain('onmouseover="');
     expect(html).toContain('&lt;script&gt;');
   });
+  it('treats the Unicode line and paragraph separators as line breaks', () => {
+    expect(renderMarkdown('# a\u2028b')).toBe('<h2>a</h2>\n<p>b</p>');
+    expect(renderMarkdown('# a\u2029# b')).toBe('<h2>a</h2>\n<h2>b</h2>');
+  });
+  it('does not format the address of a link, but its label', () => {
+    expect(renderMarkdown('[a](https://x.y/_foo_/*b*) foo_ bar')).toBe('<p><a href="https://x.y/_foo_/*b*" target="_blank" rel="noopener noreferrer">a</a> foo_ bar</p>');
+    expect(renderMarkdown('*[**a** `c`](https://x.y)*')).toBe('<p><em><a href="https://x.y" target="_blank" rel="noopener noreferrer"><strong>a</strong> <code>c</code></a></em></p>');
+  });
   it('handles empty input and windows line endings', () => {
     expect(renderMarkdown('')).toBe('');
     expect(renderMarkdown('a\r\n\r\nb')).toBe('<p>a</p>\n<p>b</p>');

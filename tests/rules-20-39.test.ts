@@ -153,7 +153,9 @@ describe('rule26 old issues / rule37 closure / rule32 response time', () => {
     expect(await run(rule26, ctxOf(p), ruleConfig('rule26'))).toBe(true);
     expect(await run(rule26, ctxOf(p), ruleConfig('rule26', { minHandledPercentage: 60 }))).toBe(false);
     expect(args[0]!.startsWith('2024-12-01')).toBe(true);
-    expect(monthsBefore(new Date('2026-03-31T00:00:00Z'), 1).getUTCMonth()).toBe(2); // JS overflow: Feb 31 -> Mar 3
+    // A day the month does not have becomes its last day.
+    expect(monthsBefore(new Date('2026-03-31T00:00:00Z'), 1).toISOString()).toBe('2026-02-28T00:00:00.000Z');
+    expect(monthsBefore(new Date('2026-08-31T00:00:00Z'), 18).toISOString()).toBe('2025-02-28T00:00:00.000Z');
   });
   it('rule26 handles no old issues and disabled issues', async () => {
     expect(await run(rule26, ctxOf(fakeProvider()), ruleConfig('rule26'))).toBe(true);

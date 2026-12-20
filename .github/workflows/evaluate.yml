@@ -18,15 +18,16 @@ concurrency:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # About 13 s per project, because the Search API allows 30 requests per minute.
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # No token stays in .git/config for the npm code that runs below.
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -40,7 +41,7 @@ jobs:
           gitlab_token: ${{ secrets.EVAL_GITLAB_TOKEN }}
           # Other hosts get their own token (docs/GITHUB-TOKEN.md), for example:
           # token__github_example_com: ${{ secrets.EVAL_EXAMPLE_TOKEN }}
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: data
           path: data/
@@ -54,13 +55,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The history is needed to rebase the result commit before the push.
           fetch-depth: 0
       # The whole folder is replaced, so files the evaluation removed (old runs) are removed here as well.
       - run: rm -rf data
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: data
           path: data

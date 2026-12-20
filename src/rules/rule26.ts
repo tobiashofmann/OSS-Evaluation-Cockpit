@@ -11,7 +11,10 @@ import { daysBefore, now, opt } from './util';
  */
 export function monthsBefore(base: Date, months: number): Date {
   const d = new Date(base);
+  const day = d.getUTCDate();
   d.setUTCMonth(d.getUTCMonth() - months);
+  // A day the target month does not have would move the date into the next month; use the last day instead.
+  if (d.getUTCDate() !== day) d.setUTCDate(0);
   return d;
 }
 

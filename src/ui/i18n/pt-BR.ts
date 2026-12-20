@@ -4,7 +4,7 @@ import type { Messages } from './en';
 
 /** Textos da interface em português do Brasil. */
 const ptBR: Messages = {
-  app: { title: 'OSS Evaluation', subtitle: 'Entrada de código aberto', flavorReadonly: 'Somente leitura', flavorServer: 'Servidor local', sample: 'Dados de demonstração. A próxima execução da avaliação os substitui por resultados reais.', loadError: 'Não foi possível carregar os dados dos resultados.', retry: 'Tentar novamente', busy: 'Uma avaliação está em andamento. Tente novamente quando ela terminar.' },
+  app: { title: 'OSS Evaluation', subtitle: 'Entrada de código aberto', flavorReadonly: 'Somente leitura', flavorServer: 'Servidor local', sample: 'Dados de demonstração. A próxima execução da avaliação os substitui por resultados reais.', loadError: 'Não foi possível carregar os dados dos resultados.', retry: 'Tentar novamente', busy: 'Uma avaliação está em andamento. Tente novamente quando ela terminar.', jobLost: 'O servidor não conhece mais esta avaliação; provavelmente ele foi reiniciado. Inicie a avaliação novamente.' },
   nav: { label: 'Navegação principal', projects: 'Projetos', results: 'Resultados', testSuite: 'Suíte de testes', variants: 'Variantes', tags: 'Tags', tagTab: 'Tag {tag}', closeTag: 'Fechar tag {tag}', closeProject: 'Fechar projeto {name}' },
   job: { rule: 'Verificação: {title} ({done}/{total})', running: 'Executando {label}: projeto {i} de {n} ({project})', done: '{label} concluído: {summary}.', failed: 'A execução falhou: {error}', showResults: 'Mostrar resultados', noResults: 'sem resultados', close: 'Fechar' },
   apiCost: {

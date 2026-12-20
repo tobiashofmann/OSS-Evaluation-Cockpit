@@ -10,7 +10,7 @@
  * @returns HTML that is safe to use with `v-html`
  */
 export function renderMarkdown(markdown: string): string {
-  const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
+  const lines = markdown.replace(/\r\n?|[\u2028\u2029]/g, '\n').split('\n');
   const out: string[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -55,7 +55,9 @@ export function renderMarkdown(markdown: string): string {
       continue;
     }
     const para: string[] = [];
-    for (; i < lines.length && lines[i]!.trim() !== '' && !/^(#{1,4}\s|```|>\s?|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[i]!); i++) para.push(lines[i]!.trim());
+    // The first line always belongs to the paragraph, so every round of the outer loop moves on.
+    do para.push(lines[i++]!.trim());
+    while (i < lines.length && lines[i]!.trim() !== '' && !/^(#{1,4}\s|```|>\s?|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[i]!));
     out.push(`<p>${inline(para.join(' '))}</p>`);
   }
   return out.join('\n');
@@ -67,14 +69,15 @@ export function escapeHtml(text: string): string {
 }
 
 function inline(text: string): string {
-  const codes: string[] = [];
-  // Inline code first, so its content is not formatted.
-  let s = escapeHtml(text).replace(/`([^`]+)`/g, (_m, code: string) => `\u0000${codes.push(`<code>${code}</code>`) - 1}\u0000`);
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label: string, url: string) => {
+  // Finished HTML that must not be formatted again: inline code and the opening tags of links.
+  const done: string[] = [];
+  let s = escapeHtml(text).replace(/`([^`]+)`/g, (_m, code: string) => `\u0000${done.push(`<code>${code}</code>`) - 1}\u0000`);
+  // eslint-disable-next-line no-control-regex
+  s = s.replace(/\[([^\]]+)\]\(([^)\s\u0000]+)\)/g, (m, label: string, url: string) => {
     // The URL is already escaped, so it cannot close the attribute; only safe schemes become links.
-    return /^(https?:\/\/|mailto:)/i.test(url) ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>` : m;
+    return /^(https?:\/\/|mailto:)/i.test(url) ? `\u0000${done.push(`<a href="${url}" target="_blank" rel="noopener noreferrer">`) - 1}\u0000${label}</a>` : m;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>').replace(/(^|\W)_([^_\s][^_]*)_(?=\W|$)/g, '$1<em>$2</em>');
   // eslint-disable-next-line no-control-regex
-  return s.replace(/\u0000(\d+)\u0000/g, (_m, n: string) => codes[Number(n)] ?? '');
+  return s.replace(/\u0000(\d+)\u0000/g, (_m, n: string) => done[Number(n)] ?? '');
 }

@@ -13,6 +13,9 @@ import { ProgressReporter, processTerminal } from './reporter';
 
 const USAGE = 'Usage: evaluate [--config file] [--repos file] [--out dir] [--only id,id] [--variant default|all|<id>] [--parallel n] [--timeout seconds] [--quiet]';
 
+/** Options that take a value. */
+const OPTIONS = new Set(['config', 'repos', 'out', 'only', 'variant', 'parallel', 'timeout']);
+
 /** Wrong command line arguments; only the message is shown, without a stack trace. */
 export class UsageError extends Error {}
 
@@ -30,7 +33,7 @@ export function parseArgs(argv: string[]): Record<string, string> {
       continue;
     }
     const value = argv[++i];
-    if (!key?.startsWith('--') || value === undefined) throw new UsageError(`${USAGE}  (got "${key ?? ''}")`);
+    if (!key?.startsWith('--') || !OPTIONS.has(key.slice(2)) || value === undefined) throw new UsageError(`${USAGE}  (got "${key ?? ''}")`);
     out[key.slice(2)] = value;
   }
   return out;

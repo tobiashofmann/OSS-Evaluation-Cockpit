@@ -4,7 +4,7 @@ import type { Messages } from './en';
 
 /** Deutsche UI-Texte. */
 const de: Messages = {
-  app: { title: 'OSS Evaluation', subtitle: 'Open-Source-Aufnahme', flavorReadonly: 'Nur lesen', flavorServer: 'Lokaler Server', sample: 'Demodaten. Der nächste Auswertungslauf ersetzt sie durch echte Ergebnisse.', loadError: 'Die Ergebnisdaten konnten nicht geladen werden.', retry: 'Erneut versuchen', busy: 'Eine Auswertung läuft. Versuchen Sie es erneut, wenn sie beendet ist.' },
+  app: { title: 'OSS Evaluation', subtitle: 'Open-Source-Aufnahme', flavorReadonly: 'Nur lesen', flavorServer: 'Lokaler Server', sample: 'Demodaten. Der nächste Auswertungslauf ersetzt sie durch echte Ergebnisse.', loadError: 'Die Ergebnisdaten konnten nicht geladen werden.', retry: 'Erneut versuchen', busy: 'Eine Auswertung läuft. Versuchen Sie es erneut, wenn sie beendet ist.', jobLost: 'Der Server kennt diese Auswertung nicht mehr, vermutlich wurde er neu gestartet. Starten Sie die Auswertung erneut.' },
   nav: { label: 'Hauptnavigation', projects: 'Projekte', results: 'Ergebnisse', testSuite: 'Testsuite', variants: 'Varianten', tags: 'Tags', tagTab: 'Tag {tag}', closeTag: 'Tag {tag} schließen', closeProject: 'Projekt {name} schließen' },
   job: { rule: 'Check: {title} ({done}/{total})', running: '{label} läuft: Projekt {i} von {n} ({project})', done: '{label} abgeschlossen: {summary}.', failed: 'Der Lauf ist fehlgeschlagen: {error}', showResults: 'Ergebnisse anzeigen', noResults: 'keine Ergebnisse', close: 'Schließen' },
   apiCost: {

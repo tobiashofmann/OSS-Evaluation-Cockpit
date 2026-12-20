@@ -13,7 +13,7 @@ Measured on 230 requests (four projects): median 0.4 s, 99 % below 2.2 s, slowes
 - Waiting because of a rate limit does not count, and a request that ran into the limit is not retried.
 - A timeout is a `RequestTimeoutError`, handled like a server error (504): the rule is "not determinable", never "not met". A project that cannot be read at all is "not evaluated". The run continues.
 - The limit is one wrapper around `fetch` (`src/providers/timeout.ts`), used by the GitHub and GitLab clients and by the rules that call npm, OSV and Scorecard. The website check (rule19) keeps its own configured limit and guarded fetch.
-- CI jobs have `timeout-minutes`: 30 for the evaluation, 15 for the checks and the deployment.
+- CI jobs have `timeout-minutes`: 60 for the evaluation, 15 for the checks and the deployment.
 
 ## Consequences
 - A single stalled request costs at most 30 seconds.

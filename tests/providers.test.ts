@@ -212,6 +212,7 @@ describe('GitLabProvider', () => {
   });
   it('maps license keys and detects forks', async () => {
     expect(normalizeLicense('apache-2.0')).toBe('Apache-2.0');
+    expect(normalizeLicense('epl-2.0')).toBe('EPL-2.0');
     expect(normalizeLicense('weird')).toBe('weird');
     expect(normalizeLicense(undefined)).toBeUndefined();
     const p = gl({ [PROJ]: { body: { ...project, license: { key: 'other' }, forked_from_project: { id: 1 } } } });

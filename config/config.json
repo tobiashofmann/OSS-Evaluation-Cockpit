@@ -69,7 +69,10 @@
         "licenses": [
           "MIT",
           "Apache-2.0",
-          "ISC"
+          "ISC",
+          "MPL-2.0",
+          "EPL-2.0",
+          "OSC-1.0"
         ]
       }
     },

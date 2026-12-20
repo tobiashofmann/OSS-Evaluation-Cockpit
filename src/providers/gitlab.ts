@@ -430,6 +430,7 @@ const GITLAB_LICENSES: Record<string, string> = {
   'lgpl-3.0': 'LGPL-3.0',
   'agpl-3.0': 'AGPL-3.0',
   'mpl-2.0': 'MPL-2.0',
+  'epl-2.0': 'EPL-2.0',
   isc: 'ISC',
   unlicense: 'Unlicense',
 };

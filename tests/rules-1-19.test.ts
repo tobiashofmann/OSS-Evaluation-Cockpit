@@ -96,8 +96,8 @@ describe('rule5 license', () => {
     expect(await run(rule5, ctx, ruleConfig('rule5'))).toBe(true);
     expect(await run(rule5, ctx, ruleConfig('rule5', { licenses: ['mit'] }))).toEqual({ result: false, reason: { text: 'License not allowed: MIT', key: 'licenseNotAllowed', params: { license: 'MIT' } } });
   });
-  it('allows MIT, Apache-2.0 and ISC by default', async () => {
-    for (const license of ['MIT', 'Apache-2.0', 'ISC']) expect(await run(rule5, ctxOf(fakeProvider({}, { license })), ruleConfig('rule5')), license).toBe(true);
+  it('allows MIT, Apache-2.0, ISC, MPL-2.0, EPL-2.0 and OSC-1.0 by default', async () => {
+    for (const license of ['MIT', 'Apache-2.0', 'ISC', 'MPL-2.0', 'EPL-2.0', 'OSC-1.0']) expect(await run(rule5, ctxOf(fakeProvider({}, { license })), ruleConfig('rule5')), license).toBe(true);
     expect(await run(rule5, ctxOf(fakeProvider({}, { license: 'GPL-3.0' })), ruleConfig('rule5'))).toMatchObject({ result: false });
   });
   it('reads package.json only if no license was recognized', async () => {
@@ -109,6 +109,8 @@ describe('rule5 license', () => {
     expect(asked).toEqual([]);
     expect(await stated(pkg('Apache-2.0'))).toBe(true);
     expect(asked).toEqual(['package.json']);
+    // GitHub does not know OSC-1.0, so it only passes this way.
+    expect(await stated(pkg('OSC-1.0'))).toBe(true);
     expect(await stated(pkg('Apache-2.0'), 'other', 'gitlab')).toBe(true);
     expect(await stated(pkg('(GPL-3.0 OR MIT)'))).toBe(true);
     expect(await stated(pkg('GPL-3.0 or isc OR Zlib'))).toBe(true);

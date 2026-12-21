@@ -4,19 +4,18 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import '@ui5/webcomponents/dist/StepInput.js';
-import type { Status } from '../../core/status';
+import { RATED_STATUSES } from '../../core/status';
 
 /** `modelValue`: informative tolerance; `optional`: optional tolerance (ADR-008). */
 defineProps<{ modelValue: number; optional: number; readonly?: boolean }>();
 const emit = defineEmits<{ 'update:modelValue': [value: number]; 'update:optional': [value: number] }>();
 const { t } = useI18n();
 
-const LAMPS: Status[] = ['red', 'yellow', 'blue', 'green'];
 const rules = computed(() => [
-  { s: 'red' as const, key: 'failed' },
-  { s: 'yellow' as const, key: 'conditional' },
-  { s: 'blue' as const, key: 'notes' },
   { s: 'green' as const, key: 'passed' },
+  { s: 'blue' as const, key: 'notes' },
+  { s: 'yellow' as const, key: 'conditional' },
+  { s: 'red' as const, key: 'failed' },
 ]);
 /**
  * Emits a valid tolerance (whole number 0-20) of one of the two steppers.
@@ -49,7 +48,7 @@ const onChange = (which: 'info' | 'optional', e: Event): void => {
       </div>
       <ul class="legend-rules">
         <li v-for="r in rules" :key="r.s">
-          <span class="lamps" aria-hidden="true"><span v-for="l in LAMPS" :key="l" class="lamp" :class="[`l-${l}`, { on: l === r.s }]" /></span>
+          <span class="lamps" aria-hidden="true"><span v-for="l in RATED_STATUSES" :key="l" class="lamp" :class="[`l-${l}`, { on: l === r.s }]" /></span>
           <span>
             <strong>{{ t(`status.${r.s}`) }}</strong>
             {{ t(`test.rule.${r.key}`, { n: modelValue, o: optional }) }}

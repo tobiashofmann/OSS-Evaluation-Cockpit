@@ -355,8 +355,8 @@ describe('project table sorting', () => {
     expect(names({ key: 'name', dir: 'desc' })).toEqual(['e', 'd', 'c', 'b', 'a']);
   });
 
-  it('sorts status green, red, yellow, blue, not evaluated', () => {
-    expect(names({ key: 'status', dir: 'asc' })).toEqual(['c', 'a', 'e', 'b', 'd']);
+  it('sorts status green, blue, yellow, red, not evaluated', () => {
+    expect(names({ key: 'status', dir: 'asc' })).toEqual(['c', 'b', 'e', 'a', 'd']);
   });
 
   it('sorts score high to low with untested last, and results by passed count', () => {

@@ -9,20 +9,19 @@ import '@ui5/webcomponents-icons/dist/alert.js';
 import '@ui5/webcomponents-icons/dist/information.js';
 import '@ui5/webcomponents-icons/dist/sys-enter-2.js';
 import '@ui5/webcomponents-icons/dist/less.js';
-import type { Status } from '../../core/status';
+import { RATED_STATUSES, type Status } from '../../core/status';
 
 const props = defineProps<{ status: Status; large?: boolean }>();
 const { t } = useI18n();
 
 const ICONS: Record<Status, string> = { red: 'error', yellow: 'alert', blue: 'information', green: 'sys-enter-2', none: 'less' };
-const LAMPS: Status[] = ['red', 'yellow', 'blue', 'green'];
 const icon = computed(() => ICONS[props.status]);
 </script>
 
 <template>
   <span class="badge" :class="[`st-${status}`, { large }]">
     <span class="lamps" aria-hidden="true">
-      <span v-for="l in LAMPS" :key="l" class="lamp" :class="[`l-${l}`, { on: l === status }]" />
+      <span v-for="l in RATED_STATUSES" :key="l" class="lamp" :class="[`l-${l}`, { on: l === status }]" />
     </span>
     <ui5-icon :name="icon" class="icon" aria-hidden="true" />
     <span class="label">{{ t(`status.${status}`) }}</span>

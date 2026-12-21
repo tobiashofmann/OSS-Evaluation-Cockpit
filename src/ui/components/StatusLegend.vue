@@ -11,6 +11,7 @@ import '@ui5/webcomponents/dist/Button.js';
 import '@ui5/webcomponents/dist/Icon.js';
 import '@ui5/webcomponents-icons/dist/decline.js';
 import '@ui5/webcomponents-icons/dist/slim-arrow-down.js';
+import { RATED_STATUSES } from '../../core/status';
 import StatusBadge from './StatusBadge.vue';
 
 defineProps<{
@@ -22,7 +23,6 @@ defineProps<{
   otherVariants: boolean;
 }>();
 const { t } = useI18n();
-const STATUSES = ['green', 'blue', 'yellow', 'red'] as const;
 
 const expanded = ref(false);
 const opener = ref<HTMLElement>();
@@ -40,7 +40,7 @@ async function show(full: boolean): Promise<void> {
     <span class="row">
       <span class="label">{{ t('legend.title') }}</span>
       <span class="statuses">
-        <span v-for="s in STATUSES" :key="s" class="status" :class="s"><StatusBadge class="head" :status="s" /></span>
+        <span v-for="s in RATED_STATUSES" :key="s" class="status" :class="s"><StatusBadge class="head" :status="s" /></span>
       </span>
       <span class="toggle"><ui5-icon name="slim-arrow-down" aria-hidden="true" /></span>
     </span>
@@ -49,7 +49,7 @@ async function show(full: boolean): Promise<void> {
     <div class="row">
       <h3 id="legend-title" class="label">{{ t('legend.title') }}</h3>
       <ul class="statuses">
-        <li v-for="s in STATUSES" :key="s" class="status" :class="s">
+        <li v-for="s in RATED_STATUSES" :key="s" class="status" :class="s">
           <StatusBadge class="head" :status="s" />
           <strong>{{ t(`legend.use.${s}`) }}</strong>
           <span class="cell2">{{ t(`legend.when.${s}`, { o: optional, n: informative }) }}</span>

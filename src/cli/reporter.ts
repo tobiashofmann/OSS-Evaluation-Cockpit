@@ -6,7 +6,7 @@
  */
 import { DEFAULT_VARIANT_NAME } from '../core/variants';
 import type { RuleEvent, RuleState } from '../core/engine';
-import type { Status } from '../core/status';
+import { STATUS_ORDER, type Status } from '../core/status';
 import type { EvaluationEvent } from './evaluate';
 
 /** Where the reporter writes to. */
@@ -187,7 +187,7 @@ export class ProgressReporter {
   finish(): void {
     this.clear();
     this.view = undefined;
-    const byStatus = (['green', 'yellow', 'red', 'blue', 'none'] as const)
+    const byStatus = STATUS_ORDER
       .filter((s) => this.statuses.has(s))
       .map((s) => `${this.statuses.get(s)} ${s === 'none' ? 'not evaluated' : s}`);
     const time = duration(this.now() - (this.startedAt ?? this.now()));

@@ -202,10 +202,10 @@ The status is computed by `computeStatus()` in `src/core/status.ts` and stored i
 
 | Status key | Label | Rule | Lamp | Icon |
 | --- | --- | --- | --- | --- |
-| `red` | **Failed** | A critical rule (priority 1) failed | 1st lamp | `error` |
-| `yellow` | **Conditional** | All critical rules passed, more warning rules (priority 2) failed than the optional tolerance allows | 2nd | `alert` |
-| `blue` | **Passed with Notes** | Warning rules within the optional tolerance, more information rules (priority 3) failed than the informative tolerance allows | 3rd | `information` |
-| `green` | **Passed** | All critical rules passed, the others within their tolerances (ADR-008) | 4th | `sys-enter-2` |
+| `green` | **Passed** | All critical rules passed, the others within their tolerances (ADR-008) | 1st lamp | `sys-enter-2` |
+| `blue` | **Passed with Notes** | Warning rules within the optional tolerance, more information rules (priority 3) failed than the informative tolerance allows | 2nd | `information` |
+| `yellow` | **Conditional** | All critical rules passed, more warning rules (priority 2) failed than the optional tolerance allows | 3rd | `alert` |
+| `red` | **Failed** | A critical rule (priority 1) failed | 4th | `error` |
 | `none` | **Not Evaluated** | No rated result, or the project could not be read | none lit | `less` |
 
 - A result may carry a reason (ADR-003). It is shown below the result in muted small text, in the place of the error message of a result that could not be determined.
@@ -213,7 +213,7 @@ The status is computed by `computeStatus()` in `src/core/status.ts` and stored i
 - A result that could not be determined counts as failed and shows the reason ("Not determinable").
 - **Score %:** how much of what Passed needs is met (`computeScore()`): per type, the checks evaluated minus the tolerance are needed. Failures within the tolerance cost nothing, priority 0 rules do not count, and the value is rounded down, so 100% and Passed are the same thing. A failed project can still have a high score; the status decides.
 - **Buffer:** how many more checks may fail before a green or blue status drops (`statusBuffer()`), with the tolerances of the run. Optional and informative are separate numbers, because they lead to different statuses: an optional failure too many gives Conditional even from Passed. Blue shows only the optional buffer. 0 is marked as Tight, in neutral colors, because the status itself has not changed.
-- **Sort order for status lists:** Failed, Conditional, Passed with Notes, Passed, Not Evaluated.
+- **Order of the statuses:** from best to worst, everywhere (lamps, legend, lists, charts, sorting): Passed, Passed with Notes, Conditional, Failed, Not Evaluated (`STATUS_ORDER`).
 
 ---
 

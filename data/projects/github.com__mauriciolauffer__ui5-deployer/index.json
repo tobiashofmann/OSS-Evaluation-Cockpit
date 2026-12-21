@@ -10,6 +10,38 @@
   "description": "UI5 Deployer",
   "runs": [
     {
+      "id": "20261221T082402Z-default",
+      "at": "2026-12-21T08:24:02.538Z",
+      "status": "red",
+      "counts": { "passed": 24, "failed": 20, "errors": 0, "score": 61 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule30", "prio": 2 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule43", "prio": 2 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule47", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261220T084330Z-default",
       "at": "2026-12-20T08:43:30.008Z",
       "status": "red",

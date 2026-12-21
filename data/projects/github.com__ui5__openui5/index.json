@@ -10,6 +10,25 @@
   "description": "OpenUI5",
   "runs": [
     {
+      "id": "20261221T082121Z-default",
+      "at": "2026-12-21T08:21:21.731Z",
+      "status": "yellow",
+      "counts": { "passed": 39, "failed": 7, "errors": 0, "score": 97 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261220T084047Z-default",
       "at": "2026-12-20T08:40:47.941Z",
       "status": "yellow",

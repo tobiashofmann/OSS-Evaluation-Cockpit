@@ -10,6 +10,23 @@
   "description": "UI5 CLI middleware embedding the CDS server middlewares (CAP)",
   "runs": [
     {
+      "id": "20261221T082159Z-default",
+      "at": "2026-12-21T08:21:59.850Z",
+      "status": "yellow",
+      "counts": { "passed": 38, "failed": 5, "errors": 0, "score": 97 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261220T084126Z-default",
       "at": "2026-12-20T08:41:26.093Z",
       "status": "yellow",

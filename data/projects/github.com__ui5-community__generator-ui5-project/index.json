@@ -10,6 +10,35 @@
   "description": "(Sub-)generator for a project UI5 project",
   "runs": [
     {
+      "id": "20261221T082618Z-default",
+      "at": "2026-12-21T08:26:18.594Z",
+      "status": "red",
+      "counts": { "passed": 21, "failed": 17, "errors": 0, "score": 65 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule2", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule12", "prio": 2 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule14", "prio": 1 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule42", "prio": 3 },
+        { "id": "rule47", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261220T084546Z-default",
       "at": "2026-12-20T08:45:46.049Z",
       "status": "red",

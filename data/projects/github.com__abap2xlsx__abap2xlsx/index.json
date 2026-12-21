@@ -9,6 +9,32 @@
   "url": "https://github.com/abap2xlsx/abap2xlsx",
   "runs": [
     {
+      "id": "20261221T082109Z-default",
+      "at": "2026-12-21T08:21:09.781Z",
+      "status": "red",
+      "counts": { "passed": 26, "failed": 14, "errors": 0, "score": 76 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule3", "prio": 3 },
+        { "id": "rule11", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule37", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261220T084036Z-default",
       "at": "2026-12-20T08:40:36.021Z",
       "status": "red",

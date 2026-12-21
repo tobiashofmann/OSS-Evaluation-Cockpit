@@ -7,7 +7,7 @@ import { appliesToProjectType } from '../core/projectTypes';
 import type { ProjectType } from '../core/projectTypes';
 import { failedTypeCounts } from '../core/results';
 import type { IndexProject, ProjectSummary, RulesData, RunDetail, RunSummary, TypeCounts, VariantInfo } from '../core/results';
-import type { Status } from '../core/status';
+import { STATUS_ORDER, type Status } from '../core/status';
 import type { RuleResult } from '../core/types';
 import { ADHOC_VARIANT_ID, DEFAULT_VARIANT_ID } from '../core/variants';
 
@@ -395,8 +395,6 @@ export interface ProjectSort { key: ProjectSortKey; dir: 'asc' | 'desc' }
 /** Default sort: newest test run first (then alphabetical, see {@link sortProjects}). */
 export const DEFAULT_PROJECT_SORT: ProjectSort = { key: 'last', dir: 'desc' };
 
-/** Status order of the table when sorting by status: green, red, yellow, blue, not evaluated. */
-const TABLE_STATUS_ORDER: readonly Status[] = ['green', 'red', 'yellow', 'blue', 'none'];
 /** Direction of the first click on a column: names and status ascending, scores, counts and dates best/newest first. */
 const FIRST_DIR: Record<ProjectSortKey, ProjectSort['dir']> = { name: 'asc', status: 'asc', score: 'desc', results: 'desc', last: 'desc' };
 
@@ -420,7 +418,7 @@ export function nextProjectSort(current: ProjectSort, key: ProjectSortKey): Proj
 export function sortProjects<T extends Pick<IndexProject, 'name' | 'status' | 'counts' | 'at'>>(projects: readonly T[], sort: ProjectSort): T[] {
   const value = (p: T): number => {
     switch (sort.key) {
-      case 'status': return TABLE_STATUS_ORDER.indexOf(p.status);
+      case 'status': return STATUS_ORDER.indexOf(p.status);
       case 'score': return p.counts.score ?? -1;
       case 'results': return p.counts.passed;
       case 'last': return p.at ? Date.parse(p.at) : 0;

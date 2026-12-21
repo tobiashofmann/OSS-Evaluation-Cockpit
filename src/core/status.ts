@@ -5,10 +5,13 @@ import type { RuleResult } from './types';
 /** Overall evaluation status of a project (traffic light). */
 export type Status = 'green' | 'blue' | 'yellow' | 'red' | 'none';
 
+/** The rated statuses from best to worst: the order of the lamps, the legend and all status lists. */
+export const RATED_STATUSES = ['green', 'blue', 'yellow', 'red'] as const satisfies readonly Status[];
+
 /**
  * Sort order of statuses from best to worst, `none` (not evaluated) last.
  */
-export const STATUS_ORDER: readonly Status[] = ['green', 'blue', 'yellow', 'red', 'none'];
+export const STATUS_ORDER: readonly Status[] = [...RATED_STATUSES, 'none'];
 
 /** Options of {@link computeStatus}. */
 export interface StatusOptions {

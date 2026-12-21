@@ -4,16 +4,14 @@
 /** Status distribution of a group of projects: a stacked bar plus the counts as text (status is never color only). */
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Status } from '../../core/status';
+import { STATUS_ORDER, type Status } from '../../core/status';
 import { STATUS_COLORS } from '../colors';
 
 const props = defineProps<{ counts: Record<Status, number> }>();
 const { t } = useI18n();
 
-/** Worst first, as in all status lists (docs/UI-DESIGN.md §7). */
-const ORDER: Status[] = ['red', 'yellow', 'blue', 'green', 'none'];
-const total = computed(() => ORDER.reduce((n, s) => n + props.counts[s], 0));
-const parts = computed(() => ORDER.filter((s) => props.counts[s] > 0).map((s) => ({ s, n: props.counts[s], label: `${props.counts[s]} ${t(`status.${s}`)}` })));
+const total = computed(() => STATUS_ORDER.reduce((n, s) => n + props.counts[s], 0));
+const parts = computed(() => STATUS_ORDER.filter((s) => props.counts[s] > 0).map((s) => ({ s, n: props.counts[s], label: `${props.counts[s]} ${t(`status.${s}`)}` })));
 const text = computed(() => parts.value.map((p) => p.label).join(' · '));
 </script>
 

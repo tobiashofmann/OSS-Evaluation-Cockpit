@@ -6,9 +6,8 @@ import type { Status } from '../src/core/status';
 import type { Prio, RuleResult } from '../src/core/types';
 
 describe('STATUS_ORDER', () => {
-  it('lists best status first and "none" last', () => {
-    expect(STATUS_ORDER[0]).toBe('green');
-    expect(STATUS_ORDER[STATUS_ORDER.length - 1]).toBe('none');
+  it('lists the statuses from best to worst and "none" last', () => {
+    expect(STATUS_ORDER).toEqual(['green', 'blue', 'yellow', 'red', 'none']);
   });
 });
 

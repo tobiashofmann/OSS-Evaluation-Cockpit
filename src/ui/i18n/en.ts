@@ -109,6 +109,7 @@ const en = {
     effectTitle: 'Effect on the Project Status', colRunDate: 'Run',
     breadcrumb: 'Test Suite', configuration: 'Configuration', whatChecked: 'What Is Checked', latestResults: 'Latest Results ({n})', notFound: 'Check not found.', noConfig: 'No thresholds.',
     previousRule: 'Previous Check', nextRule: 'Next Check', filterPrio: 'All types',
+    typeFilter: 'Filter by project type',
   },
   tags: {
     label: 'Tags', filter: 'Tag', allTags: 'All tags', open: 'Open Tag', openNamed: 'Open tag {tag}', overallOf: 'Overall status of {tag}:',

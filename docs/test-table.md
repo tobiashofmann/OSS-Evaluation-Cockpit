@@ -138,7 +138,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Results dashboard (D1-D6): filters, KPIs, timeline, trend, donut, failed checks, runs table, empty state | - | UI, verified manually against the mock; no UI tests by decision | No |
 | Ad hoc run settings are stored with the run; saving them as a variant relabels the run | tests/evaluate-variants.test.ts, tests/server.test.ts | `runEvaluation` (ad hoc settings), `POST /api/variants` with `relabelRun` | Yes |
 | Test Run page (E1-E4): facts with score delta and variant, KPI tiles per type, condition column, Run Again, Save as Variant | - | UI, verified manually with the local server (ad hoc run then save as variant); no UI tests by decision | No |
-| Test Suite and Check pages (F1-F4): KPI per type with effect, search, type filter, check detail with effect and latest results | - | UI, verified manually against the mock; no UI tests by decision | No |
+| Test Suite and Check pages (F1-F4): tabs All and per project type as a filter, number of checks per type with effect in the tab panel (following the tab), search, type filter, check detail with effect and latest results | - | UI, verified manually against the mock; no UI tests by decision | No |
 | Variants list and editor (G1-G7): counts, tolerance, linked projects with link/unlink, unsaved footer, new, duplicate, delete, run for linked projects | - | UI, verified manually with the local server; no UI tests by decision | No |
 | Fallback to the built-in variant when variants.json is missing | tests/ui-logic.test.ts | `loadVariantsData` | Yes |
 | Read-only flavor shows all screens without write controls (static preview) | - | verified manually with `npm run preview`; no UI tests by decision | No |
@@ -232,6 +232,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Tags API: tags of a new or edited project (existing spelling, cleared, kept), invalid lists, add to several projects, remove from one, delete everywhere, bad ids, too many tags, rejected during an evaluation, kept in index.json after a run | tests/server.test.ts | `createApp` | Yes |
 | Projects filtered by tag and found by tag text | tests/ui-logic.test.ts | `filterProjects` | Yes |
 | Checks found by rule number (exactly this rule), name, description or threshold | tests/ui-logic.test.ts | `searchRules` | Yes |
+| Checks per project type on the Test Suite: all without a type, checks without project types in every type, enabled checks counted per priority | tests/ui-logic.test.ts | `rulesOfType`, `prioCounts` | Yes |
 | Test All of a list (Projects page, tag page): one job per variant, stops at a failed job | tests/ui-state.test.ts | `testProjects` | Yes |
 | Tag API wrappers encode the tag in the path | tests/ui-api.test.ts | `api.tagProjects`, `api.untagProject`, `api.deleteTag` | Yes |
 | Tags overview, tag page, tag tabs, tag filter and tag editing in the project dialog | - | UI; no UI tests by decision | No |

@@ -111,6 +111,7 @@ const ptBR: Messages = {
     effectTitle: 'Efeito no status do projeto', colRunDate: 'Execução',
     breadcrumb: 'Suíte de testes', configuration: 'Configuração', whatChecked: 'O que é verificado', latestResults: 'Resultados mais recentes ({n})', notFound: 'Verificação não encontrada.', noConfig: 'Sem limites.',
     previousRule: 'Verificação anterior', nextRule: 'Próxima verificação', filterPrio: 'Todos os tipos',
+    typeFilter: 'Filtrar por tipo de projeto',
   },
   tags: {
     label: 'Tags', filter: 'Tag', allTags: 'Todas as tags', open: 'Abrir Tag', openNamed: 'Abrir tag {tag}', overallOf: 'Status geral de {tag}:',

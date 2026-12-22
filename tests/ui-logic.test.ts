@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ProjectSummary, RunDetail, RunSummary, VariantInfo } from '../src/core/results';
+import type { ProjectType } from '../src/core/projectTypes';
+import type { Prio } from '../src/core/types';
 import { invalidateData, loadAllProjects, loadIndex, loadJson, loadProject, loadRules, loadRun, loadVariantsData } from '../src/ui/data';
 import { formatDate } from '../src/ui/format';
-import { appliedSelection, donutArc, toggled, SCORE_SELECTIONS, selectScores, searchRules, importTags, kindSelection, selectKind, flattenRuns, knownVariantIds, lastRunOfVariant, nextRunApiCost, runKpis, rowTarget, filterProjects, rulesForType, changeOf, clone, DEFAULT_PROJECT_SORT, nextProjectSort, sortProjects, closeTabIn, openTabIn, compareRuleIds, effectiveVariantId, failedByType, failureCounts, groupProjectsByVariant, hydrateResults, scoreDelta, stableStringify } from '../src/ui/logic';
+import { appliedSelection, donutArc, toggled, SCORE_SELECTIONS, selectScores, searchRules, prioCounts, rulesOfType, importTags, kindSelection, selectKind, flattenRuns, knownVariantIds, lastRunOfVariant, nextRunApiCost, runKpis, rowTarget, filterProjects, rulesForType, changeOf, clone, DEFAULT_PROJECT_SORT, nextProjectSort, sortProjects, closeTabIn, openTabIn, compareRuleIds, effectiveVariantId, failedByType, failureCounts, groupProjectsByVariant, hydrateResults, scoreDelta, stableStringify } from '../src/ui/logic';
 
 /** A run file with the given results. */
 const run = (results: [string, boolean][]): Pick<RunDetail, 'results'> => ({ results: results.map(([id, result]) => ({ id, prio: 1 as const, result })) });
@@ -284,6 +286,29 @@ describe('groupProjectsByVariant', () => {
   });
   it('returns an empty map for no projects', () => {
     expect(groupProjectsByVariant([], new Set())).toEqual(new Map());
+  });
+});
+
+describe('checks per project type', () => {
+  const rules: Record<string, { prio: Prio; enabled: boolean; projectTypes?: ProjectType[] }> = {
+    all: { prio: 1, enabled: true },
+    lib: { prio: 2, enabled: true, projectTypes: ['component', 'tooling'] },
+    guide: { prio: 3, enabled: true, projectTypes: ['guidance'] },
+    off: { prio: 3, enabled: false, projectTypes: ['guidance'] },
+    admin: { prio: 0, enabled: true },
+  };
+
+  it('keeps all checks without a type and checks without project types in every type', () => {
+    expect(Object.keys(rulesOfType(rules))).toEqual(['all', 'lib', 'guide', 'off', 'admin']);
+    expect(Object.keys(rulesOfType(rules, ''))).toHaveLength(5);
+    expect(Object.keys(rulesOfType(rules, 'component'))).toEqual(['all', 'lib', 'admin']);
+    expect(Object.keys(rulesOfType(rules, 'guidance'))).toEqual(['all', 'guide', 'off', 'admin']);
+  });
+
+  it('counts enabled checks per priority, not scored ones separately', () => {
+    expect(prioCounts(rules)).toEqual({ 0: 1, 1: 1, 2: 1, 3: 1 });
+    expect(prioCounts(rulesOfType(rules, 'guidance'))).toEqual({ 0: 1, 1: 1, 2: 0, 3: 1 });
+    expect(prioCounts({})).toEqual({ 0: 0, 1: 0, 2: 0, 3: 0 });
   });
 });
 

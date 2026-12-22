@@ -111,6 +111,7 @@ const de: Messages = {
     effectTitle: 'Auswirkung auf den Projektstatus', colRunDate: 'Lauf',
     breadcrumb: 'Testsuite', configuration: 'Konfiguration', whatChecked: 'Was wird geprüft', latestResults: 'Aktuelle Ergebnisse ({n})', notFound: 'Check nicht gefunden.', noConfig: 'Keine Schwellwerte.',
     previousRule: 'Vorheriger Check', nextRule: 'Nächster Check', filterPrio: 'Alle Typen',
+    typeFilter: 'Nach Projekttyp filtern',
   },
   tags: {
     label: 'Tags', filter: 'Tag', allTags: 'Alle Tags', open: 'Tag öffnen', openNamed: 'Tag {tag} öffnen', overallOf: 'Gesamtstatus von {tag}:',

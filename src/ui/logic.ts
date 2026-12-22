@@ -8,7 +8,7 @@ import type { ProjectType } from '../core/projectTypes';
 import { failedTypeCounts } from '../core/results';
 import type { IndexProject, ProjectSummary, RulesData, RunDetail, RunSummary, TypeCounts, VariantInfo } from '../core/results';
 import { STATUS_ORDER, type Status } from '../core/status';
-import type { RuleResult } from '../core/types';
+import type { Prio, RuleResult } from '../core/types';
 import { ADHOC_VARIANT_ID, DEFAULT_VARIANT_ID } from '../core/variants';
 
 /** How a rule result changed compared to the previous run. */
@@ -375,6 +375,27 @@ export function searchRules<T extends { id: string; texts: readonly string[] }>(
     const all = searchable([r.id, ...r.texts].join(' '));
     return terms.every((term) => (term.id === undefined ? all.includes(term.text) : r.id === term.id));
   });
+}
+
+/**
+ * The rules that apply to a project type, as the Test Suite shows them per type (ADR-013).
+ * @param rules rules by id, e.g. from `rules.json`
+ * @param type project type; empty or missing for all rules
+ * @returns the rules of the type, or all rules
+ */
+export function rulesOfType<T extends { projectTypes?: readonly ProjectType[] }>(rules: Record<string, T>, type?: ProjectType | ''): Record<string, T> {
+  if (!type) return rules;
+  return Object.fromEntries(Object.entries(rules).filter(([, r]) => appliesToProjectType(r, type)));
+}
+
+/**
+ * Number of enabled rules per priority. Disabled rules are not run, so they do not count.
+ * @param rules rules by id
+ */
+export function prioCounts(rules: Record<string, { prio: Prio; enabled: boolean }>): Record<Prio, number> {
+  const counts: Record<Prio, number> = { 0: 0, 1: 0, 2: 0, 3: 0 };
+  for (const r of Object.values(rules)) if (r.enabled) counts[r.prio]++;
+  return counts;
 }
 
 /**

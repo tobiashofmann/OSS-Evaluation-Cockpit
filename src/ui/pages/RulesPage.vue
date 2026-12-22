@@ -12,6 +12,8 @@ import '@ui5/webcomponents/dist/TableHeaderCell.js';
 import '@ui5/webcomponents/dist/SegmentedButton.js';
 import '@ui5/webcomponents/dist/SegmentedButtonItem.js';
 import '@ui5/webcomponents/dist/Tag.js';
+import '@ui5/webcomponents/dist/TabContainer.js';
+import '@ui5/webcomponents/dist/Tab.js';
 import '@ui5/webcomponents/dist/Button.js';
 import '@ui5/webcomponents/dist/Input.js';
 import '@ui5/webcomponents/dist/MessageStrip.js';
@@ -20,8 +22,8 @@ import '@ui5/webcomponents-icons/dist/show.js';
 import '@ui5/webcomponents-icons/dist/hide.js';
 import type { RulesData } from '../../core/results';
 import { estimateApiCost, estimateRuleApiCost } from '../../core/apiCost';
-import { PROJECT_TYPES } from '../../core/projectTypes';
-import { failureCounts, compareRuleIds, searchRules } from '../logic';
+import { PROJECT_TYPES, type ProjectType } from '../../core/projectTypes';
+import { failureCounts, compareRuleIds, prioCounts, rulesOfType, searchRules } from '../logic';
 import { loadAllProjects, loadIndex, loadRules } from '../data';
 import PageHeader from '../components/PageHeader.vue';
 import PrioTag from '../components/PrioTag.vue';
@@ -32,6 +34,8 @@ const openRow = useRowNavigation();
 const rules = ref<RulesData>();
 const failing = ref(new Map<string, number>());
 const prioFilter = ref('');
+/** Project type the page is filtered by; empty for all checks. */
+const typeFilter = ref<ProjectType | ''>('');
 const query = ref('');
 const error = ref(false);
 const showApiCost = ref(false);
@@ -46,12 +50,27 @@ onMounted(async () => {
   }
 });
 
-const perType = computed(() =>
-  ([1, 2, 3] as const).map((prio) => ({
-    prio,
-    n: Object.values(rules.value?.rules ?? {}).filter((r) => r.prio === prio && r.enabled).length,
-  })),
+/** Checks of the selected project type (all without a selection). */
+const ofType = computed(() => rulesOfType(rules.value?.rules ?? {}, typeFilter.value));
+/** Enabled checks of the selected project type per check type, not scored last. */
+const perType = computed(() => {
+  const counts = prioCounts(ofType.value);
+  return ([1, 2, 3, 0] as const).map((prio) => ({ prio, n: counts[prio] }));
+});
+/** One tab for all checks and one per project type, each with its number of enabled checks. */
+const typeTabs = computed(() =>
+  (['', ...PROJECT_TYPES] as const).map((type) => {
+    const counts = prioCounts(rulesOfType(rules.value?.rules ?? {}, type));
+    return { type, label: type ? t(`projectType.${type}`) : t('common.all'), n: counts[0] + counts[1] + counts[2] + counts[3] };
+  }),
 );
+/**
+ * Filters the page by the project type of the selected tab.
+ * @param e `tab-select` event of the tab container
+ */
+const onTypeTab = (e: CustomEvent<{ tab: HTMLElement }>): void => {
+  typeFilter.value = (e.detail.tab.dataset.value ?? '') as ProjectType | '';
+};
 const onFilter = (e: CustomEvent<{ selectedItems: HTMLElement[] }>): void => {
   prioFilter.value = e.detail.selectedItems[0]?.dataset.value ?? '';
 };
@@ -60,7 +79,7 @@ const summary = (config: Record<string, unknown>): string =>
 
 /** All checks with the texts shown in their row, which the search looks at. */
 const entries = computed(() =>
-  Object.entries(rules.value?.rules ?? {})
+  Object.entries(ofType.value)
     .map(([id, r]) => {
       const text = ruleText(id, locale.value, r);
       return { id, r, text, texts: [text.title, text.description, summary(r.config)] };
@@ -78,13 +97,19 @@ const ruleApiCost = (id: string, config: Record<string, unknown>): number | unde
   <PageHeader :title="t('rules.title')" :subtitle="t('rules.subtitle')" />
   <main class="content gutter">
     <ui5-message-strip v-if="error" design="Negative" :hide-close-button="true">{{ t('app.loadError') }}</ui5-message-strip>
-    <div v-else-if="rules" class="kpis">
-      <div v-for="k in perType" :key="k.prio" class="kpi">
-        <div class="t">{{ t(`prio.${k.prio}`) }}</div>
-        <div class="cell2">{{ t(`rules.effect.${k.prio}`) }}</div>
-        <div class="v num">{{ k.n }}</div>
-      </div>
-    </div>
+    <ui5-tabcontainer v-if="rules && !error" class="type-tabs" tab-layout="Inline" :accessible-name="t('rules.typeFilter')" @tab-select="onTypeTab">
+      <ui5-tab v-for="tab in typeTabs" :key="tab.type" :data-value="tab.type" :text="tab.label" :additional-text="String(tab.n)" :selected="typeFilter === tab.type">
+        <ul v-if="typeFilter === tab.type" class="prio-line">
+          <li v-for="k in perType" :key="k.prio">
+            <span class="n num">{{ k.n }}</span>
+            <span class="what">
+              <PrioTag :prio="k.prio" />
+              <span class="cell2">{{ t(`rules.effect.${k.prio}`) }}</span>
+            </span>
+          </li>
+        </ul>
+      </ui5-tab>
+    </ui5-tabcontainer>
     <section v-if="rules && !error" class="tbl-wrap">
       <div class="toolbar">
         <h3>{{ t('rules.table', { n: rows.length }) }}</h3>
@@ -130,6 +155,12 @@ const ruleApiCost = (id: string, config: Record<string, unknown>): number | unde
 
 <style scoped>
 .off { opacity: .55; }
+.type-tabs { border-radius: 1rem; overflow: hidden; box-shadow: var(--sapContent_Shadow0); }
+.prio-line { list-style: none; margin: 0; padding: .25rem 0; font-family: var(--sapFontFamily); font-weight: 400; display: grid; gap: .75rem 0; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.prio-line li { display: flex; align-items: center; gap: .75rem; min-width: 0; padding: 0 1rem; border-inline-start: 1px solid var(--sapList_BorderColor); }
+.prio-line li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.prio-line .n { font-size: 2rem; font-weight: 300; line-height: 1; min-width: 2.25rem; }
+.prio-line .what { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; min-width: 0; }
 .stack { display: flex; flex-direction: column; }
 .search { width: 18rem; max-width: 100%; }
 .tools { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }

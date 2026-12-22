@@ -1,6 +1,6 @@
 # Testsuite je Projekttyp: welche Checks für Komponente, Werkzeug und Orientierung gelten
 
-<!-- canvas-meta: branch=feat/rule-type-tiles; lang=de; phase=ongoing; created=2026-12-22; updated=2026-12-22 -->
+<!-- canvas-meta: branch=feat/rule-type-tiles; lang=de; phase=final; created=2026-12-22; updated=2026-12-22 -->
 
 ![Action Canvas](feat-rule-type-tiles.png)
 
@@ -48,5 +48,5 @@
 ## Erforderliche Aktivitäten zur Umsetzung
 - [x] Filterlogik, Kacheln und Texte en/de/pt-BR — KI — nächster Schritt
 - [x] Tests, Testtabelle, UI-DESIGN.md — KI — vor dem Merge
-- [ ] Im Browser ansehen und freigeben — Projektverantwortlicher — vor dem Merge
-- [ ] Merge nach main — Projektverantwortlicher — vor dem Merge
+- [x] Im Browser ansehen und freigeben — Projektverantwortlicher — vor dem Merge
+- [x] Merge nach main — Projektverantwortlicher — vor dem Merge

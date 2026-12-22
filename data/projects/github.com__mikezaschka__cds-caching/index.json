@@ -10,6 +10,36 @@
   "description": "A caching plugin for SAP CAP applications",
   "runs": [
     {
+      "id": "20261222T125851Z-default",
+      "at": "2026-12-22T12:58:51.559Z",
+      "status": "red",
+      "counts": { "passed": 28, "failed": 18, "errors": 0, "score": 68 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule2", "prio": 2 },
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule14", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule45", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261221T082924Z-default",
       "at": "2026-12-21T08:29:24.616Z",
       "status": "red",

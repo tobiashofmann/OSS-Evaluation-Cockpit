@@ -79,6 +79,15 @@
       ]
     },
     {
+      "name": "brandeis-consulting/abap-prc",
+      "type": "component",
+      "owner": "brandeis-consulting",
+      "repo": "abap-prc",
+      "tags": [
+        "abap"
+      ]
+    },
+    {
       "name": "SAP/project-kernseife",
       "type": "guidance",
       "owner": "SAP",

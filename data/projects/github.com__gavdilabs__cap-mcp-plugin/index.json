@@ -10,6 +10,24 @@
   "description": "MCP Plugin for CAP",
   "runs": [
     {
+      "id": "20261224T103520Z-default",
+      "at": "2026-12-24T10:35:20.991Z",
+      "status": "red",
+      "counts": { "passed": 40, "failed": 6, "errors": 0, "score": 94 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule48", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261222T125813Z-default",
       "at": "2026-12-22T12:58:13.729Z",
       "status": "red",

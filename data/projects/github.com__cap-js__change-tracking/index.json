@@ -10,6 +10,24 @@
   "description": "CDS plugin providing out-of-the box support for automatic capturing, storing, and viewing of the change records of modeled entities.",
   "runs": [
     {
+      "id": "20261224T103456Z-default",
+      "at": "2026-12-24T10:34:56.968Z",
+      "status": "green",
+      "counts": { "passed": 40, "failed": 6, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261222T125749Z-default",
       "at": "2026-12-22T12:57:49.622Z",
       "status": "green",

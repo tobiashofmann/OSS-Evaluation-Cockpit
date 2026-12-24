@@ -10,6 +10,28 @@
   "description": "WebSocket adapter for CDS",
   "runs": [
     {
+      "id": "20261224T103649Z-default",
+      "at": "2026-12-24T10:36:49.037Z",
+      "status": "red",
+      "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 86 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261222T125941Z-default",
       "at": "2026-12-22T12:59:41.610Z",
       "status": "red",

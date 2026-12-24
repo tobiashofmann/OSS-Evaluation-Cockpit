@@ -10,6 +10,24 @@
   "description": "SAP backend proxy middleware",
   "runs": [
     {
+      "id": "20261224T102845Z-default",
+      "at": "2026-12-24T10:28:45.796Z",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 97 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261222T125138Z-default",
       "at": "2026-12-22T12:51:38.494Z",
       "status": "blue",

@@ -10,6 +10,36 @@
   "description": "Launchpad Plugin for demo / development / testing SAP CAP-based projects",
   "runs": [
     {
+      "id": "20261224T103546Z-default",
+      "at": "2026-12-24T10:35:46.985Z",
+      "status": "red",
+      "counts": { "passed": 25, "failed": 18, "errors": 0, "score": 65 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule47", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261222T125839Z-default",
       "at": "2026-12-22T12:58:39.660Z",
       "status": "red",

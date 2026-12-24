@@ -10,6 +10,27 @@
   "description": "Multitenancy and Extensibility Tool is a cli to reduce operational overhead for multitenant Cloud Foundry applications",
   "runs": [
     {
+      "id": "20261224T103712Z-default",
+      "at": "2026-12-24T10:37:12.809Z",
+      "status": "red",
+      "counts": { "passed": 34, "failed": 9, "errors": 0, "score": 88 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261222T130005Z-default",
       "at": "2026-12-22T13:00:05.490Z",
       "status": "red",

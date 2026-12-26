@@ -10,6 +10,37 @@
   "description": "A data federation plugin for SAP CAP applications supporting delegation, caching, and replication strategies via declarative CDS annotations.",
   "runs": [
     {
+      "id": "20261226T103654Z-default",
+      "at": "2026-12-26T10:36:54.770Z",
+      "status": "red",
+      "counts": { "passed": 27, "failed": 19, "errors": 0, "score": 65 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule2", "prio": 2 },
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule14", "prio": 1 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule45", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261224T103814Z-default",
       "at": "2026-12-24T10:38:14.861Z",
       "status": "red",

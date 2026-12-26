@@ -9,6 +9,23 @@
   "url": "https://github.com/SAP-samples/abap-cheat-sheets",
   "runs": [
     {
+      "id": "20261226T102458Z-default",
+      "at": "2026-12-26T10:24:58.298Z",
+      "status": "green",
+      "counts": { "passed": 19, "failed": 5, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule35", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261224T102629Z-default",
       "at": "2026-12-24T10:26:29.835Z",
       "status": "green",

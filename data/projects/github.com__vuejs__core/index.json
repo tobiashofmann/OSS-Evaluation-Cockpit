@@ -9,6 +9,24 @@
   "url": "https://github.com/vuejs/core",
   "runs": [
     {
+      "id": "20261226T103732Z-default",
+      "at": "2026-12-26T10:37:32.867Z",
+      "status": "red",
+      "counts": { "passed": 41, "failed": 6, "errors": 0, "score": 97 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule3", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261224T103853Z-default",
       "at": "2026-12-24T10:38:53.078Z",
       "status": "red",

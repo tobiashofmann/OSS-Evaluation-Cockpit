@@ -10,6 +10,35 @@
   "description": "An extended version of UI5 MockServer which generates meaningful mock data.",
   "runs": [
     {
+      "id": "20261226T103018Z-default",
+      "at": "2026-12-26T10:30:18.805Z",
+      "status": "red",
+      "counts": { "passed": 27, "failed": 17, "errors": 0, "score": 69 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule16", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule33", "prio": 2 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule43", "prio": 2 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261224T103138Z-default",
       "at": "2026-12-24T10:31:38.871Z",
       "status": "red",

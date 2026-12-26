@@ -10,6 +10,23 @@
   "description": "Generates .ts files for a CDS model to receive code completion in VS Code",
   "runs": [
     {
+      "id": "20261226T103324Z-default",
+      "at": "2026-12-26T10:33:24.889Z",
+      "status": "green",
+      "counts": { "passed": 38, "failed": 5, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule47", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261224T103444Z-default",
       "at": "2026-12-24T10:34:44.946Z",
       "status": "green",

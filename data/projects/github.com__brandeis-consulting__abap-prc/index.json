@@ -1,0 +1,43 @@
+{
+  "id": "github.com__brandeis-consulting__abap-prc",
+  "name": "brandeis-consulting/abap-prc",
+  "type": "component",
+  "platform": "github",
+  "host": "github.com",
+  "owner": "brandeis-consulting",
+  "repo": "abap-prc",
+  "url": "https://github.com/brandeis-consulting/abap-prc",
+  "runs": [
+    {
+      "id": "20261226T102534Z-default",
+      "at": "2026-12-26T10:25:34.192Z",
+      "status": "red",
+      "counts": { "passed": 21, "failed": 19, "errors": 0, "score": 61 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule2", "prio": 2 },
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule12", "prio": 2 },
+        { "id": "rule14", "prio": 1 },
+        { "id": "rule15", "prio": 1 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    }
+  ]
+}

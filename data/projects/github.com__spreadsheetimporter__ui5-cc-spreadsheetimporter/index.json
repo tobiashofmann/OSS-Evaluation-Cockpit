@@ -10,6 +10,31 @@
   "description": "A UI5 Module to integrate a Spreadsheet Upload for Fiori Element Apps.",
   "runs": [
     {
+      "id": "20261226T102852Z-default",
+      "at": "2026-12-26T10:28:52.236Z",
+      "status": "red",
+      "counts": { "passed": 33, "failed": 13, "errors": 0, "score": 81 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule44", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261224T103014Z-default",
       "at": "2026-12-24T10:30:14.268Z",
       "status": "red",

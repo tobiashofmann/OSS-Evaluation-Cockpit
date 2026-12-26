@@ -10,6 +10,30 @@
   "description": "Language Support For SAPUI5",
   "runs": [
     {
+      "id": "20261226T103054Z-default",
+      "at": "2026-12-26T10:30:54.888Z",
+      "status": "red",
+      "counts": { "passed": 26, "failed": 12, "errors": 0, "score": 81 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule3", "prio": 3 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 },
+        { "id": "rule42", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261224T103214Z-default",
       "at": "2026-12-24T10:32:14.953Z",
       "status": "red",

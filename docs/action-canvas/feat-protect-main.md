@@ -25,7 +25,7 @@
 - Affected: everyone who contributes to the repository
 
 ## IT
-- GitHub ruleset, deploy key and Actions secret `EVAL_DEPLOY_KEY`
+- GitHub ruleset, deploy key, environment `evaluation-commit` with secret `EVAL_DEPLOY_KEY`
 - Workflow `.github/workflows/evaluate.yml`
 
 ## Critical Success Factors
@@ -44,6 +44,7 @@
 
 ## Required Activities for Implementation
 - [x] Create the deploy key and store it as a secret — AI — next step
+- [x] Limit the key to workflows on main — AI — next step
 - [x] Change the workflow, tests and documentation — AI — next step
 - [ ] Merge the pull request — requester — next step
 - [ ] Turn on the protection of main — AI — after merge

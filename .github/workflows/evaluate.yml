@@ -52,6 +52,8 @@ jobs:
     needs: evaluate
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Holds EVAL_DEPLOY_KEY and is limited to main, so a workflow on another branch cannot use the key (ADR-017).
+    environment: evaluation-commit
     permissions:
       contents: write
     outputs:

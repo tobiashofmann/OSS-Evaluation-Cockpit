@@ -115,8 +115,8 @@ Set the repository secrets `EVAL_GITHUB_TOKEN` (falls back to `GITHUB_TOKEN`) an
 Pages with the source "GitHub Actions". A personal token with the scopes named in RULES.md lets more rules (22, 23, 27) return a result.
 
 If `main` is protected, the evaluation needs a deploy key to commit its results: add a key with write access under
-**Settings → Deploy keys**, store its private key as the secret `EVAL_DEPLOY_KEY`, and add "Deploy keys" to the bypass list
-of the ruleset.
+**Settings → Deploy keys**, store its private key as the secret `EVAL_DEPLOY_KEY` of the environment `evaluation-commit`
+(limit this environment to the branch `main`), and add "Deploy keys" to the bypass list of the ruleset.
 
 ## Documentation
 

@@ -9,6 +9,7 @@ interface Job {
   permissions?: Record<string, string>;
   uses?: string;
   if?: string;
+  environment?: string | { name: string };
   with?: Record<string, string>;
   outputs?: Record<string, string>;
   steps?: { id?: string; uses?: string; run?: string; if?: string; 'continue-on-error'?: boolean; with?: Record<string, unknown> }[];
@@ -138,8 +139,18 @@ describe('write access of the evaluation (ADR-017)', () => {
     expect(steps.findIndex((s) => s.run?.includes('git commit'))).toBeGreaterThan(check);
   });
 
-  it('publishes after the result commit', () => {
+  it('gives the deploy key only to the checkout of the commit job', () => {
+    const key = '${{ secrets.EVAL_DEPLOY_KEY }}';
+    expect(jobs.commit!.steps!.find((s) => s.uses?.startsWith('actions/checkout'))?.with?.['ssh-key']).toBe(key);
+    expect(jobs.commit!.environment).toBe('evaluation-commit');
+    expect(JSON.stringify(jobs).split(key)).toHaveLength(2);
+    expect(JSON.stringify(jobs.evaluate)).not.toContain('EVAL_DEPLOY_KEY');
+  });
+
+  it('publishes after the result commit, but not twice if the push with the deploy key already does', () => {
     expect(jobs.deploy!.needs).toBe('commit');
+    expect(jobs.commit!.outputs?.deploy_key).toBe('${{ steps.key.outputs.present }}');
+    expect(jobs.deploy!.if).toBe("needs.commit.outputs.deploy_key != 'true'");
   });
 });
 

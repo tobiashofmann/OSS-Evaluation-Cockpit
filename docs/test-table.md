@@ -200,6 +200,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | A token never reaches another host: custom host, next-page link, redirect (real connections) | tests/tokens.test.ts | `createProvider`, `withOriginGuard`, `HttpClient` | Yes |
 | Triggers: every push to main deploys without path filter, other branches are checked on push, pull requests only from forks, only the deployment publishes | tests/workflows.test.ts | `deploy.yml`, `ci.yml`, `evaluate.yml` | Yes |
 | The result commit of the evaluation is rebased onto the current branch before the push | tests/workflows.test.ts | `evaluate.yml` | Yes |
+| Only the checkout of the commit job gets the deploy key, from its own environment, and a push with it does not deploy twice | tests/workflows.test.ts | `evaluate.yml` | Yes |
 | The evaluation runs with a read-only token and no stored credentials; only the commit job writes, runs no npm code, accepts only JSON/Markdown result files and is followed by the deployment | tests/workflows.test.ts | `evaluate.yml` | Yes |
 | Rule ids in variants and repos.json must be own keys of `config.rules` (`constructor`, `toString`, `__proto__` are rejected) | tests/variants.test.ts, tests/validate.test.ts | `validateVariantData`, `validateReposData` | Yes |
 | An `Origin` header that is not a URL (`null`, `file://`) is refused with 403 | tests/server.test.ts | `createApp` (security middleware) | Yes |

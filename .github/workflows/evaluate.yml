@@ -52,13 +52,24 @@ jobs:
     needs: evaluate
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Holds EVAL_DEPLOY_KEY and is limited to main, so a workflow on another branch cannot use the key (ADR-017).
+    environment: evaluation-commit
     permissions:
       contents: write
+    outputs:
+      deploy_key: ${{ steps.key.outputs.present }}
     steps:
+      - id: key
+        env:
+          PRESENT: ${{ secrets.EVAL_DEPLOY_KEY != '' }}
+        run: echo "present=$PRESENT" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The history is needed to rebase the result commit before the push.
           fetch-depth: 0
+          # main is protected and only this key may push to it directly (ADR-017). Without the secret, the token of the
+          # job is used, which works as long as main is not protected.
+          ssh-key: ${{ secrets.EVAL_DEPLOY_KEY }}
       # The whole folder is replaced, so files the evaluation removed (old runs) are removed here as well.
       - run: rm -rf data
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -89,6 +100,8 @@ jobs:
 
   deploy:
     needs: commit
+    # A push with the deploy key starts deploy.yml by itself; a push with the token of the job starts no workflow.
+    if: needs.commit.outputs.deploy_key != 'true'
     permissions:
       contents: read
       pages: write

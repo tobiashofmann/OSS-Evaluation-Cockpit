@@ -108,11 +108,15 @@ Instead of a boolean, `run` can return `{ result: false, reason: { text: '3 of 1
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
 | `ci.yml` | push to any branch but `main`, pull request from a fork, called by `deploy.yml` | lint, tests with coverage, build of the app and the website; uploads the JUnit report as artifact `test-results` and the SBOMs as artifact `sbom` |
-| `evaluate.yml` | weekly, manual | runs the rules for the default and all variants (`--variant all`), commits `data/` in a separate job (the evaluation itself has no write access, [ADR-017](adr/017-evaluation-without-write-access.md)), then calls `deploy.yml` |
-| `deploy.yml` | every push to `main`, called by `evaluate.yml`, manual | runs the checks of `ci.yml` first (once); if they pass, builds the checked commit and publishes it on GitHub Pages: the homepage at the root, the app (with `data/`) under `/app/`, the quality reports under `/reports/` ([ADR-018](adr/018-website-around-the-app.md)). Only `main` is published ([ADR-015](adr/015-ci-triggers.md)) |
+| `evaluate.yml` | weekly, manual | runs the rules for the default and all variants (`--variant all`), commits `data/` in a separate job (the evaluation itself has no write access, [ADR-017](adr/017-evaluation-without-write-access.md)); the push starts `deploy.yml`, or the workflow calls it if there is no deploy key |
+| `deploy.yml` | every push to `main`, called by `evaluate.yml` without a deploy key, manual | runs the checks of `ci.yml` first (once); if they pass, builds the checked commit and publishes it on GitHub Pages: the homepage at the root, the app (with `data/`) under `/app/`, the quality reports under `/reports/` ([ADR-018](adr/018-website-around-the-app.md)). Only `main` is published ([ADR-015](adr/015-ci-triggers.md)) |
 
 Set the repository secrets `EVAL_GITHUB_TOKEN` (falls back to `GITHUB_TOKEN`) and `EVAL_GITLAB_TOKEN`, and enable
 Pages with the source "GitHub Actions". A personal token with the scopes named in RULES.md lets more rules (22, 23, 27) return a result.
+
+If `main` is protected, the evaluation needs a deploy key to commit its results: add a key with write access under
+**Settings → Deploy keys**, store its private key as the secret `EVAL_DEPLOY_KEY` of the environment `evaluation-commit`
+(limit this environment to the branch `main`), and add "Deploy keys" to the bypass list of the ruleset.
 
 ## Documentation
 

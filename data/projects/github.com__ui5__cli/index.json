@@ -9,6 +9,24 @@
   "url": "https://github.com/UI5/cli",
   "runs": [
     {
+      "id": "20261228T143256Z-default",
+      "at": "2026-12-28T14:32:56.057Z",
+      "status": "green",
+      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule12", "prio": 2 },
+        { "id": "rule17", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261227T084123Z-default",
       "at": "2026-12-27T08:41:23.322Z",
       "status": "yellow",

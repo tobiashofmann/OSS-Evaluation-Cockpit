@@ -10,6 +10,24 @@
   "description": "UI5 CLI middleware to instrument code coverage with Istanbul",
   "runs": [
     {
+      "id": "20261229T134711Z-default",
+      "at": "2026-12-29T13:47:11.056Z",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 97 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261228T143652Z-default",
       "at": "2026-12-28T14:36:52.172Z",
       "status": "blue",

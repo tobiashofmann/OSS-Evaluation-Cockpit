@@ -9,6 +9,21 @@
   "url": "https://github.com/eslint/eslint",
   "runs": [
     {
+      "id": "20261229T135419Z-default",
+      "at": "2026-12-29T13:54:19.008Z",
+      "status": "green",
+      "counts": { "passed": 41, "failed": 3, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261228T144358Z-default",
       "at": "2026-12-28T14:43:58.581Z",
       "status": "green",

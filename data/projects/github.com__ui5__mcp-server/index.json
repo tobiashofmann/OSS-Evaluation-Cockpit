@@ -10,6 +10,24 @@
   "description": "MCP server for SAPUI5/OpenUI5 development",
   "runs": [
     {
+      "id": "20261229T134416Z-default",
+      "at": "2026-12-29T13:44:16.412Z",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 97 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule3", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261228T143358Z-default",
       "at": "2026-12-28T14:33:58.032Z",
       "status": "blue",

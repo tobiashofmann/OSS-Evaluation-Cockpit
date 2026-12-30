@@ -12,6 +12,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # The types must match the Node version in .nvmrc; raise the major version by hand together with it.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   # The workflows pin actions to commit SHAs; the SHA and the version comment are updated together.
   - package-ecosystem: github-actions
     directory: /

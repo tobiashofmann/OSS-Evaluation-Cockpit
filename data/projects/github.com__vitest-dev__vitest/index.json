@@ -9,6 +9,20 @@
   "url": "https://github.com/vitest-dev/vitest",
   "runs": [
     {
+      "id": "20261230T180553Z-default",
+      "at": "2026-12-30T18:05:53.762Z",
+      "status": "green",
+      "counts": { "passed": 41, "failed": 2, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule32", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261229T135517Z-default",
       "at": "2026-12-29T13:55:17.751Z",
       "status": "green",

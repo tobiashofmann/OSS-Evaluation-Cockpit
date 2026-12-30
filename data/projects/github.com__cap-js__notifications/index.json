@@ -10,6 +10,28 @@
   "description": "CDS plugin providing support for business notifications in SAP Build WorkZone.",
   "runs": [
     {
+      "id": "20261230T180206Z-default",
+      "at": "2026-12-30T18:02:06.055Z",
+      "status": "red",
+      "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 89 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule39", "prio": 1 }
+      ]
+    },
+    {
       "id": "20261229T135131Z-default",
       "at": "2026-12-29T13:51:31.164Z",
       "status": "red",

@@ -9,6 +9,19 @@
   "url": "https://github.com/SAP/project-kernseife",
   "runs": [
     {
+      "id": "20261230T175247Z-default",
+      "at": "2026-12-30T17:52:47.930Z",
+      "status": "green",
+      "counts": { "passed": 23, "failed": 1, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule23", "prio": 0 }
+      ]
+    },
+    {
       "id": "20261229T134212Z-default",
       "at": "2026-12-29T13:42:12.460Z",
       "status": "green",

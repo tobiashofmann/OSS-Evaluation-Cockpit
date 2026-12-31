@@ -1,0 +1,50 @@
+# Copyright 2026 Tobias Hofmann
+# SPDX-License-Identifier: Apache-2.0
+
+name: Request a project flavor
+description: Ask for an exception from the default checks for one project
+title: 'Flavor: '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A flavor changes the default checks for one project: a check is switched off, or its threshold is different.
+        All projects are measured by the same checks, so an exception needs a reason that is unique to this project.
+        If a check does not fit many projects, please request a feature instead.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      description: URL of the repository. The project must already be part of the evaluation.
+      placeholder: https://github.com/abaplint/abaplint
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Checks to change
+      description: Name each check as shown in the app and say what should be different.
+      placeholder: |
+        - Merged feature branches: switch off
+        - Number of contributors: lower the minimum from 5 to 3
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why does this project need an exception?
+      description: |
+        Describe what is unique to this project and why the default check gives a wrong picture because of it. Add links that show it.
+
+        - Sufficient: "The GitHub repository is a read-only mirror. Changes are reviewed and merged in the project's own Gerrit (link), so the check Merged feature branches finds no pull requests."
+        - Not sufficient: "The check fails", "The status should be green" or "We have no time to fix it". This applies to any project.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: The reason is specific to this project and does not apply to projects in general.
+          required: true

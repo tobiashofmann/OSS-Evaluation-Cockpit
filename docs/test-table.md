@@ -275,3 +275,4 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Unknown CLI options are rejected; months before a date end on the last day of a shorter month | tests/evaluate.test.ts, tests/rules-20-39.test.ts | `parseArgs`, `monthsBefore` | Yes |
 | External GitHub Actions are pinned to a commit | tests/workflows.test.ts | `ci.yml`, `deploy.yml`, `evaluate.yml` | Yes |
 | Project page: switching projects keeps unsaved notes with their project and never mixes data of two projects | - | UI; no UI tests by decision | No |
+| Issue template "Add a project": requires the values that `repos.json` requires, tags optional, types and platforms as in the schema | tests/issue-templates.test.ts | `add-project.yml` | Yes |

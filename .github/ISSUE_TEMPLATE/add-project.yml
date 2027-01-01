@@ -17,7 +17,7 @@ body:
     attributes:
       label: Name
       description: Name shown in the app.
-      placeholder: My Project
+      placeholder: my-project
     validations:
       required: true
   - type: dropdown
@@ -65,19 +65,19 @@ body:
     attributes:
       label: Tags
       description: Optional. Up to 10 tags, separated by commas. Projects with the same tag are shown together with one overall status.
-      placeholder: my-team, my-product
+      placeholder: technology
   - type: input
     id: npmPackage
     attributes:
       label: npm package
       description: Optional. Name of the package if the project is published on npm.
-      placeholder: '@my-org/my-package'
+      placeholder: '@org/my-package'
   - type: input
     id: baseUrl
     attributes:
       label: Base URL
       description: Optional. Only for GitHub Enterprise or a self-managed GitLab.
-      placeholder: https://gitlab.example.com
+      placeholder: https://www.example.com
   - type: textarea
     id: description
     attributes:

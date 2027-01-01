@@ -1,0 +1,85 @@
+# Copyright 2026 Tobias Hofmann
+# SPDX-License-Identifier: Apache-2.0
+
+# The required fields and the options follow config/repos.schema.json (checked by tests/issue-templates.test.ts).
+name: Add a project
+description: Suggest an open source project that should be evaluated
+title: 'Add project: '
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The project is added to `config/repos.json` and evaluated with the next run.
+        Please check first that it is not already part of the evaluation.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: Name shown in the app.
+      placeholder: my-project
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      description: |
+        - `component`: its code is part of what you deliver, for example a library or a plug-in
+        - `tooling`: used to develop, build or run, but not delivered, for example a compiler or a linter
+        - `guidance`: gives rules or direction, for example guidelines, a technology radar or an audit
+      options:
+        - component
+        - tooling
+        - guidance
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - github
+        - gitlab
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      description: User, organization or GitLab group. In `https://github.com/my-org/my-project` it is `my-org`.
+      placeholder: my-org
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: Only the repository name, not the full URL.
+      placeholder: my-project
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Optional. Up to 10 tags, separated by commas. Projects with the same tag are shown together with one overall status.
+      placeholder: technology
+  - type: input
+    id: npmPackage
+    attributes:
+      label: npm package
+      description: Optional. Name of the package if the project is published on npm.
+      placeholder: '@org/my-package'
+  - type: input
+    id: baseUrl
+    attributes:
+      label: Base URL
+      description: Optional. Only for GitHub Enterprise or a self-managed GitLab.
+      placeholder: https://www.example.com
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Optional. What the project is for, in up to 500 characters.

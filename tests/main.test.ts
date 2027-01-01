@@ -62,6 +62,18 @@ describe('command line entry', () => {
     expect(process.exitCode).toBe(1);
   });
 
+  it('fails if no project could be read', async () => {
+    const s = await folder();
+    await writeFile(join(s.dir, 'repos.json'), JSON.stringify({ repos: [{ name: 'A', type: 'component', owner: 'o', repo: 'a' }] }));
+    vi.stubEnv('token', 'x');
+    vi.stubGlobal('fetch', async () => new Response('{}', { status: 404, headers: { 'content-type': 'application/json' } }));
+    await evaluate([...s.args, '--out', join(s.dir, 'data'), '--quiet']);
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    expect(errors).toEqual([expect.stringContaining('No project could be read')]);
+    expect(process.exitCode).toBe(1);
+  });
+
   it('passes unexpected errors on as they are', async () => {
     const s = await folder();
     // The empty repos.json keeps the test away from tokens and the Keychain.

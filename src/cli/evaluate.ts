@@ -16,6 +16,7 @@ import { ConfigError, parseConfigText, requireTokens, validateConfigData, valida
 import type { RepoEntry } from '../core/validate';
 import { ADHOC_VARIANT_ID, ADHOC_VARIANT_NAME, DEFAULT_VARIANT_ID, DEFAULT_VARIANT_NAME, builtinVariantInfo, countByType, defaultTolerances, mergeVariant, ruleSettings } from '../core/variants';
 import type { Variant, VariantRuleOverride } from '../core/variants';
+import { tokenVariable } from '../core/tokens';
 import { createProvider } from '../providers';
 import { precheck } from '../providers/precheck';
 import type { RepoProvider } from '../providers/types';
@@ -77,8 +78,8 @@ export interface EvaluateOptions {
   timeoutMs?: number;
   /** Rules of a project that run at the same time. Default {@link DEFAULT_CONCURRENCY}. */
   concurrency?: number;
-  /** Called after each project/variant result with the new status. */
-  onResult?: (result: { projectId: string; variantId: string; status: HistoryEntry['status'] }) => void;
+  /** Called after each project/variant result with the new status; `error` is set if the project could not be read. */
+  onResult?: (result: { projectId: string; variantId: string; status: HistoryEntry['status']; error?: string }) => void;
 }
 
 async function readJsonOrYaml(path: string): Promise<unknown> {
@@ -164,13 +165,34 @@ function buildPlans(
 }
 
 /**
+ * Reads one project per token, so a rejected token stops the run before it has written anything. Otherwise every
+ * project would be stored as "not evaluated". Other errors are left to the evaluation of the project.
+ * @param entries projects of the run
+ * @param providerOf provider of a project; it keeps the answer for the evaluation
+ * @throws ConfigError naming the variables of the rejected tokens
+ */
+async function requireAcceptedTokens(entries: readonly RepoEntry[], providerOf: (entry: RepoEntry) => RepoProvider): Promise<void> {
+  const firstPerToken = new Map<string, RepoEntry>();
+  for (const entry of entries) {
+    const variable = tokenVariable(entry.platform ?? 'github', entry.baseUrl);
+    if (!firstPerToken.has(variable)) firstPerToken.set(variable, entry);
+  }
+  const problems: string[] = [];
+  for (const [variable, entry] of firstPerToken) {
+    const check = await precheck(providerOf(entry));
+    if (!check.ok && check.status === 401) problems.push(`${webUrl(entry.platform ?? 'github', entry.baseUrl)} rejected the token "${variable}" (HTTP 401). It is wrong, expired or revoked; create a new one`);
+  }
+  if (problems.length) throw new ConfigError(problems);
+}
+
+/**
  * Evaluates repositories against the rules and writes the result files: per project a summary
  * (`projects/<id>/index.json`, runs newest first) and one file per run (ADR-009), then `index.json` (latest run of every
  * known project), `rules.json` and `variants.json`. Config is validated before any
  * API call; a failing repo or rule never stops the others.
  * @param opts paths, environment, project/variant selection and injectable services
  * @returns the written index
- * @throws ConfigError if a config file is invalid, a token is missing, or a project/variant is unknown
+ * @throws ConfigError if a config file is invalid, a token is missing or rejected, or a project/variant is unknown
  * @throws DataError if a result file is damaged; checked for all projects before the first API call
  */
 export async function runEvaluation(opts: EvaluateOptions): Promise<IndexData> {
@@ -193,10 +215,20 @@ export async function runEvaluation(opts: EvaluateOptions): Promise<IndexData> {
   // before it has written anything.
   for (const entry of repos.repos) await readSummary(opts.outDir, entryId(entry));
 
+  const providers = new Map<string, RepoProvider>();
+  const repoRef = (entry: RepoEntry): RepoRef => ({ platform: entry.platform ?? 'github', owner: entry.owner, repo: entry.repo, npmPackage: entry.npmPackage, projectType: entry.type, disabledRules: entry.disabledRules });
+  /** The provider of a project, shared by all variants of the run. */
+  const providerOf = (entry: RepoEntry): RepoProvider => {
+    const id = entryId(entry);
+    let provider = providers.get(id);
+    if (!provider) providers.set(id, (provider = (opts.providerFor ?? ((r, b) => createProvider(r, b, env, opts.timeoutMs)))(repoRef(entry), entry.baseUrl)));
+    return provider;
+  };
+  await requireAcceptedTokens(plans.flatMap((p) => p.entries), providerOf);
+
   const total = plans.reduce((n, p) => n + p.entries.length, 0);
   let done = 0;
   opts.onEvent?.({ type: 'run-start', projects: plans.flatMap((p) => p.entries.map((e) => ({ project: e.name, variantName: p.variantName }))) });
-  const providers = new Map<string, RepoProvider>();
   for (const plan of plans) {
     for (const entry of plan.entries) {
       const platform = entry.platform ?? 'github';
@@ -204,9 +236,8 @@ export async function runEvaluation(opts: EvaluateOptions): Promise<IndexData> {
       const progress: Progress = { index: ++done, total, project: entry.name, variantName: plan.variantName };
       opts.onProgress?.(progress);
       opts.onEvent?.({ type: 'project-start', ...progress });
-      const repo: RepoRef = { platform, owner: entry.owner, repo: entry.repo, npmPackage: entry.npmPackage, projectType: entry.type, disabledRules: entry.disabledRules };
-      let provider = providers.get(id);
-      if (!provider) providers.set(id, (provider = (opts.providerFor ?? ((r, b) => createProvider(r, b, env, opts.timeoutMs)))(repo, entry.baseUrl)));
+      const repo = repoRef(entry);
+      const provider = providerOf(entry);
       const at = now().toISOString();
       const variantMeta = { variantId: plan.variantId, variantName: plan.variantName, infoTolerance: plan.infoTolerance, optionalTolerance: plan.optionalTolerance, ...(plan.settings ? { settings: plan.settings } : {}) };
 
@@ -235,7 +266,7 @@ export async function runEvaluation(opts: EvaluateOptions): Promise<IndexData> {
       const summary: ProjectSummary = { ...meta, runs: previous?.runs ?? [] };
       await addRun(opts.outDir, summary, historyEntry, config.retention?.maxRunsPerProject);
       opts.onEvent?.({ type: 'project-done', ...progress, status: historyEntry.status, counts: historyEntry.counts, ...(historyEntry.error ? { error: historyEntry.error } : {}) });
-      opts.onResult?.({ projectId: id, variantId: plan.variantId, status: historyEntry.status });
+      opts.onResult?.({ projectId: id, variantId: plan.variantId, status: historyEntry.status, ...(historyEntry.error ? { error: historyEntry.error } : {}) });
     }
   }
 

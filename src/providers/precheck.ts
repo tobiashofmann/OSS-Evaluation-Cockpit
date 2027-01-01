@@ -4,7 +4,7 @@ import { HttpError, RequestTimeoutError } from '../core/errors';
 import type { RepoProvider } from './types';
 
 /** Outcome of the pre-check for one repository. */
-export type PrecheckResult = { ok: true } | { ok: false; reason: string };
+export type PrecheckResult = { ok: true } | { ok: false; reason: string; /** HTTP status of the failed request. */ status: number };
 
 /**
  * Fetches the project object once (it is cached in the provider) before any rule runs.
@@ -18,9 +18,9 @@ export async function precheck(provider: RepoProvider): Promise<PrecheckResult> 
     await provider.getProject();
     return { ok: true };
   } catch (e) {
-    if (e instanceof RequestTimeoutError) return { ok: false, reason: `Project could not be read. ${e.message}` };
+    if (e instanceof RequestTimeoutError) return { ok: false, reason: `Project could not be read. ${e.message}`, status: e.status };
     if (e instanceof HttpError) {
-      return { ok: false, reason: e.status === 404 ? 'Project not found or no access (404)' : `Project could not be read (HTTP ${e.status})` };
+      return { ok: false, reason: e.status === 404 ? 'Project not found or no access (404)' : `Project could not be read (HTTP ${e.status})`, status: e.status };
     }
     throw e;
   }

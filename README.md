@@ -123,7 +123,7 @@ If `main` is protected, the evaluation needs a deploy key to commit its results:
 - The website (VitePress, sources in `docs/`): homepage, quickstart, these documents and the quality reports (Allure, coverage, SBOM)
 - [docs/GITHUB-TOKEN.md](docs/GITHUB-TOKEN.md): set up the GitHub token (Octokit), locally and in GitHub Actions
 - [docs/UI-DESIGN.md](docs/UI-DESIGN.md): UI design specification (read before changing screens)
-- [docs/test-table.md](docs/test-table.md): what is tested, where, and whether it is implemented
+- [docs/test-table.md](docs/test-table.md): what is tested, where, and whether it is automated, with general assumptions and the steps of the manual tests
 - [adr/](adr/): architecture decisions and their reasons (stack, no database, plugins, API access, security, results in Git, two flavors, variants, CI)
 - [design/](design/): the screen mocks (`MOCK.md`, `screen-mocks.html`) the UI follows
 - [RULES.md](RULES.md): specification of all rules (German)

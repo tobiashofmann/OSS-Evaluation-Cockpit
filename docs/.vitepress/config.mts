@@ -28,7 +28,7 @@ function documents(labels: { guides: string; adrs: string }): DefaultTheme.Sideb
       items: [
         { text: 'GitHub token', link: '/docs/GITHUB-TOKEN' },
         { text: 'UI design', link: '/docs/UI-DESIGN' },
-        { text: 'Test table', link: '/docs/test-table' },
+        { text: 'Test overview', link: '/docs/test-table' },
       ],
     },
     { text: labels.adrs, collapsed: true, items: adrs },

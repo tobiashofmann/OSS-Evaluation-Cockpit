@@ -1000,7 +1000,7 @@ The visual tests have their own assumptions, see below.
 | Functional area | Test file | Methods / cases | Implemented |
 | --- | --- | --- | --- |
 | Website: parts copied to root, `app/` and `reports/`, missing part rejected, old files removed; SBOM reports written; old reports removed but Allure history kept | tests/site.test.ts | `assembleSite`, `writeSbomReports`, `cleanReports` | Yes |
-| The browser of the visual tests starts in a container with Podman or Docker, sees no project files and is only open on this computer; its image fits the Playwright version; one screenshot per test | tests/visual-tests.test.ts | `browserArgs`, `runBrowser` | Yes |
+| The browser of the visual tests starts in a container with Podman or Docker, sees no project files and is only open on this computer and has a secret address; its image fits the Playwright version; one screenshot per test | tests/visual-tests.test.ts | `browserArgs`, `runBrowser` | Yes |
 | The app is built before the visual tests if there is no build or the source is newer | tests/visual-tests.test.ts | `buildIsOutdated` | Yes |
 | Google Analytics removed from the Allure report, error if a reference is left | tests/site.test.ts | `stripAnalytics` | Yes |
 | SBOM report: license assessment (OSI, copyleft, OR/AND), banner, escaping, only web links | tests/site.test.ts | `classifyLicense`, `renderSbomReport` | Yes |

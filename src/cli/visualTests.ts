@@ -38,29 +38,32 @@ export const processRunner: Runner = {
  * the Playwright package, and its port is only open on this computer.
  * @param root project directory
  * @param version exact version of Playwright; each version needs its own browser, so it also selects the image
+ * @param path secret path of the browser's address; the server refuses every other path
  */
-export function browserArgs(root: string, version: string): string[] {
+export function browserArgs(root: string, version: string, path: string): string[] {
   return [
     'run', '--rm', '--init', '--ipc=host', '--name', CONTAINER_NAME, '--publish', `127.0.0.1:${BROWSER_PORT}:${BROWSER_PORT}`,
     '--volume', `${join(root, 'node_modules/playwright-core')}:/playwright-core:ro`,
-    `mcr.microsoft.com/playwright:v${version}-noble`, 'node', '/playwright-core/cli.js', 'run-server', '--host', '0.0.0.0', '--port', String(BROWSER_PORT),
+    `mcr.microsoft.com/playwright:v${version}-noble`, 'node', '/playwright-core/cli.js', 'run-server', '--host', '0.0.0.0', '--port', String(BROWSER_PORT), '--path', path,
   ];
 }
 
 /**
  * Starts the browser server with the first container program that works, and waits until it ends.
  * @param root project directory
+ * @param path secret path of the browser's address
  * @param runner starts the programs
  * @returns exit code of the container
- * @throws Error if neither Podman nor Docker is running
+ * @throws Error if the path is missing, or neither Podman nor Docker is running
  */
-export async function runBrowser(root: string, runner: Runner = processRunner): Promise<number> {
+export async function runBrowser(root: string, path: string | undefined, runner: Runner = processRunner): Promise<number> {
+  if (!path || path === '/') throw new Error('The browser needs a secret path. Start it through the visual tests.');
   // `info` also fails if the program is installed but its virtual machine is stopped.
   const engine: Engine | undefined = ENGINES.find((name) => runner.succeeds(name, ['info']));
   if (!engine) throw new Error('The visual tests need Podman or Docker. Start one of them, for example with "podman machine start".');
   const { version } = JSON.parse(await readFile(join(root, 'node_modules/playwright-core/package.json'), 'utf8')) as { version: string };
-  runner.succeeds(engine, ['rm', '--force', CONTAINER_NAME]); // left over if the last run was killed
-  return runner.foreground(engine, browserArgs(root, version));
+  runner.succeeds(engine, ['rm', '--force', CONTAINER_NAME]); // left over from a killed run, or kept by VS Code after a run
+  return runner.foreground(engine, browserArgs(root, version, path));
 }
 
 /** Time of the newest change of a file, or of the files in a folder; 0 if it does not exist. */

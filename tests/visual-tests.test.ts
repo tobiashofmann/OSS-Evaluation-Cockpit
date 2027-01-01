@@ -24,11 +24,12 @@ async function put(root: string, path: string, changed: string): Promise<void> {
 }
 
 describe('visual test browser', () => {
-  it('sees only the Playwright package and is only open on this computer', () => {
-    const args = browserArgs('/repo', '1.2.3');
+  it('sees only the Playwright package, is only open on this computer and has a secret address', () => {
+    const args = browserArgs('/repo', '1.2.3', '/secret');
     const values = (name: string): string[] => args.filter((_, i) => args[i - 1] === name);
     expect(values('--volume')).toEqual(['/repo/node_modules/playwright-core:/playwright-core:ro']);
     expect(values('--publish')).toEqual(['127.0.0.1:5198:5198']);
+    expect(values('--path')).toEqual(['/secret']);
     expect(args).toContain('mcr.microsoft.com/playwright:v1.2.3-noble');
   });
 
@@ -38,13 +39,14 @@ describe('visual test browser', () => {
       succeeds: (command, args) => { calls.push(`${command} ${args.join(' ')}`); return command === 'docker'; },
       foreground: (command, args) => { calls.push(`${command} ${args[0]}`); return Promise.resolve(3); },
     };
-    expect(await runBrowser(await project(), runner)).toBe(3);
+    expect(await runBrowser(await project(), '/secret', runner)).toBe(3);
     expect(calls).toEqual(['podman info', 'docker info', 'docker rm --force cockpit-visual-tests', 'docker run']);
   });
 
   it('says what is missing if no container program runs', async () => {
     const runner: Runner = { succeeds: () => false, foreground: () => Promise.reject(new Error('must not start')) };
-    await expect(runBrowser(await project(), runner)).rejects.toThrow(/Podman or Docker/);
+    await expect(runBrowser(await project(), '/secret', runner)).rejects.toThrow(/Podman or Docker/);
+    await expect(runBrowser(await project(), undefined, runner)).rejects.toThrow(/secret path/);
   });
 });
 

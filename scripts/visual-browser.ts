@@ -4,7 +4,7 @@
 import { runBrowser } from '../src/cli/visualTests';
 
 try {
-  process.exitCode = await runBrowser(process.cwd());
+  process.exitCode = await runBrowser(process.cwd(), process.env.COCKPIT_BROWSER_PATH);
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;

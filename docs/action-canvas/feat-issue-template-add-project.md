@@ -1,6 +1,6 @@
 # Issue template for adding a project to the evaluation
 
-<!-- canvas-meta: branch=feat/issue-template-add-project; lang=en; phase=ongoing; created=2026-12-31; updated=2026-12-31 -->
+<!-- canvas-meta: branch=feat/issue-template-add-project; lang=en; phase=final; created=2026-12-31; updated=2027-01-01 -->
 
 ![Action Canvas](feat-issue-template-add-project.png)
 
@@ -45,6 +45,6 @@
 ## Required Activities for Implementation
 - [x] Write the form — AI — next step
 - [x] Test against the schema, test table — AI — before merging
-- [ ] Review the form — requester — before pushing
-- [ ] Push the branch — AI — after the review
+- [x] Review the form — requester — before pushing
+- [x] Push the branch — AI — after the review
 - [ ] Merge the pull request — requester — after the review

@@ -17,7 +17,7 @@ body:
     attributes:
       label: Project
       description: URL of the repository. The project must already be part of the evaluation.
-      placeholder: https://github.com/abaplint/abaplint
+      placeholder: https://github.com/name/project
     validations:
       required: true
   - type: textarea

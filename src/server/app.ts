@@ -12,7 +12,7 @@ import { neededTokens } from '../cli/main';
 import { withKeychainTokens } from '../cli/keychain';
 import { deleteVariant, loadVariants, saveVariant, variantsDir } from '../cli/variants';
 import { RUN_ID_PATTERN, projectId } from '../core/results';
-import type { RulesData } from '../core/results';
+import type { ProjectSummary, RulesData } from '../core/results';
 import { publicUrl, webUrl } from '../core/hosts';
 import { parseRepoUrl } from '../core/repoUrl';
 import type { Config } from '../core/types';
@@ -145,7 +145,7 @@ export function createApp(opts: ServerOptions): express.Express {
     let added = false;
     for (const entry of repos) {
       if (await readSummary(dataDir, entryId(entry))) continue;
-      await writeStub(entry, dataDir);
+      await writeSummary(dataDir, await initialSummary(entry, dataDir));
       added = true;
     }
     if (added || !existsSync(resolve(dataDir, 'index.json'))) await rebuildIndex(dataDir, repos, generatedAt);
@@ -197,8 +197,10 @@ export function createApp(opts: ServerOptions): express.Express {
     if (existing) throw new ApiError(409, 'duplicate', `This repository is already in the list as "${existing.name}".`, { existing: existing.name, id });
     const tags = body.tags === undefined ? [] : withKnownSpelling(tagList(body.tags), current);
     if (tags.length) entry.tags = tags;
+    // Read before repos.json changes, so a damaged summary stops the request before anything is written.
+    const summary = await initialSummary(entry, dataDir);
     const repos = await s.update((list) => [...list, entry]);
-    await writeStub(entry, dataDir);
+    await writeSummary(dataDir, summary);
     await rebuildIndex(dataDir, repos, now().toISOString());
     res.status(201).json(view(entry));
   }));
@@ -391,8 +393,11 @@ export function createApp(opts: ServerOptions): express.Express {
       added.push(entry);
     }
     if (added.length || tagged.size) {
+      // Read before repos.json changes, so a damaged summary stops the request before anything is written.
+      const summaries: ProjectSummary[] = [];
+      for (const entry of added) summaries.push(await initialSummary(entry, dataDir));
       const repos = await s.update((list) => [...list.map((e) => known.get(entryId(e)) ?? e), ...added]);
-      for (const entry of added) await writeStub(entry, dataDir);
+      for (const summary of summaries) await writeSummary(dataDir, summary);
       await rebuildIndex(dataDir, repos, now().toISOString());
     }
     res.json({ added: added.map(entryId), tagged: [...tagged], skipped, tags: wanted });
@@ -574,14 +579,22 @@ function projectType(value: unknown): ProjectType {
   throw new ApiError(400, 'invalid-type', `Choose a project type: ${PROJECT_TYPES.slice(0, -1).join(', ')} or ${PROJECT_TYPES.at(-1)}.`);
 }
 
-/** Creates a project summary without runs, so a new project is listed as "not evaluated". */
-async function writeStub(entry: RepoEntry, dataDir: string): Promise<void> {
+/**
+ * The summary of a project that is added. Runs of an earlier evaluation are kept: the result files stay in the data
+ * folder if the project was removed from `repos.json` by hand. Without runs the project is listed as "not evaluated".
+ * @param entry the new entry of `repos.json`
+ * @param dataDir result folder
+ * @returns the summary to write
+ * @throws DataError if the project has a damaged summary
+ */
+async function initialSummary(entry: RepoEntry, dataDir: string): Promise<ProjectSummary> {
   const platform = entry.platform ?? 'github';
   const baseUrl = webUrl(platform, entry.baseUrl);
-  await writeSummary(dataDir, {
+  const previous = await readSummary(dataDir, entryId(entry));
+  return {
     id: entryId(entry), name: entry.name, type: entry.type, platform, host: new URL(baseUrl).host, owner: entry.owner, repo: entry.repo,
-    url: `${baseUrl}/${entry.owner}/${entry.repo}`, ...(entry.description ? { description: entry.description } : {}), runs: [],
-  });
+    url: `${baseUrl}/${entry.owner}/${entry.repo}`, ...(entry.description ? { description: entry.description } : {}), runs: previous?.runs ?? [],
+  };
 }
 
 async function patchSummary(dataDir: string, id: string, patch: { name: string; type: ProjectType; description?: string }): Promise<void> {

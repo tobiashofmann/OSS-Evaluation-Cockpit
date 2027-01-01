@@ -491,6 +491,8 @@ export function createApp(opts: ServerOptions): express.Express {
   // Queued, so a job never starts in the middle of another write.
   api.post('/evaluate', queued(async (req, res) => {
     const body = (req.body ?? {}) as { projectIds?: unknown; variantId?: unknown; adHoc?: unknown };
+    // Without a list every project is evaluated, so a wrong value must not count as "no list".
+    if (body.projectIds !== undefined && !Array.isArray(body.projectIds)) throw new ApiError(400, 'bad-id', 'The project ids must be a list.');
     const projectIds = Array.isArray(body.projectIds) ? body.projectIds.map(String) : undefined;
     if (projectIds?.some((p) => !PROJECT_ID.test(p))) throw new ApiError(400, 'bad-id', 'Invalid project id.');
     const variantId = body.variantId === undefined ? undefined : String(body.variantId);

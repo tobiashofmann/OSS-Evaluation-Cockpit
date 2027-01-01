@@ -1,5 +1,8 @@
 // Copyright 2026 Tobias Hofmann
 // SPDX-License-Identifier: Apache-2.0
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validateAdHoc } from '../src/cli/evaluate';
 import { loadVariants } from '../src/cli/variants';
@@ -148,6 +151,13 @@ describe('variant thresholds', () => {
     const variants = await loadVariants('tests/fixtures/variants', referenceConfig);
     expect([...variants.keys()]).toEqual(['example']);
     expect(variants.get('example')).toMatchObject({ optionalTolerance: 1, infoTolerance: 4, rules: { rule21: { config: { minPassedPercentage: 80 } } } });
+  });
+  it('must not have a reserved file name', async () => {
+    for (const file of ['all.json', 'adhoc.yaml', 'new.yml', 'default.json']) {
+      const dir = await mkdtemp(join(tmpdir(), 'cockpit-variants-'));
+      await writeFile(join(dir, file), '{"name": "X"}');
+      await expect(loadVariants(dir, referenceConfig), file).rejects.toThrow(/is reserved; rename the file/);
+    }
   });
   it('are valid in every committed variant file; having none is fine', async () => {
     await expect(loadVariants('config/variants', referenceConfig)).resolves.toBeInstanceOf(Map);

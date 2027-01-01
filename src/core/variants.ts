@@ -11,6 +11,11 @@ export const DEFAULT_VARIANT_NAME = 'All Checks (Defaults)';
 export const ADHOC_VARIANT_ID = 'adhoc';
 /** Name of such a run as stored in the result files. */
 export const ADHOC_VARIANT_NAME = 'Ad Hoc Selection';
+/**
+ * Ids a saved variant must not have, because the app uses them for something else: the built-in variant, ad hoc runs,
+ * a run with all variants (`--variant all`) and the page that creates a variant (`/variant/new`).
+ */
+export const RESERVED_VARIANT_IDS: ReadonlySet<string> = new Set([DEFAULT_VARIANT_ID, ADHOC_VARIANT_ID, 'all', 'new']);
 /** Allowed variant ids (file names in `config/variants/`). */
 export const VARIANT_ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 

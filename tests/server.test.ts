@@ -381,6 +381,12 @@ describe('variants API', () => {
     expect(await variants()).toMatchObject([{ id: 'edited', projects: [] }, { id: 'linked', projects: [] }]);
     expect((await readdir(join(s.dir, 'variants'))).sort()).toEqual(['edited.json', 'linked.json']);
   });
+  it('gives variants with a reserved name another id', async () => {
+    const s = await start();
+    const created = [];
+    for (const name of ['All', 'Adhoc', 'New', 'All']) created.push((await s.call('POST', '/api/variants', { name })).body);
+    expect(created).toMatchObject([{ id: 'all-2', name: 'All' }, { id: 'adhoc-2' }, { id: 'new-2' }, { id: 'all-3', name: 'All' }]);
+  });
   it('rejects invalid variants', async () => {
     const s = await start();
     expect((await s.call('POST', '/api/variants', { name: '' })).body).toMatchObject({ error: 'invalid-variant' });

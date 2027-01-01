@@ -141,6 +141,10 @@ config/         config.json, repos.json and their JSON schemas
 data/           result files written by the evaluate command (committed): projects/<id>/index.json (summary) and projects/<id>/runs/<runId>.json (one file per run), notes/<id>.md (Markdown notes)
 ```
 
+## Contributing
+
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the templates, the build and the tests.
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE). Code files carry the SPDX identifier `Apache-2.0`.

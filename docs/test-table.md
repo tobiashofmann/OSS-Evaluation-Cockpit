@@ -119,6 +119,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Evaluation with variants: default, one variant, `all`, only projects, ad hoc, progress, unknown ids, tokens only for evaluated projects | tests/evaluate-variants.test.ts | `runEvaluation` | Yes |
 | `variants.json` snapshot and index keeps projects not re-evaluated | tests/evaluate-variants.test.ts | `buildVariantsData`, `rebuildIndex` | Yes |
 | Local server security: foreign Host/Origin, non-JSON bodies, malformed JSON, id validation | tests/server.test.ts | `createApp` (security middleware) | Yes |
+| Requests that are too large (413) or have an invalid address (400) are not reported as server errors | tests/server.test.ts | `createApp` (error handler) | Yes |
 | Projects API: add (A3), validation errors (A4), duplicate, edit, URL locked, delete with variant unlink, empty list (A5) | tests/server.test.ts | `/api/projects` | Yes |
 | Adding or importing a project keeps the runs of existing result files; a damaged summary stops it before anything is written; after a deletion in the app it starts without runs | tests/server.test.ts | `POST /api/projects`, `POST /api/import` | Yes |
 | Local server prepares an empty data folder: projects of `repos.json` as "not evaluated", rules; existing results stay | tests/server.test.ts | `createApp` | Yes |

@@ -574,6 +574,10 @@ export function createApp(opts: ServerOptions): express.Express {
     if (err instanceof ConfigError) return void res.status(400).json({ error: 'invalid-config', message: err.message });
     if (err instanceof DataError) return void res.status(500).json({ error: 'invalid-data', message: err.message });
     if ((err as { type?: string }).type === 'entity.parse.failed') return void res.status(400).json({ error: 'bad-json', message: 'The request body is not valid JSON.' });
+    if ((err as { type?: string }).type === 'entity.too.large') return void res.status(413).json({ error: 'too-large', message: 'The request is too large.' });
+    // Express sets a status for invalid requests, for example an address with invalid encoding.
+    const status = (err as { status?: unknown }).status;
+    if (typeof status === 'number' && status >= 400 && status < 500) return void res.status(status).json({ error: 'bad-request', message: 'The request is not valid.' });
     console.error(err);
     res.status(500).json({ error: 'internal', message: 'Unexpected error.' });
   });

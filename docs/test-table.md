@@ -136,6 +136,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Failed checks per type and score delta between runs | tests/ui-logic.test.ts | `failedByType`, `scoreDelta` | Yes |
 | Project page (B1-B7): header facts, repository, trend, history with variant and M/O/I, linked variants, edit/delete dialogs, busy strip | - | UI, verified manually against the mock; no UI tests by decision | No |
 | Deep copy of reactive data for editors | tests/ui-logic.test.ts | `clone` | Yes |
+| Test Run page: results always belong to the run in the header, also when switching quickly | - | UI, verified manually in the browser with a delayed result file; no UI tests by decision | No |
 | Job label uses the variant name | tests/server.test.ts | `POST /api/evaluate` | Yes |
 | Test Project (C1-C8): project select/URL, variant select, check editor with parameters, scoring, save/update variant, run | - | UI, verified manually with the local server (ad hoc, saved variant, run, redirect); no UI tests by decision | No |
 | Results helpers: flatten runs, period ranges, run filters (period/variant/project), time ticks, failures per check | tests/ui-logic.test.ts | `flattenRuns`, `periodRange`, `filterRuns`, `timeTicks`, `failuresInRuns` | Yes |
@@ -143,7 +144,6 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Ad hoc run settings are stored with the run; saving them as a variant relabels the run | tests/evaluate-variants.test.ts, tests/server.test.ts | `runEvaluation` (ad hoc settings), `POST /api/variants` with `relabelRun` | Yes |
 | Test Run page (E1-E4): facts with score delta and variant, KPI tiles per type, condition column, Run Again, Save as Variant | - | UI, verified manually with the local server (ad hoc run then save as variant); no UI tests by decision | No |
 | Test Suite and Check pages (F1-F4): tabs All and per project type as a filter, number of checks per type with effect in the tab panel (following the tab), search, type filter, check detail with effect and latest results | - | UI, verified manually against the mock; no UI tests by decision | No |
-| Test Run page: results always belong to the run in the header, also when switching quickly | - | UI, verified manually in the browser with a delayed result file; no UI tests by decision | No |
 | Variants list and editor (G1-G7): counts, tolerance, linked projects with link/unlink, unsaved footer, new, duplicate, delete, run for linked projects | - | UI, verified manually with the local server; no UI tests by decision | No |
 | Fallback to the built-in variant when variants.json is missing | tests/ui-logic.test.ts | `loadVariantsData` | Yes |
 | Read-only flavor shows all screens without write controls (static preview) | - | verified manually with `npm run preview`; no UI tests by decision | No |

@@ -19,7 +19,6 @@ body:
         - Published website
         - Local server
         - Command line
-        - GitHub Actions
     validations:
       required: true
   - type: textarea

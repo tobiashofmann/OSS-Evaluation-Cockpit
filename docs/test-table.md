@@ -119,6 +119,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | `variants.json` snapshot and index keeps projects not re-evaluated | tests/evaluate-variants.test.ts | `buildVariantsData`, `rebuildIndex` | Yes |
 | Local server security: foreign Host/Origin, non-JSON bodies, malformed JSON, id validation | tests/server.test.ts | `createApp` (security middleware) | Yes |
 | Projects API: add (A3), validation errors (A4), duplicate, edit, URL locked, delete with variant unlink, empty list (A5) | tests/server.test.ts | `/api/projects` | Yes |
+| Adding or importing a project keeps the runs of existing result files; a damaged summary stops it before anything is written; after a deletion in the app it starts without runs | tests/server.test.ts | `POST /api/projects`, `POST /api/import` | Yes |
 | Local server prepares an empty data folder: projects of `repos.json` as "not evaluated", rules; existing results stay | tests/server.test.ts | `createApp` | Yes |
 | Local server writes `variants.json` at the start only if its content changes | tests/server.test.ts | `createApp` | Yes |
 | Variants API: create with unique ids, update, link/unlink, delete, validation, variants.json refresh | tests/server.test.ts | `/api/variants` | Yes |

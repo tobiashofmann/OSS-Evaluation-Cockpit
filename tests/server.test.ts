@@ -225,6 +225,50 @@ describe('projects API', () => {
   });
 });
 
+describe('adding a project that still has result files', () => {
+  const ID = 'github.com__o__existing';
+  const SUMMARY = `data/projects/${ID}/index.json`;
+  /** Evaluates the project, then removes it from repos.json by hand; its result files stay. */
+  const withLeftovers = async () => {
+    const s = await start();
+    const job = (await s.call('POST', '/api/evaluate', { projectIds: [ID] })).body;
+    expect(await s.waitJob(String(job.id))).toMatchObject({ status: 'done' });
+    await writeFile(join(s.dir, 'repos.json'), JSON.stringify({ repos: [] }));
+    const { runs } = await s.readJson<ProjectSummary>(SUMMARY);
+    expect(runs).toHaveLength(1);
+    return { ...s, runs };
+  };
+  const project = { url: 'https://github.com/o/existing', type: 'component' };
+
+  it.each([
+    ['POST /api/projects', '/api/projects', { ...project, name: 'Again' }, 201, 'Again'],
+    ['POST /api/import', '/api/import', { projects: [project] }, 200, 'o/existing'],
+  ])('keeps the runs with %s', async (_title, path, body, status, name) => {
+    const s = await withLeftovers();
+    expect((await s.call('POST', path, body)).status).toBe(status);
+    expect(await s.readJson<ProjectSummary>(SUMMARY)).toMatchObject({ name, runs: s.runs });
+    expect((await s.readJson<IndexData>('data/index.json')).projects).toMatchObject([{ id: ID, name, status: s.runs[0]!.status, at: s.runs[0]!.at }]);
+  });
+  it.each([
+    ['POST /api/projects', '/api/projects', project],
+    ['POST /api/import', '/api/import', { projects: [project] }],
+  ])('changes nothing if the old summary is damaged, with %s', async (_title, path, body) => {
+    const s = await withLeftovers();
+    await writeFile(join(s.dir, SUMMARY), '{broken');
+    expect((await s.call('POST', path, body))).toMatchObject({ status: 500, body: { error: 'invalid-data' } });
+    expect(await s.readJson('repos.json')).toEqual({ repos: [] });
+    expect(await readFile(join(s.dir, SUMMARY), 'utf8')).toBe('{broken');
+  });
+  it('starts without runs if the project was deleted in the app', async () => {
+    const s = await start();
+    const job = (await s.call('POST', '/api/evaluate', { projectIds: [ID] })).body;
+    await s.waitJob(String(job.id));
+    expect((await s.call('DELETE', `/api/projects/${ID}`)).status).toBe(200);
+    expect((await s.call('POST', '/api/projects', project)).status).toBe(201);
+    expect((await s.readJson<ProjectSummary>(SUMMARY)).runs).toEqual([]);
+  });
+});
+
 describe('runs API', () => {
   const id = 'github.com__o__existing';
   it('deletes a single run, keeps the others and updates the index', async () => {

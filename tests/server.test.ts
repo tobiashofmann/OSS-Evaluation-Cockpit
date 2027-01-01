@@ -325,6 +325,12 @@ describe('notes API', () => {
     expect((await s.call('PUT', '/api/projects/github.com__o__ghost/notes', { markdown: 'x' })).status).toBe(404);
     expect((await s.call('PUT', '/api/projects/..%2Fx/notes', { markdown: 'x' })).status).toBe(400);
   });
+  it.each([['three bytes each', '\u5b57'], ['escaped in JSON', '\u0001']])('saves notes of the maximum length with characters that need more space: %s', async (_title, character) => {
+    const s = await start();
+    const markdown = character.repeat(100_000);
+    expect(await s.call('PUT', `/api/projects/${id}/notes`, { markdown })).toMatchObject({ status: 200, body: { saved: true, length: 100_000 } });
+    expect(await readFile(join(s.dir, 'data', 'notes', `${id}.md`), 'utf8')).toBe(`${markdown}\n`);
+  });
   it('deletes the notes together with the project', async () => {
     const s = await start();
     await s.call('PUT', `/api/projects/${id}/notes`, { markdown: 'keep me' });

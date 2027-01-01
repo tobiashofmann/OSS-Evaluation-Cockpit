@@ -6,6 +6,8 @@ import { writeFileAtomic } from '../cli/files';
 
 /** Maximum size of a project note in characters. */
 export const MAX_NOTES_LENGTH = 100_000;
+/** Body limit in bytes of a request that saves notes: JSON needs up to six bytes per character (`\u0000`), plus the rest of the body. */
+export const MAX_NOTES_BODY_BYTES = MAX_NOTES_LENGTH * 6 + 1024;
 
 /**
  * Path of the notes file of a project: `<dataDir>/notes/<projectId>.md`. The id must already be validated.

@@ -1,0 +1,58 @@
+# Copyright 2026 Tobias Hofmann
+# SPDX-License-Identifier: Apache-2.0
+
+name: Report a bug
+description: Something does not work as expected, or a check gives a wrong result
+title: 'Bug: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here. Please [report them privately](https://github.com/tobiashofmann/OSS-Evaluation-Cockpit/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Published website
+        - Local server
+        - Command line
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens?
+      description: For a wrong check result, name the project and the check.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Optional. Browser, operating system and, for the local server or the command line, the Node.js version.
+      placeholder: Firefox 140, macOS, Node.js 24
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages
+      description: Optional. This issue is public, so remove tokens and other confidential data first.
+      render: text

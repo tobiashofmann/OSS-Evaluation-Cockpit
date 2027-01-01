@@ -1,6 +1,6 @@
 // Copyright 2026 Tobias Hofmann
 // SPDX-License-Identifier: Apache-2.0
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -38,6 +38,27 @@ describe('variant files', () => {
     expect(loaded.get('strict')).toMatchObject({ name: 'Strict', infoTolerance: 1, projects: [A] });
     expect(await deleteVariant(dir, 'strict')).toBe(true);
     expect(await deleteVariant(dir, 'strict')).toBe(false);
+  });
+  it.each(['yaml', 'yml'])('replaces a .%s file when the variant is saved, and deletes it', async (ext) => {
+    const s = await setup();
+    const dir = variantsDir(s.configPath);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, `strict.${ext}`), 'name: Strict\nrules: {}\n');
+    await writeFile(join(dir, `other.${ext}`), 'name: Other\nrules: {}\n');
+    const strict = (await loadVariants(dir, referenceConfig)).get('strict')!;
+    await saveVariant(dir, 'strict', { ...strict, name: 'Renamed' });
+    expect((await readdir(dir)).sort()).toEqual([`other.${ext}`, 'strict.json']);
+    expect((await loadVariants(dir, referenceConfig)).get('strict')?.name).toBe('Renamed');
+    expect(await deleteVariant(dir, 'other')).toBe(true);
+    expect(await deleteVariant(dir, 'other')).toBe(false);
+    expect(await readdir(dir)).toEqual(['strict.json']);
+  });
+  it('reports a variant file that cannot be removed', async () => {
+    const s = await setup();
+    const dir = variantsDir(s.configPath);
+    // A folder in place of the file: removing it fails with another error than "not found".
+    await mkdir(join(dir, 'strict.json'), { recursive: true });
+    await expect(deleteVariant(dir, 'strict')).rejects.toThrow();
   });
   it('rejects an invalid variant file', async () => {
     const s = await setup();

@@ -7,6 +7,9 @@ import { parseConfigText, validateVariantData } from '../core/validate';
 import type { Variant } from '../core/variants';
 import { writeFileAtomic } from './files';
 
+/** Extensions of variant files written by hand in YAML; the tool itself writes JSON. */
+const YAML_EXTENSIONS = ['yaml', 'yml'] as const;
+
 /**
  * Folder of the variant files that belong to a config file: `variants/` next to `config.json`.
  * @param configPath path of config.json
@@ -39,25 +42,35 @@ export async function loadVariants(dir: string, config: Config): Promise<Map<str
 }
 
 /**
- * Writes a variant file atomically (temp file, then rename).
+ * Writes a variant as `<id>.json`, atomically (temp file, then rename). A YAML file of the same variant is replaced:
+ * it is removed after the JSON file is written, because two files with one id would hide the change.
  * @param dir variants folder (created if needed)
  * @param id variant id, already validated
  * @param variant variant content
+ * @throws Error if the file cannot be written or the YAML file cannot be removed
  */
 export async function saveVariant(dir: string, id: string, variant: Variant): Promise<void> {
   await mkdir(dir, { recursive: true });
   await writeFileAtomic(join(dir, `${id}.json`), `${JSON.stringify({ $schema: '../variant.schema.json', ...variant }, null, 2)}\n`);
+  for (const ext of YAML_EXTENSIONS) await rm(join(dir, `${id}.${ext}`), { force: true });
 }
 
 /**
- * Deletes a variant file.
- * @returns `true` if a file was removed
+ * Deletes a variant, whether it is stored as JSON or YAML.
+ * @param dir variants folder
+ * @param id variant id, already validated
+ * @returns `true` if a file was removed, `false` if the variant has no file
+ * @throws Error if a file exists but cannot be removed
  */
 export async function deleteVariant(dir: string, id: string): Promise<boolean> {
-  try {
-    await rm(join(dir, `${id}.json`));
-    return true;
-  } catch {
-    return false;
+  let removed = false;
+  for (const ext of ['json', ...YAML_EXTENSIONS]) {
+    try {
+      await rm(join(dir, `${id}.${ext}`));
+      removed = true;
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+    }
   }
+  return removed;
 }

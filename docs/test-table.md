@@ -115,6 +115,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Variant file validation (defaults, ids, unknown rules/keys, tolerance range) | tests/variants.test.ts | `validateVariantData` | Yes |
 | Repository URL parsing and rejection reasons (GitHub, GitLab, sub groups, unsupported) | tests/variants.test.ts | `parseRepoUrl` | Yes |
 | Variant files: save, load, list, delete, invalid file | tests/evaluate-variants.test.ts | `saveVariant`, `loadVariants`, `deleteVariant` | Yes |
+| Variants stored as YAML: saving replaces the file with JSON, deleting removes it, a file that cannot be removed is an error; the API changes, links and deletes them | tests/evaluate-variants.test.ts, tests/server.test.ts | `saveVariant`, `deleteVariant`, `/api/variants` | Yes |
 | Evaluation with variants: default, one variant, `all`, only projects, ad hoc, progress, unknown ids, tokens only for evaluated projects | tests/evaluate-variants.test.ts | `runEvaluation` | Yes |
 | `variants.json` snapshot and index keeps projects not re-evaluated | tests/evaluate-variants.test.ts | `buildVariantsData`, `rebuildIndex` | Yes |
 | Local server security: foreign Host/Origin, non-JSON bodies, malformed JSON, id validation | tests/server.test.ts | `createApp` (security middleware) | Yes |

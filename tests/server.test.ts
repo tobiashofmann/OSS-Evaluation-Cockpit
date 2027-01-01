@@ -585,6 +585,13 @@ describe('evaluate API', () => {
     expect((await s.call('POST', '/api/variants', { name: 'Bad', relabelRun: { projectId: '../x', at: 'x' } })).status).toBe(400);
     expect((await s.call('GET', '/api/variants')).body.variants.map((v: { id: string }) => v.id)).toEqual(['from-run']); // nothing was saved for the bad request
   });
+  it('rejects project ids that are not a list instead of evaluating every project', async () => {
+    const s = await start();
+    for (const projectIds of ['github.com__o__existing', null, { 0: 'github.com__o__existing' }]) {
+      expect(await s.call('POST', '/api/evaluate', { projectIds }), JSON.stringify(projectIds)).toMatchObject({ status: 400, body: { error: 'bad-id' } });
+    }
+    expect((await s.call('GET', '/api/jobs/current')).body).toEqual({ job: null });
+  });
   it('reports failures, rejects a second job while one runs, and 404 for unknown jobs', async () => {
     const s = await start();
     const failed = await s.waitJob((await s.call('POST', '/api/evaluate', { variantId: 'ghost' })).body.id);

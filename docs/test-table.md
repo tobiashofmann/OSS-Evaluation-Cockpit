@@ -126,6 +126,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Local server writes `variants.json` at the start only if its content changes | tests/server.test.ts | `createApp` | Yes |
 | Variants API: create with unique ids, update, link/unlink, delete, validation, variants.json refresh | tests/server.test.ts | `/api/variants` | Yes |
 | Evaluate API: job progress and summary, variant run, ad hoc run, failure, busy, unknown job, fresh /data | tests/server.test.ts | `/api/evaluate`, `/api/jobs` | Yes |
+| Evaluate API: project ids that are not a list are rejected and start no evaluation | tests/server.test.ts | `POST /api/evaluate` | Yes |
 | Variants and ad hoc API accept and validate `optionalTolerance` (range, type); ad hoc runs store it | tests/server.test.ts | `/api/variants`, `/api/evaluate` | Yes |
 | Scoring editor with optional and informative tolerance on Test Project, Variant and Test Run pages | - | UI, not tested (no UI tests) | No |
 | API refuses custom, look-alike and plain-HTTP hosts so the token cannot leak | tests/server.test.ts | `POST /api/projects` | Yes |

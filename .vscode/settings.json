@@ -1,0 +1,5 @@
+{
+  // Visual tests: build the app again if the source has changed, and never write a missing screenshot (ADR-019).
+  "playwright.runGlobalSetupOnEachRun": true,
+  "playwright.updateSnapshots": "no-override"
+}

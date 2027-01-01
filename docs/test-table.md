@@ -21,7 +21,7 @@ The visual tests have their own assumptions, see below.
 
 ### Visual tests
 
-- They run with `npm run test:visual`, which builds the app first. They need Podman or Docker.
+- They run with `npm run test:visual` or in the test explorer of VS Code (extension Playwright Test). If the source has changed, the app is built first. They need Podman or Docker.
 - The browser always runs in the same Linux container, on a Mac as well as on GitHub, so the screenshots fit everywhere.
 - They use their own small set of projects and checks (`tests/visual/fixture.ts`), not `config/` or `data/`.
 - All dates are fixed, and the clock of the browser always shows 15 June 2026, 12:00 UTC.
@@ -1000,7 +1000,8 @@ The visual tests have their own assumptions, see below.
 | Functional area | Test file | Methods / cases | Implemented |
 | --- | --- | --- | --- |
 | Website: parts copied to root, `app/` and `reports/`, missing part rejected, old files removed; SBOM reports written; old reports removed but Allure history kept | tests/site.test.ts | `assembleSite`, `writeSbomReports`, `cleanReports` | Yes |
-| Visual tests start in a container without network and secrets, with Podman or Docker; the image fits the Playwright version; one screenshot per test | tests/visual-tests.test.ts | `containerArgs`, `runVisualTests`, `visualTestImage` | Yes |
+| The browser of the visual tests starts in a container with Podman or Docker, sees no project files and is only open on this computer; its image fits the Playwright version; one screenshot per test | tests/visual-tests.test.ts | `browserArgs`, `runBrowser` | Yes |
+| The app is built before the visual tests if there is no build or the source is newer | tests/visual-tests.test.ts | `buildIsOutdated` | Yes |
 | Google Analytics removed from the Allure report, error if a reference is left | tests/site.test.ts | `stripAnalytics` | Yes |
 | SBOM report: license assessment (OSI, copyleft, OR/AND), banner, escaping, only web links | tests/site.test.ts | `classifyLicense`, `renderSbomReport` | Yes |
 | SBOM production packages from the lockfile: nested versions, aliases, required and optional peers, optional packages, missing entries | tests/sbom.test.ts | `productionPackages` | Yes |
@@ -1060,4 +1061,4 @@ They find a broken page early: open it, compare one screenshot, done. They click
 | Tags page | tests/visual/pages.spec.ts | `tags` | Yes |
 | Page of a tag | tests/visual/pages.spec.ts | `tag` | Yes |
 
-If a test fails, `reports/visual/html/index.html` shows the expected, the actual and the different pixels. On GitHub, it is in the artifact `visual-tests` of the run. After a wanted change, `npm run test:visual:update` writes new screenshots. Look at them before you commit them.
+Every run writes a report. If a test fails, it shows the expected, the actual and the different pixels: `npm run test:visual:report` opens it, also after a run in VS Code. On GitHub, it is in the artifact `visual-tests` of the run. After a wanted change, `npm run test:visual:update` writes new screenshots. Look at them before you commit them.

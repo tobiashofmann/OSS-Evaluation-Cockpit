@@ -10,7 +10,7 @@
 ## Description
 - Open every page once and compare one screenshot (17 tests)
 - One project page per status: green, blue, yellow, red
-- Run in a Linux container, the same on a Mac and on GitHub
+- Browser in a Linux container: same result in VS Code, in the terminal and on GitHub
 - Goal: find broken pages early and fast
 
 ## Background
@@ -20,6 +20,7 @@
 - A broken page stops the deployment
 - All pages are checked in about 10 seconds
 - A pull request shows how a screen changes
+- A report shows the differences of a failed test
 
 ## Stakeholders
 - Involved: requester
@@ -45,7 +46,7 @@
 - Risk: 2/5 – wanted screen changes need new screenshots
 
 ## Required Activities for Implementation
-- [x] Write test data and 17 visual tests — AI — next step
+- [x] Write 17 visual tests, also for VS Code — AI — next step
 - [x] Compare ARM and Intel Linux — AI — next step
 - [x] Break the app on purpose to prove that tests fail — AI — next step
 - [x] Update CI, test overview and documentation — AI — next step

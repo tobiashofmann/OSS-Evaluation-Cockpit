@@ -44,7 +44,7 @@ npm run test:visual     # compare screenshots of all pages
 npm run docs:build      # build the website, finds dead links
 ```
 
-The visual tests need [Podman](https://podman.io) or Docker. Without it, leave them out: GitHub runs them for your pull request. If you changed a screen on purpose, run `npm run test:visual:update`, check the new images in `tests/visual/screenshots/` and commit them.
+The visual tests need [Podman](https://podman.io) or Docker. Without it, leave them out: GitHub runs them for your pull request. They also run in VS Code with the extension Playwright Test. If a test fails, `npm run test:visual:report` shows the differences. If you changed a screen on purpose, run `npm run test:visual:update`, check the new images in `tests/visual/screenshots/` and commit them.
 
 To run a single test file: `npx vitest run tests/<name>.test.ts`. More commands are in the [README](README.md#quick-start).
 

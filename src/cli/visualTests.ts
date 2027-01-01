@@ -1,72 +1,81 @@
 // Copyright 2027 Tobias Hofmann
 // SPDX-License-Identifier: Apache-2.0
-/** Runs the visual tests in the Playwright container, so the screenshots are the same on every computer (ADR-019). */
-import { spawnSync } from 'node:child_process';
-import { mkdir, readFile } from 'node:fs/promises';
+/** Browser and build for the visual tests. The browser runs in a container, so it draws the same everywhere (ADR-019). */
+import { spawn, spawnSync } from 'node:child_process';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-/** What the container gets to see. Secrets (`.env`) and the real results (`data/`) are not part of it. */
-const READ_ONLY_PATHS = ['dist', 'node_modules', 'src', 'package.json', 'tsconfig.json', 'playwright.config.ts'] as const;
+/** Port of the browser server, on this computer only. */
+export const BROWSER_PORT = 5198;
+const CONTAINER_NAME = 'cockpit-visual-tests';
 const ENGINES = ['podman', 'docker'] as const;
+/** Files that end up in the built app. */
+const SOURCES = ['src', 'index.html', 'vite.config.ts', 'package-lock.json'] as const;
 
-/** Container programs that can run the tests. */
+/** Container programs that can run the browser. */
 export type Engine = (typeof ENGINES)[number];
-/** Starts a program and returns its exit code; `undefined` if it cannot be started. */
-export type Run = (command: string, args: readonly string[], quiet?: boolean) => number | undefined;
-
-/** Options of {@link runVisualTests}. */
-export interface VisualTestOptions {
-  /** Project directory. */
-  root: string;
-  /** Arguments for Playwright, for example `--update-snapshots=all`. */
-  args?: readonly string[];
-  run?: Run;
-  /** User and group id for the files that the tests write; only needed by Docker on Linux. */
-  user?: string;
+/** Starts a program; replaced in the unit tests. */
+export interface Runner {
+  /** Runs a program without output and tells whether it succeeded. */
+  succeeds: (command: string, args: readonly string[]) => boolean;
+  /** Runs a program in this terminal until it ends and returns its exit code. */
+  foreground: (command: string, args: readonly string[]) => Promise<number>;
 }
 
-/** Starts a program with the terminal of this process. */
-export const runProcess: Run = (command, args, quiet = false) => spawnSync(command, args, { stdio: quiet ? 'ignore' : 'inherit' }).status ?? undefined;
+/** Runs real programs. */
+export const processRunner: Runner = {
+  succeeds: (command, args) => spawnSync(command, args, { stdio: 'ignore' }).status === 0,
+  foreground: (command, args) => new Promise((done, fail) => {
+    const child = spawn(command, args, { stdio: 'inherit' });
+    for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => child.kill(signal));
+    child.once('error', fail);
+    child.once('exit', (code) => done(code ?? 0));
+  }),
+};
 
 /**
- * Name of the container image. It has to fit the installed Playwright version, because each version needs its own browser.
- * @param version exact version of `@playwright/test`
+ * Arguments of `podman run` or `docker run` for the browser server. The container sees no file of the project except
+ * the Playwright package, and its port is only open on this computer.
+ * @param root project directory
+ * @param version exact version of Playwright; each version needs its own browser, so it also selects the image
  */
-export function visualTestImage(version: string): string {
-  return `mcr.microsoft.com/playwright:v${version}-noble`;
-}
-
-/**
- * Arguments of `podman run` or `docker run`. The container has no network, and only the tests and reports are writable.
- * @param options project directory, Playwright arguments and user
- * @param engine container program
- * @param version Playwright version
- */
-export function containerArgs(options: Pick<VisualTestOptions, 'root' | 'args' | 'user'>, engine: Engine, version: string): string[] {
-  const { root, args = [], user } = options;
+export function browserArgs(root: string, version: string): string[] {
   return [
-    'run', '--rm', '--init', '--ipc=host', '--network=none',
-    // Podman maps its root user to the user of the computer, Docker does not.
-    ...(engine === 'docker' && user ? ['--user', user] : []),
-    '--env', 'COCKPIT_VISUAL_TESTS=1', '--env', 'HOME=/tmp',
-    ...READ_ONLY_PATHS.flatMap((path) => ['--volume', `${join(root, path)}:/work/${path}:ro`]),
-    '--volume', `${join(root, 'tests')}:/work/tests`, '--volume', `${join(root, 'reports')}:/work/reports`,
-    '--workdir', '/work', visualTestImage(version), 'node', 'node_modules/@playwright/test/cli.js', 'test', ...args,
+    'run', '--rm', '--init', '--ipc=host', '--name', CONTAINER_NAME, '--publish', `127.0.0.1:${BROWSER_PORT}:${BROWSER_PORT}`,
+    '--volume', `${join(root, 'node_modules/playwright-core')}:/playwright-core:ro`,
+    `mcr.microsoft.com/playwright:v${version}-noble`, 'node', '/playwright-core/cli.js', 'run-server', '--host', '0.0.0.0', '--port', String(BROWSER_PORT),
   ];
 }
 
 /**
- * Runs the visual tests with the first container program that works.
- * @param options see {@link VisualTestOptions}
- * @returns exit code of the tests
+ * Starts the browser server with the first container program that works, and waits until it ends.
+ * @param root project directory
+ * @param runner starts the programs
+ * @returns exit code of the container
  * @throws Error if neither Podman nor Docker is running
  */
-export async function runVisualTests(options: VisualTestOptions): Promise<number> {
-  const run = options.run ?? runProcess;
+export async function runBrowser(root: string, runner: Runner = processRunner): Promise<number> {
   // `info` also fails if the program is installed but its virtual machine is stopped.
-  const engine = ENGINES.find((name) => run(name, ['info'], true) === 0);
+  const engine: Engine | undefined = ENGINES.find((name) => runner.succeeds(name, ['info']));
   if (!engine) throw new Error('The visual tests need Podman or Docker. Start one of them, for example with "podman machine start".');
-  const { version } = JSON.parse(await readFile(join(options.root, 'node_modules/@playwright/test/package.json'), 'utf8')) as { version: string };
-  await mkdir(join(options.root, 'reports'), { recursive: true });
-  return run(engine, containerArgs(options, engine, version)) ?? 1;
+  const { version } = JSON.parse(await readFile(join(root, 'node_modules/playwright-core/package.json'), 'utf8')) as { version: string };
+  runner.succeeds(engine, ['rm', '--force', CONTAINER_NAME]); // left over if the last run was killed
+  return runner.foreground(engine, browserArgs(root, version));
+}
+
+/** Time of the newest change of a file, or of the files in a folder; 0 if it does not exist. */
+async function changedAt(path: string): Promise<number> {
+  const info = await stat(path).catch(() => undefined);
+  if (!info) return 0;
+  if (!info.isDirectory()) return info.mtimeMs;
+  return Math.max(0, ...await Promise.all((await readdir(path)).map((name) => changedAt(join(path, name)))));
+}
+
+/**
+ * Whether the app has to be built before the visual tests: there is no build, or the source is newer.
+ * @param root project directory
+ */
+export async function buildIsOutdated(root: string): Promise<boolean> {
+  const built = await changedAt(join(root, 'dist/index.html'));
+  return Math.max(...await Promise.all(SOURCES.map((path) => changedAt(join(root, path))))) > built;
 }

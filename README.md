@@ -35,7 +35,7 @@ npm run dev           # http://localhost:5173
 | `npm run serve` / `dev:server` | Local server flavor without building first, or with file watching |
 | `npm run lint` | ESLint and `vue-tsc --noEmit`; run before every commit |
 | `npm test` / `npm run test:coverage` | Vitest; coverage must stay at 70% or more. Both write a JUnit XML report to `reports/junit.xml` |
-| `npm run test:visual` | Open every page in a container and compare screenshots. Needs Podman or Docker, see [ADR-019](adr/019-visual-tests-in-a-container.md). `npm run test:visual:update` writes new screenshots after a wanted change |
+| `npm run test:visual` | Open every page and compare screenshots. Needs Podman or Docker for the browser, see [ADR-019](adr/019-visual-tests-in-a-container.md). Also runs in VS Code with the extension Playwright Test. `npm run test:visual:report` shows the differences of the last run, `npm run test:visual:update` writes new screenshots after a wanted change |
 | `npm run evaluate` | Run all rules for `config/repos.json` and write `data/` (needs tokens, see below). Options: `-- --variant default\|all\|<id>`, `-- --only <project id,...>` |
 | `npm run evaluate -- --parallel 8` | Number of rules of a project that run at the same time (default 4, `1` = one after the other) |
 | `npm run evaluate -- --timeout 60` | Time limit of one API request in seconds (default 30, see [ADR-012](adr/012-api-timeouts.md)) |

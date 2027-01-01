@@ -8,7 +8,7 @@ Estes relatórios tratam do próprio cockpit, não dos projetos avaliados. São 
 
 | Relatório | Conteúdo |
 | --- | --- |
-| <a :href="withBase('/reports/allure/')" target="_self">Resultados dos testes (Allure)</a> | Cada teste unitário e cada teste visual com resultado e duração, e a tendência das últimas 20 implantações |
+| <a :href="withBase('/reports/allure/')" target="_self">Resultados dos testes (Allure)</a> | Cada teste unitário e cada teste visual com resultado e duração, as capturas de tela das páginas e a tendência das últimas 20 implantações |
 | <a :href="withBase('/reports/coverage/')" target="_self">Cobertura de código</a> | Linhas, desvios e funções executados pelos testes unitários |
 | <a :href="withBase('/reports/sbom/production.html')" target="_self">SBOM: produção</a> | Pacotes e licenças necessários para o app, a linha de comando e o servidor local |
 | <a :href="withBase('/reports/sbom/development.html')" target="_self">SBOM: desenvolvimento</a> | O mesmo, com todas as ferramentas de build, teste e documentação |

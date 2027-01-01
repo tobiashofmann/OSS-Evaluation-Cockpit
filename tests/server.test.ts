@@ -305,6 +305,21 @@ describe('variants API', () => {
     expect((await s.call('DELETE', '/api/variants/productive-use-strict-2')).status).toBe(200);
     expect((await s.call('DELETE', '/api/variants/productive-use-strict-2')).status).toBe(404);
   });
+  it('changes, links and deletes a variant stored as YAML', async () => {
+    const s = await start();
+    const ID = 'github.com__o__existing';
+    await mkdir(join(s.dir, 'variants'));
+    for (const id of ['edited', 'linked', 'removed']) await writeFile(join(s.dir, `variants/${id}.yaml`), `name: ${id}\nrules: {}\nprojects: [${id === 'linked' ? ID : ''}]\n`);
+    const variants = async () => (await s.call('GET', '/api/variants')).body.variants as { id: string; name: string; projects: string[] }[];
+    expect((await s.call('PUT', '/api/variants/edited', { name: 'Renamed' })).status).toBe(200);
+    expect((await s.call('POST', '/api/variants/edited/projects', { projectId: ID })).status).toBe(200);
+    expect((await s.call('DELETE', '/api/variants/removed')).status).toBe(200);
+    expect(await variants()).toMatchObject([{ id: 'edited', name: 'Renamed', projects: [ID] }, { id: 'linked', projects: [ID] }]);
+    // Deleting the project removes it from both variants.
+    expect((await s.call('DELETE', `/api/projects/${ID}`)).status).toBe(200);
+    expect(await variants()).toMatchObject([{ id: 'edited', projects: [] }, { id: 'linked', projects: [] }]);
+    expect((await readdir(join(s.dir, 'variants'))).sort()).toEqual(['edited.json', 'linked.json']);
+  });
   it('rejects invalid variants', async () => {
     const s = await start();
     expect((await s.call('POST', '/api/variants', { name: '' })).body).toMatchObject({ error: 'invalid-variant' });

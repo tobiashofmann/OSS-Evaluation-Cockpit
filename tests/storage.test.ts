@@ -10,7 +10,7 @@ import { RUN_ID_PATTERN, countResults, failedTypeCounts, legacyToNew, runIdFor, 
 import type { HistoryEntry, ProjectData, ProjectSummary } from '../src/core/results';
 import { ConfigError, parseConfigText, validateConfigData } from '../src/core/validate';
 import { DataError } from '../src/core/errors';
-import { writeFileAtomic } from '../src/cli/files';
+import { servedFile, writeFileAtomic } from '../src/cli/files';
 import { readProjectFull, readSummaryFile } from './data-helpers';
 import { fakeProvider } from './helpers';
 
@@ -220,5 +220,17 @@ describe('atomic writes', () => {
     await mkdir(join(out, 'folder', 'inside'), { recursive: true });
     await expect(writeFileAtomic(join(out, 'folder'), 'x')).rejects.toThrow();
     expect(await readdir(out)).toEqual(['folder']);
+  });
+});
+
+describe('servedFile', () => {
+  it('finds files inside the folder only', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'cockpit-served-'));
+    for (const name of ['data', 'data/a b', 'data-old']) await mkdir(join(dir, name));
+    for (const name of ['data/index.json', 'data/a b/x.json', 'data-old/secret.json', 'secret.json']) await writeFile(join(dir, name), '{}');
+    const data = join(dir, 'data');
+    expect(servedFile(data, '/index.json?t=1')).toBe(join(data, 'index.json'));
+    expect(servedFile(data, '/a%20b/x.json')).toBe(join(data, 'a b/x.json'));
+    for (const url of ['/../data-old/secret.json', '/%2e%2e%2fdata-old/secret.json', '/../secret.json', '/', '/a%20b', '/missing.json', '/%E0', '/%00']) expect(servedFile(data, url), url).toBeUndefined();
   });
 });

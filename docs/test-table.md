@@ -239,6 +239,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Most frequent failures leave out rules that are not scored | tests/ui-logic.test.ts | `failureCounts` | Yes |
 | Projects of the card Score by Project: latest, top, average and worst 10 | tests/ui-logic.test.ts | `selectScores` | Yes |
 | Newest run per variant, dashboard key figures, API cost of the next test | tests/ui-logic.test.ts | `lastRunOfVariant`, `runKpis`, `nextRunApiCost`, `knownVariantIds` | Yes |
+| Development server serves only files inside `data/`: no neighboring folder, no folder itself, invalid addresses are not found | tests/storage.test.ts | `servedFile` | Yes |
 | App state: flavor, toasts, job polling, resuming a running job | tests/ui-state.test.ts | `initFlavor`, `toast`, `startEvaluation`, `startEvaluationAndWait`, `resumeJob`, `dismissJob` | Yes |
 | Project tabs: restored from the session, opened, closed, without storage | tests/ui-open-tabs.test.ts | `openProject`, `closeProject`, `refreshName` | Yes |
 | Project and tag tabs share one order: a new tab is always appended at the end (ADR-008) | tests/ui-open-tabs.test.ts, tests/ui-logic.test.ts | `openTag`, `closeTag`, `openTabIn`, `closeTabIn` | Yes |

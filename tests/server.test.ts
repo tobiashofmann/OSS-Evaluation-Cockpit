@@ -346,6 +346,13 @@ describe('notes API', () => {
 });
 
 describe('variants API', () => {
+  it('removes the description of a variant if it is sent empty, and keeps it if it is not sent', async () => {
+    const s = await start();
+    await s.call('POST', '/api/variants', { name: 'Strict', description: 'old' });
+    expect((await s.call('PUT', '/api/variants/strict', { name: 'Strict' })).body).toMatchObject({ description: 'old' });
+    expect((await s.call('PUT', '/api/variants/strict', { name: 'Strict', description: '' })).body).not.toHaveProperty('description');
+    expect(await s.readJson('variants/strict.json')).not.toHaveProperty('description');
+  });
   it('creates, updates, links, unlinks and deletes variants and refreshes variants.json', async () => {
     const s = await start();
     const created = await s.call('POST', '/api/variants', { name: 'Productive Use (Strict)', description: 'd', infoTolerance: 1, rules: { rule8: { enabled: false } } });
@@ -380,13 +387,6 @@ describe('variants API', () => {
     expect((await s.call('DELETE', `/api/projects/${ID}`)).status).toBe(200);
     expect(await variants()).toMatchObject([{ id: 'edited', projects: [] }, { id: 'linked', projects: [] }]);
     expect((await readdir(join(s.dir, 'variants'))).sort()).toEqual(['edited.json', 'linked.json']);
-  });
-  it('removes the description of a variant if it is sent empty, and keeps it if it is not sent', async () => {
-    const s = await start();
-    await s.call('POST', '/api/variants', { name: 'Strict', description: 'old' });
-    expect((await s.call('PUT', '/api/variants/strict', { name: 'Strict' })).body).toMatchObject({ description: 'old' });
-    expect((await s.call('PUT', '/api/variants/strict', { name: 'Strict', description: '' })).body).not.toHaveProperty('description');
-    expect(await s.readJson('variants/strict.json')).not.toHaveProperty('description');
   });
   it('rejects invalid variants', async () => {
     const s = await start();

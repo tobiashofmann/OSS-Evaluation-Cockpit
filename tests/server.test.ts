@@ -72,6 +72,11 @@ describe('security', () => {
     expect(bad.status).toBe(400);
     expect((await s.call('GET', '/api/nothing')).status).toBe(404);
   });
+  it('reports invalid requests as such and not as a server error', async () => {
+    const s = await start();
+    expect(await s.call('POST', '/api/variants', { name: 'x'.repeat(300_000) })).toMatchObject({ status: 413, body: { error: 'too-large' } });
+    expect(await s.call('DELETE', '/api/projects/%E0')).toMatchObject({ status: 400, body: { error: 'bad-request' } });
+  });
   it('validates ids so paths cannot escape', async () => {
     const s = await start();
     expect((await s.call('DELETE', '/api/projects/..%2F..%2Fetc')).status).toBe(400);

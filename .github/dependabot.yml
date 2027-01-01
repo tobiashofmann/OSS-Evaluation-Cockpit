@@ -12,6 +12,8 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+        # A new browser can change every screenshot, so Playwright gets a pull request of its own (ADR-019).
+        exclude-patterns: ['@playwright/test']
     ignore:
       # The types must match the Node version in .nvmrc; raise the major version by hand together with it.
       - dependency-name: '@types/node'

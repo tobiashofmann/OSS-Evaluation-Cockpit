@@ -40,8 +40,11 @@ Run these checks before you open a pull request:
 npm run lint            # code style and types
 npm run test:coverage   # unit tests, at least 70 % coverage
 npm run build           # build the app
+npm run test:visual     # compare screenshots of all pages
 npm run docs:build      # build the website, finds dead links
 ```
+
+The visual tests need [Podman](https://podman.io) or Docker. Without it, leave them out: GitHub runs them for your pull request. They also run in VS Code with the extension Playwright Test. If a test fails, `npm run test:visual:report` shows the differences. If you changed a screen on purpose, run `npm run test:visual:update`, check the new images in `tests/visual/screenshots/` and commit them.
 
 To run a single test file: `npx vitest run tests/<name>.test.ts`. More commands are in the [README](README.md#quick-start).
 
@@ -50,7 +53,7 @@ To run a single test file: `npx vitest run tests/<name>.test.ts`. More commands 
 - Use TypeScript and document functions with TSDoc.
 - New code files start with the two license comment lines that the existing files have.
 - Texts of the app are needed in English, German and Brazilian Portuguese (`src/ui/i18n/`).
-- Read the [UI design](docs/UI-DESIGN.md) before you change a screen. Screens have no automated tests. Describe how you checked them.
+- Read the [UI design](docs/UI-DESIGN.md) before you change a screen. The visual tests only check that each page opens and looks right. Describe how you checked the rest.
 - Never commit tokens or your `.env` file.
 
 Your contribution is published under the [Apache License 2.0](LICENSE).

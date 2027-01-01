@@ -15,7 +15,7 @@ Diese Berichte zeigen die Qualität des Cockpits selbst, nicht die der bewertete
 
 ## Gut zu wissen
 
-- **Tests:** Die Website wird nur veröffentlicht, wenn alle Tests bestehen. Die Oberfläche wird von Hand geprüft, siehe [Testtabelle](/docs/test-table) (englisch).
+- **Tests:** Die Website wird nur veröffentlicht, wenn alle Tests bestehen. Die Oberfläche wird von Hand geprüft, siehe [Testübersicht](/docs/test-table) (englisch).
 - **Trend:** Im Allure-Bericht oben links das Menü öffnen und **Graphs** wählen.
 - **Testabdeckung:** Sie umfasst Logik, Server und Kommandozeile, nicht die Vue-Komponenten. Mindestens 70 % sind Pflicht.
 - **SBOM:** Ein rotes Banner nennt Lizenzen ohne OSI-Freigabe und Lizenzen mit starkem Copyleft (GPL, AGPL). Creative Commons (CC0, CC-BY) und PSF-2.0 sind akzeptiert.

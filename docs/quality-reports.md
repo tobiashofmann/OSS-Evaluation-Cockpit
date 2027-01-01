@@ -15,7 +15,7 @@ These reports are about the cockpit itself, not about the projects it evaluates.
 
 ## What to know
 
-- **Tests:** the website is only published if all tests pass. Screens are checked by hand, see the [test table](/docs/test-table).
+- **Tests:** the website is only published if all tests pass. Screens are checked by hand, see the [test overview](/docs/test-table).
 - **Trend:** in the Allure report, open the menu at the top left and choose **Graphs**.
 - **Coverage:** covers the logic, the server and the command line. Vue components are not included. At least 70 % is required.
 - **SBOM:** a red banner names licenses that are not approved by the OSI and strong copyleft licenses (GPL, AGPL). Creative Commons (CC0, CC-BY) and PSF-2.0 are accepted.

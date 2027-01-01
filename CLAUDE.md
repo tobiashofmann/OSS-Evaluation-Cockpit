@@ -66,7 +66,7 @@ Before building or changing any screen, read docs/UI-DESIGN.md and follow it.
 - `config/variants/`: variant files (ADR-008). Project ids are `host__owner__repo`. UI follows the mocks in `design/` (read `design/MOCK.md`; screenshots are embedded in `design/screen-mocks.html`).
 - `data/`: committed result files, one summary per project (`projects/<id>/index.json`) and one file per run (`projects/<id>/runs/<runId>.json`, ADR-009); results are stored slim, titles come from `rules.json`. Old single-file results are converted by `npm run migrate-data`. Committed result files written by `npm run evaluate` (history, newest first). `data/index.json` with `sample: true` is demo data.
 - Website (ADR-018): `docs/index.md`, `quickstart.md`, `quality-reports.md`, each also in `docs/de/` and `docs/pt-BR/`. Keep all three in step. New ADRs appear in the sidebar by themselves.
-- Decisions: `adr/`. Test overview: `docs/test-table.md` (update it with every test change). UI rules: `docs/UI-DESIGN.md`.
+- Decisions: `adr/`. Test overview: `docs/test-table.md` (update it with every test change): add a row to the section of its area, not at the end; keep the matrix at the top in step; a test that is not automated gets "No" and its steps (Given/When/Then) in the same section; assumptions that apply to all tests go to the top. UI rules: `docs/UI-DESIGN.md`.
 - Adding a built-in rule: `src/rules/ruleN.ts`, register it in `src/rules/index.ts`, add the config entry and schema in `config/`, add UI texts to `src/ui/i18n/ruleTexts.*.ts`, add tests.
 - UI texts live in `src/ui/i18n/{en,de,pt-BR}.ts`; a test enforces identical keys and placeholders.
 

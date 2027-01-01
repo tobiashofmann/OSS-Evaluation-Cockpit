@@ -9,6 +9,30 @@
   "url": "https://github.com/abaplint/abaplint",
   "runs": [
     {
+      "id": "20270101T182735Z-default",
+      "at": "2027-01-01T18:27:35.632Z",
+      "status": "red",
+      "counts": { "passed": 32, "failed": 12, "errors": 0, "score": 83 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule13", "prio": 2 },
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule35", "prio": 2 },
+        { "id": "rule39", "prio": 1 },
+        { "id": "rule42", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261230T175118Z-default",
       "at": "2026-12-30T17:51:18.422Z",
       "status": "red",

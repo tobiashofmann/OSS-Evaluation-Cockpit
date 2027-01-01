@@ -9,6 +9,24 @@
   "url": "https://github.com/microsoft/TypeScript",
   "runs": [
     {
+      "id": "20270101T184121Z-default",
+      "at": "2027-01-01T18:41:21.289Z",
+      "status": "blue",
+      "counts": { "passed": 38, "failed": 6, "errors": 0, "score": 94 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule3", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261230T180505Z-default",
       "at": "2026-12-30T18:05:05.728Z",
       "status": "blue",

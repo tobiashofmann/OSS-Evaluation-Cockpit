@@ -9,6 +9,23 @@
   "url": "https://github.com/UI5/webcomponents",
   "runs": [
     {
+      "id": "20270101T184040Z-default",
+      "at": "2027-01-01T18:40:40.216Z",
+      "status": "blue",
+      "counts": { "passed": 41, "failed": 5, "errors": 0, "score": 97 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule36", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261230T180423Z-default",
       "at": "2026-12-30T18:04:23.985Z",
       "status": "blue",

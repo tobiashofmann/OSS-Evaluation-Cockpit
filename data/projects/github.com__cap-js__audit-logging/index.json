@@ -10,6 +10,28 @@
   "description": "CDS plugin providing integration to the SAP Audit Log service as well as out-of-the-box personal data-related audit logging based on annotations.",
   "runs": [
     {
+      "id": "20270101T183810Z-default",
+      "at": "2027-01-01T18:38:10.337Z",
+      "status": "blue",
+      "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 89 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule3", "prio": 3 },
+        { "id": "rule8", "prio": 2 },
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule32", "prio": 2 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261230T180154Z-default",
       "at": "2026-12-30T18:01:54.032Z",
       "status": "blue",

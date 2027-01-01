@@ -10,6 +10,36 @@
   "description": "An OpenUI5 library to give a guided tour through your UI5 webapp.",
   "runs": [
     {
+      "id": "20270101T183326Z-default",
+      "at": "2027-01-01T18:33:26.378Z",
+      "status": "red",
+      "counts": { "passed": 29, "failed": 18, "errors": 0, "score": 69 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule1", "prio": 3 },
+        { "id": "rule4", "prio": 2 },
+        { "id": "rule6", "prio": 3 },
+        { "id": "rule7", "prio": 3 },
+        { "id": "rule16", "prio": 3 },
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule21", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule25", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule31", "prio": 2 },
+        { "id": "rule38", "prio": 2 },
+        { "id": "rule43", "prio": 2 },
+        { "id": "rule44", "prio": 2 },
+        { "id": "rule45", "prio": 2 },
+        { "id": "rule49", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261230T175710Z-default",
       "at": "2026-12-30T17:57:10.039Z",
       "status": "red",

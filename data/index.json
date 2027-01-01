@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T18:06:05.787Z",
+  "generatedAt": "2027-01-01T18:42:21.297Z",
   "projects": [
     {
       "id": "github.com__tobiashofmann__sap-dev-tech-radar",
@@ -12,7 +12,7 @@
       "url": "https://github.com/tobiashofmann/sap-dev-tech-radar",
       "status": "green",
       "counts": { "passed": 23, "failed": 2, "errors": 1, "score": 100 },
-      "at": "2026-12-30T17:50:55.721Z",
+      "at": "2027-01-01T18:27:13.333Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -31,7 +31,7 @@
       "description": "Eclipse with ADT bundle builder for SAP developers",
       "status": "red",
       "counts": { "passed": 24, "failed": 15, "errors": 1, "score": 75 },
-      "at": "2026-12-30T17:51:06.421Z",
+      "at": "2027-01-01T18:27:23.688Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -48,8 +48,8 @@
       "repo": "abaplint",
       "url": "https://github.com/abaplint/abaplint",
       "status": "red",
-      "counts": { "passed": 33, "failed": 11, "errors": 0, "score": 86 },
-      "at": "2026-12-30T17:51:18.422Z",
+      "counts": { "passed": 32, "failed": 12, "errors": 0, "score": 83 },
+      "at": "2027-01-01T18:27:35.632Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -67,7 +67,7 @@
       "url": "https://github.com/abaplint/transpiler",
       "status": "red",
       "counts": { "passed": 29, "failed": 15, "errors": 0, "score": 75 },
-      "at": "2026-12-30T17:51:37.273Z",
+      "at": "2027-01-01T18:27:54.722Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -86,7 +86,7 @@
       "description": "Core ABAP artifacts",
       "status": "red",
       "counts": { "passed": 22, "failed": 18, "errors": 0, "score": 64 },
-      "at": "2026-12-30T17:51:49.174Z",
+      "at": "2027-01-01T18:28:05.363Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -104,7 +104,7 @@
       "url": "https://github.com/SAP-samples/abap-cheat-sheets",
       "status": "green",
       "counts": { "passed": 19, "failed": 5, "errors": 0, "score": 100 },
-      "at": "2026-12-30T17:51:59.956Z",
+      "at": "2027-01-01T18:28:17.430Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -122,7 +122,7 @@
       "url": "https://github.com/SAP-samples/cloud-abap-rap",
       "status": "red",
       "counts": { "passed": 15, "failed": 23, "errors": 0, "score": 46 },
-      "at": "2026-12-30T17:52:11.967Z",
+      "at": "2027-01-01T18:28:31.639Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -140,7 +140,7 @@
       "url": "https://github.com/brandeis-consulting/abap-prc-tools",
       "status": "red",
       "counts": { "passed": 14, "failed": 24, "errors": 0, "score": 43 },
-      "at": "2026-12-30T17:52:23.866Z",
+      "at": "2027-01-01T18:28:42.225Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -157,8 +157,8 @@
       "repo": "abap-prc",
       "url": "https://github.com/brandeis-consulting/abap-prc",
       "status": "red",
-      "counts": { "passed": 22, "failed": 18, "errors": 0, "score": 64 },
-      "at": "2026-12-30T17:52:35.871Z",
+      "counts": { "passed": 21, "failed": 19, "errors": 0, "score": 61 },
+      "at": "2027-01-01T18:28:54.246Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -176,7 +176,7 @@
       "url": "https://github.com/SAP/project-kernseife",
       "status": "green",
       "counts": { "passed": 23, "failed": 1, "errors": 0, "score": 100 },
-      "at": "2026-12-30T17:52:47.930Z",
+      "at": "2027-01-01T18:29:06.285Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -194,7 +194,7 @@
       "url": "https://github.com/abapGit/abapGit",
       "status": "blue",
       "counts": { "passed": 32, "failed": 7, "errors": 0, "score": 96 },
-      "at": "2026-12-30T17:53:01.932Z",
+      "at": "2027-01-01T18:29:18.339Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -212,7 +212,7 @@
       "url": "https://github.com/SAP/styleguides",
       "status": "green",
       "counts": { "passed": 19, "failed": 5, "errors": 0, "score": 100 },
-      "at": "2026-12-30T17:53:13.975Z",
+      "at": "2027-01-01T18:29:30.301Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -230,7 +230,7 @@
       "url": "https://github.com/abap2xlsx/abap2xlsx",
       "status": "red",
       "counts": { "passed": 26, "failed": 14, "errors": 0, "score": 76 },
-      "at": "2026-12-30T17:53:25.998Z",
+      "at": "2027-01-01T18:29:42.310Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -249,7 +249,7 @@
       "description": "OpenUI5",
       "status": "yellow",
       "counts": { "passed": 39, "failed": 7, "errors": 0, "score": 97 },
-      "at": "2026-12-30T17:53:37.849Z",
+      "at": "2027-01-01T18:29:54.252Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -265,9 +265,9 @@
       "owner": "UI5",
       "repo": "cli",
       "url": "https://github.com/UI5/cli",
-      "status": "green",
-      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 100 },
-      "at": "2026-12-30T17:53:49.983Z",
+      "status": "yellow",
+      "counts": { "passed": 36, "failed": 7, "errors": 0, "score": 97 },
+      "at": "2027-01-01T18:30:06.381Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -285,7 +285,7 @@
       "url": "https://github.com/UI5/linter",
       "status": "blue",
       "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 94 },
-      "at": "2026-12-30T17:54:03.974Z",
+      "at": "2027-01-01T18:30:20.351Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -304,7 +304,7 @@
       "description": "UI5 CLI middleware embedding the CDS server middlewares (CAP)",
       "status": "yellow",
       "counts": { "passed": 39, "failed": 5, "errors": 0, "score": 97 },
-      "at": "2026-12-30T17:54:16.438Z",
+      "at": "2027-01-01T18:30:32.427Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -323,7 +323,7 @@
       "description": "SAP backend proxy middleware",
       "status": "blue",
       "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 97 },
-      "at": "2026-12-30T17:54:27.909Z",
+      "at": "2027-01-01T18:30:44.326Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -342,7 +342,7 @@
       "description": "WebdriverIO plugin for testing UI5 browser-based apps",
       "status": "red",
       "counts": { "passed": 34, "failed": 9, "errors": 0, "score": 91 },
-      "at": "2026-12-30T17:54:39.958Z",
+      "at": "2027-01-01T18:30:56.354Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -360,8 +360,8 @@
       "url": "https://github.com/UI5/mcp-server",
       "description": "MCP server for SAPUI5/OpenUI5 development",
       "status": "blue",
-      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 97 },
-      "at": "2026-12-30T17:54:51.924Z",
+      "counts": { "passed": 36, "failed": 7, "errors": 0, "score": 97 },
+      "at": "2027-01-01T18:31:08.317Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -380,7 +380,7 @@
       "description": "Generator for UI5-based project",
       "status": "red",
       "counts": { "passed": 35, "failed": 8, "errors": 0, "score": 88 },
-      "at": "2026-12-30T17:55:05.973Z",
+      "at": "2027-01-01T18:31:22.297Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -399,7 +399,7 @@
       "description": "SAP Fiori tools - UI5 middleware for the Fiori elements mock server",
       "status": "blue",
       "counts": { "passed": 34, "failed": 9, "errors": 0, "score": 88 },
-      "at": "2026-12-30T17:55:17.961Z",
+      "at": "2027-01-01T18:31:34.368Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -418,7 +418,7 @@
       "description": "Flexible generator to produce various TypeScript artefacts (from simple model interfaces to complete odata clients) from OData metadata files",
       "status": "red",
       "counts": { "passed": 32, "failed": 12, "errors": 0, "score": 83 },
-      "at": "2026-12-30T17:55:29.941Z",
+      "at": "2027-01-01T18:31:46.345Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -438,7 +438,7 @@
       "description": "Standalone test runner for UI5",
       "status": "red",
       "counts": { "passed": 34, "failed": 10, "errors": 0, "score": 88 },
-      "at": "2026-12-30T17:55:41.968Z",
+      "at": "2027-01-01T18:31:58.302Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -457,7 +457,7 @@
       "description": "A UI5 Module to integrate a Spreadsheet Upload for Fiori Element Apps.",
       "status": "red",
       "counts": { "passed": 33, "failed": 13, "errors": 0, "score": 81 },
-      "at": "2026-12-30T17:55:55.416Z",
+      "at": "2027-01-01T18:32:11.584Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -476,7 +476,7 @@
       "description": "UI5 Class linter",
       "status": "red",
       "counts": { "passed": 19, "failed": 24, "errors": 0, "score": 48 },
-      "at": "2026-12-30T17:56:08.097Z",
+      "at": "2027-01-01T18:32:24.963Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -495,7 +495,7 @@
       "description": "UI5 Deployer",
       "status": "red",
       "counts": { "passed": 23, "failed": 20, "errors": 0, "score": 60 },
-      "at": "2026-12-30T17:56:19.971Z",
+      "at": "2027-01-01T18:32:36.171Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -514,7 +514,7 @@
       "description": "An OpenUI5 library to validate fields",
       "status": "red",
       "counts": { "passed": 32, "failed": 15, "errors": 0, "score": 76 },
-      "at": "2026-12-30T17:56:31.939Z",
+      "at": "2027-01-01T18:32:48.180Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -533,7 +533,7 @@
       "description": "UI5 custom (notepad) control rendering markdown into html on-the-fly",
       "status": "red",
       "counts": { "passed": 16, "failed": 31, "errors": 0, "score": 35 },
-      "at": "2026-12-30T17:56:43.941Z",
+      "at": "2027-01-01T18:33:00.242Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -552,7 +552,7 @@
       "description": "WebdriverIO service for running QUnit browser-based tests and dynamically converting them to wdio test suites.",
       "status": "red",
       "counts": { "passed": 33, "failed": 11, "errors": 0, "score": 86 },
-      "at": "2026-12-30T17:56:55.977Z",
+      "at": "2027-01-01T18:33:12.200Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -571,7 +571,7 @@
       "description": "An OpenUI5 library to give a guided tour through your UI5 webapp.",
       "status": "red",
       "counts": { "passed": 29, "failed": 18, "errors": 0, "score": 69 },
-      "at": "2026-12-30T17:57:10.039Z",
+      "at": "2027-01-01T18:33:26.378Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -589,8 +589,8 @@
       "url": "https://github.com/mauriciolauffer/openui5-smart-mockserver",
       "description": "An extended version of UI5 MockServer which generates meaningful mock data.",
       "status": "red",
-      "counts": { "passed": 27, "failed": 17, "errors": 0, "score": 69 },
-      "at": "2026-12-30T17:57:21.946Z",
+      "counts": { "passed": 28, "failed": 16, "errors": 0, "score": 72 },
+      "at": "2027-01-01T18:33:38.257Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -609,7 +609,7 @@
       "description": "UI5tooling middleware route proxy",
       "status": "red",
       "counts": { "passed": 15, "failed": 29, "errors": 0, "score": 36 },
-      "at": "2026-12-30T17:57:34.024Z",
+      "at": "2027-01-01T18:33:50.190Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -627,8 +627,8 @@
       "url": "https://github.com/UI5/cli-extensions",
       "description": "UI5 CLI middleware to instrument code coverage with Istanbul",
       "status": "blue",
-      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 97 },
-      "at": "2026-12-30T17:57:45.977Z",
+      "counts": { "passed": 36, "failed": 7, "errors": 0, "score": 97 },
+      "at": "2027-01-01T18:34:02.207Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -647,7 +647,7 @@
       "description": "Language Support For SAPUI5",
       "status": "red",
       "counts": { "passed": 26, "failed": 12, "errors": 0, "score": 81 },
-      "at": "2026-12-30T17:57:58.090Z",
+      "at": "2027-01-01T18:34:14.370Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -666,7 +666,7 @@
       "description": "An OpenUI5 library which extends JSONModel to support CRUD (Create, Read, Update, Delete) operations.",
       "status": "red",
       "counts": { "passed": 31, "failed": 16, "errors": 0, "score": 74 },
-      "at": "2026-12-30T17:58:12.117Z",
+      "at": "2027-01-01T18:34:28.319Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -685,7 +685,7 @@
       "description": "Extension for working with UI5 projects",
       "status": "red",
       "counts": { "passed": 16, "failed": 22, "errors": 0, "score": 50 },
-      "at": "2026-12-30T17:58:23.964Z",
+      "at": "2027-01-01T18:34:40.208Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -704,7 +704,7 @@
       "description": "(Sub-)generator for a project UI5 project",
       "status": "red",
       "counts": { "passed": 21, "failed": 17, "errors": 0, "score": 65 },
-      "at": "2026-12-30T17:58:36.055Z",
+      "at": "2027-01-01T18:34:52.257Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -723,7 +723,7 @@
       "description": "UI5 Class parser",
       "status": "red",
       "counts": { "passed": 19, "failed": 24, "errors": 0, "score": 48 },
-      "at": "2026-12-30T17:58:47.957Z",
+      "at": "2027-01-01T18:35:04.248Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -742,7 +742,7 @@
       "description": "Yeoman-based (sub-)generator for a basic UI5 application based on TypeScript",
       "status": "red",
       "counts": { "passed": 20, "failed": 18, "errors": 0, "score": 62 },
-      "at": "2026-12-30T17:58:59.968Z",
+      "at": "2027-01-01T18:35:16.201Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -761,7 +761,7 @@
       "description": "UI5 library to collect all javascript errors",
       "status": "red",
       "counts": { "passed": 27, "failed": 19, "errors": 0, "score": 65 },
-      "at": "2026-12-30T17:59:14.045Z",
+      "at": "2027-01-01T18:35:30.234Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -780,7 +780,7 @@
       "description": "An OpenUI5 Control which checks password strength and validates it against predefined rules",
       "status": "red",
       "counts": { "passed": 29, "failed": 18, "errors": 0, "score": 69 },
-      "at": "2026-12-30T17:59:25.954Z",
+      "at": "2027-01-01T18:35:42.245Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -799,7 +799,7 @@
       "description": "a quick bootstrap for using wdi5 (wdio-ui5-service)",
       "status": "red",
       "counts": { "passed": 17, "failed": 26, "errors": 0, "score": 42 },
-      "at": "2026-12-30T17:59:37.987Z",
+      "at": "2027-01-01T18:35:54.198Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -818,7 +818,7 @@
       "description": "A library with a PDF control that will show a PDF based on a base64 data uri",
       "status": "red",
       "counts": { "passed": 18, "failed": 28, "errors": 0, "score": 42 },
-      "at": "2026-12-30T17:59:49.979Z",
+      "at": "2027-01-01T18:36:06.237Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -837,7 +837,7 @@
       "description": "Yeoman-based (sub-)generator for a basic UI5 library",
       "status": "red",
       "counts": { "passed": 17, "failed": 21, "errors": 0, "score": 53 },
-      "at": "2026-12-30T18:00:01.984Z",
+      "at": "2027-01-01T18:36:18.213Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -854,9 +854,9 @@
       "repo": "cds-dbs",
       "url": "https://github.com/cap-js/cds-dbs",
       "description": "CDS base database service",
-      "status": "blue",
-      "counts": { "passed": 40, "failed": 6, "errors": 0, "score": 97 },
-      "at": "2026-12-30T18:00:15.982Z",
+      "status": "green",
+      "counts": { "passed": 41, "failed": 5, "errors": 0, "score": 100 },
+      "at": "2027-01-01T18:36:32.206Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -875,7 +875,7 @@
       "description": "Generates .ts files for a CDS model to receive code completion in VS Code",
       "status": "green",
       "counts": { "passed": 38, "failed": 5, "errors": 0, "score": 100 },
-      "at": "2026-12-30T18:00:28.135Z",
+      "at": "2027-01-01T18:36:44.335Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -892,9 +892,9 @@
       "repo": "change-tracking",
       "url": "https://github.com/cap-js/change-tracking",
       "description": "CDS plugin providing out-of-the box support for automatic capturing, storing, and viewing of the change records of modeled entities.",
-      "status": "blue",
-      "counts": { "passed": 39, "failed": 7, "errors": 0, "score": 97 },
-      "at": "2026-12-30T18:00:40.101Z",
+      "status": "green",
+      "counts": { "passed": 40, "failed": 6, "errors": 0, "score": 100 },
+      "at": "2027-01-01T18:36:56.331Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -913,7 +913,7 @@
       "description": "Type definitions for main packages of CAP, like `@sap/cds`",
       "status": "blue",
       "counts": { "passed": 36, "failed": 7, "errors": 0, "score": 97 },
-      "at": "2026-12-30T18:00:52.079Z",
+      "at": "2027-01-01T18:37:08.318Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -932,7 +932,7 @@
       "description": "MCP Plugin for CAP",
       "status": "red",
       "counts": { "passed": 40, "failed": 6, "errors": 0, "score": 94 },
-      "at": "2026-12-30T18:01:04.108Z",
+      "at": "2027-01-01T18:37:20.328Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -951,7 +951,7 @@
       "description": "OData V2 adapter for CDS",
       "status": "red",
       "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 89 },
-      "at": "2026-12-30T18:01:18.061Z",
+      "at": "2027-01-01T18:37:34.335Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -970,7 +970,7 @@
       "description": "Launchpad Plugin for demo / development / testing SAP CAP-based projects",
       "status": "red",
       "counts": { "passed": 25, "failed": 18, "errors": 0, "score": 65 },
-      "at": "2026-12-30T18:01:30.071Z",
+      "at": "2027-01-01T18:37:46.391Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -989,7 +989,7 @@
       "description": "A caching plugin for SAP CAP applications",
       "status": "red",
       "counts": { "passed": 28, "failed": 18, "errors": 0, "score": 68 },
-      "at": "2026-12-30T18:01:42.041Z",
+      "at": "2027-01-01T18:37:58.293Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1008,7 +1008,7 @@
       "description": "CDS plugin providing integration to the SAP Audit Log service as well as out-of-the-box personal data-related audit logging based on annotations.",
       "status": "blue",
       "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 89 },
-      "at": "2026-12-30T18:01:54.032Z",
+      "at": "2027-01-01T18:38:10.337Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1026,8 +1026,8 @@
       "url": "https://github.com/cap-js/notifications",
       "description": "CDS plugin providing support for business notifications in SAP Build WorkZone.",
       "status": "red",
-      "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 89 },
-      "at": "2026-12-30T18:02:06.055Z",
+      "counts": { "passed": 37, "failed": 9, "errors": 0, "score": 92 },
+      "at": "2027-01-01T18:38:22.329Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1044,9 +1044,9 @@
       "repo": "event-queue",
       "url": "https://github.com/cap-js-community/event-queue",
       "description": "An event queue that enables secure transactional processing of asynchronous and periodic events, featuring instant event processing with Redis Pub/Sub and load distribution across all application instances.",
-      "status": "blue",
-      "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 89 },
-      "at": "2026-12-30T18:02:20.168Z",
+      "status": "yellow",
+      "counts": { "passed": 35, "failed": 11, "errors": 0, "score": 86 },
+      "at": "2027-01-01T18:38:36.311Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1065,7 +1065,7 @@
       "description": "WebSocket adapter for CDS",
       "status": "red",
       "counts": { "passed": 36, "failed": 10, "errors": 0, "score": 86 },
-      "at": "2026-12-30T18:02:32.083Z",
+      "at": "2027-01-01T18:38:48.328Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1084,7 +1084,7 @@
       "description": "Package to route and implement CDS handlers via a class based approach in Typescript.",
       "status": "red",
       "counts": { "passed": 18, "failed": 29, "errors": 0, "score": 41 },
-      "at": "2026-12-30T18:02:44.162Z",
+      "at": "2027-01-01T18:39:00.304Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1103,7 +1103,7 @@
       "description": "Multitenancy and Extensibility Tool is a cli to reduce operational overhead for multitenant Cloud Foundry applications",
       "status": "red",
       "counts": { "passed": 33, "failed": 10, "errors": 0, "score": 88 },
-      "at": "2026-12-30T18:02:55.972Z",
+      "at": "2027-01-01T18:39:12.227Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1122,7 +1122,7 @@
       "description": "Kafka messaging adapter for the SAP Cloud Application Programming Model",
       "status": "red",
       "counts": { "passed": 18, "failed": 28, "errors": 0, "score": 42 },
-      "at": "2026-12-30T18:03:08.056Z",
+      "at": "2027-01-01T18:39:24.306Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1141,7 +1141,7 @@
       "description": "CDS plugin for easy implementation of number range fields.",
       "status": "red",
       "counts": { "passed": 19, "failed": 27, "errors": 0, "score": 44 },
-      "at": "2026-12-30T18:03:21.957Z",
+      "at": "2027-01-01T18:39:38.193Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1160,7 +1160,7 @@
       "description": "SAP BTP feature toggle library enables Node.js applications using the SAP Cloud Application Programming Model to maintain live-updatable feature toggles via Redis.",
       "status": "red",
       "counts": { "passed": 34, "failed": 12, "errors": 0, "score": 84 },
-      "at": "2026-12-30T18:03:33.983Z",
+      "at": "2027-01-01T18:39:50.212Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1179,7 +1179,7 @@
       "description": "SAP CAP Validation Plugin",
       "status": "red",
       "counts": { "passed": 25, "failed": 21, "errors": 0, "score": 60 },
-      "at": "2026-12-30T18:03:46.090Z",
+      "at": "2027-01-01T18:40:02.319Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1198,7 +1198,7 @@
       "description": "A data federation plugin for SAP CAP applications supporting delegation, caching, and replication strategies via declarative CDS annotations.",
       "status": "red",
       "counts": { "passed": 27, "failed": 19, "errors": 0, "score": 65 },
-      "at": "2026-12-30T18:03:57.947Z",
+      "at": "2027-01-01T18:40:14.214Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1217,7 +1217,7 @@
       "description": "Azure AD and Azure AD B2C Custom-Defined Authentication for SAP CDS (CAP)",
       "status": "red",
       "counts": { "passed": 23, "failed": 24, "errors": 0, "score": 53 },
-      "at": "2026-12-30T18:04:10.048Z",
+      "at": "2027-01-01T18:40:26.305Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1234,8 +1234,8 @@
       "repo": "webcomponents",
       "url": "https://github.com/UI5/webcomponents",
       "status": "blue",
-      "counts": { "passed": 40, "failed": 6, "errors": 0, "score": 97 },
-      "at": "2026-12-30T18:04:23.985Z",
+      "counts": { "passed": 41, "failed": 5, "errors": 0, "score": 97 },
+      "at": "2027-01-01T18:40:40.216Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1253,7 +1253,7 @@
       "url": "https://github.com/vuejs/core",
       "status": "red",
       "counts": { "passed": 41, "failed": 6, "errors": 0, "score": 97 },
-      "at": "2026-12-30T18:04:36.110Z",
+      "at": "2027-01-01T18:40:52.308Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1271,7 +1271,7 @@
       "url": "https://github.com/eslint/eslint",
       "status": "green",
       "counts": { "passed": 41, "failed": 3, "errors": 0, "score": 100 },
-      "at": "2026-12-30T18:04:55.118Z",
+      "at": "2027-01-01T18:41:10.628Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1289,7 +1289,7 @@
       "url": "https://github.com/microsoft/TypeScript",
       "status": "blue",
       "counts": { "passed": 38, "failed": 6, "errors": 0, "score": 94 },
-      "at": "2026-12-30T18:05:05.728Z",
+      "at": "2027-01-01T18:41:21.289Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1306,8 +1306,8 @@
       "repo": "TypeDoc",
       "url": "https://github.com/TypeStrong/TypeDoc",
       "status": "red",
-      "counts": { "passed": 34, "failed": 10, "errors": 0, "score": 83 },
-      "at": "2026-12-30T18:05:17.737Z",
+      "counts": { "passed": 35, "failed": 9, "errors": 0, "score": 86 },
+      "at": "2027-01-01T18:41:33.327Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1324,8 +1324,8 @@
       "repo": "vite",
       "url": "https://github.com/vitejs/vite",
       "status": "green",
-      "counts": { "passed": 41, "failed": 3, "errors": 0, "score": 100 },
-      "at": "2026-12-30T18:05:29.707Z",
+      "counts": { "passed": 40, "failed": 4, "errors": 0, "score": 100 },
+      "at": "2027-01-01T18:41:45.288Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1343,7 +1343,7 @@
       "url": "https://github.com/vitejs/vite-plugin-vue",
       "status": "yellow",
       "counts": { "passed": 34, "failed": 9, "errors": 0, "score": 91 },
-      "at": "2026-12-30T18:05:41.742Z",
+      "at": "2027-01-01T18:41:57.317Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [
@@ -1361,7 +1361,7 @@
       "url": "https://github.com/vitest-dev/vitest",
       "status": "green",
       "counts": { "passed": 41, "failed": 2, "errors": 0, "score": 100 },
-      "at": "2026-12-30T18:05:53.762Z",
+      "at": "2027-01-01T18:42:09.339Z",
       "variantId": "default",
       "variantName": "All Checks (Defaults)",
       "tags": [

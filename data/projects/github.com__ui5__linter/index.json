@@ -9,6 +9,24 @@
   "url": "https://github.com/UI5/linter",
   "runs": [
     {
+      "id": "20270101T183020Z-default",
+      "at": "2027-01-01T18:30:20.351Z",
+      "status": "blue",
+      "counts": { "passed": 37, "failed": 6, "errors": 0, "score": 94 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule19", "prio": 3 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261230T175403Z-default",
       "at": "2026-12-30T17:54:03.974Z",
       "status": "blue",

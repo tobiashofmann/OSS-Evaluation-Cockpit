@@ -10,6 +10,26 @@
   "description": "Generator for UI5-based project",
   "runs": [
     {
+      "id": "20270101T183122Z-default",
+      "at": "2027-01-01T18:31:22.297Z",
+      "status": "red",
+      "counts": { "passed": 35, "failed": 8, "errors": 0, "score": 88 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule18", "prio": 1 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule26", "prio": 3 },
+        { "id": "rule29", "prio": 1 },
+        { "id": "rule34", "prio": 3 },
+        { "id": "rule36", "prio": 3 },
+        { "id": "rule37", "prio": 3 }
+      ]
+    },
+    {
       "id": "20261230T175505Z-default",
       "at": "2026-12-30T17:55:05.973Z",
       "status": "red",

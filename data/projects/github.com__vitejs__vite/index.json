@@ -9,6 +9,22 @@
   "url": "https://github.com/vitejs/vite",
   "runs": [
     {
+      "id": "20270101T184145Z-default",
+      "at": "2027-01-01T18:41:45.288Z",
+      "status": "green",
+      "counts": { "passed": 40, "failed": 4, "errors": 0, "score": 100 },
+      "variantId": "default",
+      "variantName": "All Checks (Defaults)",
+      "infoTolerance": 3,
+      "optionalTolerance": 2,
+      "failed": [
+        { "id": "rule20", "prio": 2 },
+        { "id": "rule23", "prio": 0 },
+        { "id": "rule24", "prio": 3 },
+        { "id": "rule32", "prio": 2 }
+      ]
+    },
+    {
       "id": "20261230T180529Z-default",
       "at": "2026-12-30T18:05:29.707Z",
       "status": "green",

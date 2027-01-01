@@ -174,6 +174,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Rules are skipped by project type, priority unchanged; type stored with the project | tests/engine.test.ts, tests/evaluate.test.ts | `runRules`, `runEvaluation` | Yes |
 | Schema: required repository type, valid `projectTypes` per rule, restricted rules of the reference config (release rules not for guidance, documentation for all; wiki not for guidance) | tests/validate.test.ts | `validateReposData`, `validateConfigData` | Yes |
 | Projects API: type required, stored and changeable | tests/server.test.ts | `POST /api/projects`, `PUT /api/projects/:id` | Yes |
+| Projects API: the URL of a project in a GitLab sub group is recognized when editing | tests/server.test.ts | `PUT /api/projects/:id` | Yes |
 | Project table filter by type; rules that apply to a type | tests/ui-logic.test.ts | `filterProjects`, `rulesForType` | Yes |
 | Type in dialog, project list and page, rule pages, check editor | - | UI, checked with headless Chrome screenshots; no UI tests by decision | No |
 | GitHub project boards: `null` entries in the board list are ignored; missing list is not determinable | tests/providers.test.ts | `GitHubProvider.countBoards` | Yes |

@@ -86,21 +86,28 @@ function applyVariant(id: string): void {
   baseline.value = snapshot();
 }
 
-async function load(): Promise<void> {
+/**
+ * Loads the data and applies the chosen variant.
+ * @param keepEdits put unsaved changes of the checks and the scoring back on top of the variant
+ */
+async function load(keepEdits = false): Promise<void> {
   rules.value = await loadRules();
   // Without `variants.json` this is the built-in variant only.
   variants.value = (await loadVariantsData()).variants;
   if (canWrite.value) projects.value = (await api.projects()).projects;
+  const draft = keepEdits && modified.value ? { e: effective.value, t: tolerance.value, o: optTolerance.value } : undefined;
   applyVariant(variantId.value);
+  if (!draft) return;
+  // The variant comes first, so checks that are new in the configuration are not missing.
+  effective.value = { ...effective.value, ...draft.e };
+  tolerance.value = draft.t;
+  optTolerance.value = draft.o;
 }
 onMounted(async () => {
   await load();
 });
-watch(dataVersion, async () => {
-  const keep = variantId.value;
-  await load();
-  applyVariant(keep);
-});
+// Data is also reloaded when an evaluation ends, for example a failed one that is to be repeated.
+watch(dataVersion, () => void load(true));
 watch(() => props.projectId, (id) => {
   if (id) projectId.value = id;
 });

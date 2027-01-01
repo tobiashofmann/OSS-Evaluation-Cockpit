@@ -223,7 +223,7 @@ export function createApp(opts: ServerOptions): express.Express {
     const body = (req.body ?? {}) as Record<string, unknown>;
     if (body.url !== undefined) {
       const parsed = parseRepoUrl(str(body.url) ?? '');
-      if ('error' in parsed || `${parsed.host}__${parsed.owner}__${parsed.repo}`.replace(/\//g, '__').toLowerCase() !== id) {
+      if ('error' in parsed || projectId(parsed.host, parsed.owner, parsed.repo) !== id) {
         throw new ApiError(400, 'url-locked', 'The repository URL of an existing project cannot be changed. Delete the project and add it again.');
       }
     }

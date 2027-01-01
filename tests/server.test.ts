@@ -223,6 +223,12 @@ describe('projects API', () => {
     expect((await s.readJson<VariantsData>('data/variants.json')).variants[1]!.projects).toEqual([]);
     expect((await s.call('DELETE', `/api/projects/${id}`)).status).toBe(404);
   });
+  it('recognizes the URL of a project in a GitLab sub group, whatever its case', async () => {
+    const s = await start([{ name: 'Sub', type: 'component', platform: 'gitlab', owner: 'Group/Sub', repo: 'Repo' }]);
+    const path = '/api/projects/gitlab.com__group__sub__repo';
+    expect((await s.call('PUT', path, { url: 'https://gitlab.com/group/sub/repo', name: 'x' })).status).toBe(200);
+    expect((await s.call('PUT', path, { url: 'https://gitlab.com/group/repo' })).body).toMatchObject({ error: 'url-locked' });
+  });
   it('allows deleting the last project (empty state, mock A5)', async () => {
     const s = await start();
     expect((await s.call('DELETE', '/api/projects/github.com__o__existing')).status).toBe(200);

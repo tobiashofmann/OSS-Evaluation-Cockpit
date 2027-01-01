@@ -220,14 +220,15 @@ describe('GitLabProvider', () => {
     expect(info.isFork).toBe(true);
     expect(info.license).toBeUndefined();
   });
-  it('counts issues via X-Total and falls back to pagination', async () => {
-    const p = gl({
-      [`${P}/issues?state=opened&updated_after=s&per_page=1`]: { body: [{}], headers: { 'x-total': '42' } },
-      [`${P}/issues?state=all&updated_after=s&per_page=1`]: { body: [{}], headers: { 'x-total': '50' } },
-    });
-    expect(await p.countIssuesSince('s')).toEqual({ open: 42, total: 50 });
-    const q = gl({ [`${P}/issues`]: { body: [{}, {}] } });
-    expect(await q.countIssuesSince('s')).toEqual({ open: 2, total: 2 });
+  it('counts issues with one statistics request, also above 10,000', async () => {
+    const calls: string[] = [];
+    const routes = { [`${P}/issues_statistics?updated_after=s`]: { body: { statistics: { counts: { all: 40000, closed: 15000, opened: 25000 } } } } };
+    const p = new GitLabProvider('g/s', 'p', gitlabClient('t', 'https://gitlab.com', { fetch: fakeFetch(routes, calls), sleep: noSleep }), 'https://gitlab.com');
+    expect(await p.countIssuesSince('s')).toEqual({ open: 25000, total: 40000 });
+    expect(calls).toHaveLength(1);
+  });
+  it('does not take an answer without numbers for zero issues', async () => {
+    for (const body of [{}, { statistics: { counts: { all: 1 } } }]) await expect(gl({ [`${P}/issues_statistics`]: { body } }).countIssuesSince('s')).rejects.toBeInstanceOf(NotDeterminableError);
   });
   it('reads at most 3 pages of releases', async () => {
     const body = Array.from({ length: 100 }, (_, i) => ({ tag_name: `v${i}`, released_at: 'x' }));

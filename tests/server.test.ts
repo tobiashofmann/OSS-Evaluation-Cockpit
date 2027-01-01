@@ -578,4 +578,34 @@ describe('writes during an evaluation (ADR-016)', () => {
     expect(edit.body).toMatchObject({ error: 'invalid-data', message: expect.stringContaining('Damaged result file') });
     expect((await s.call('DELETE', `/api/projects/${id}`)).body).toEqual({ deleted: id, deletedRuns: 0 });
   });
+  it('changes nothing if the result file of another project is damaged', async () => {
+    const other = { name: 'Other', type: 'component', owner: 'o', repo: 'other', tags: ['Old'] };
+    const s = await start([{ name: 'Existing', type: 'component', owner: 'o', repo: 'existing' }, other]);
+    const otherId = 'github.com__o__other';
+    await s.waitJob((await s.call('POST', '/api/evaluate', { projectIds: [otherId], adHoc: { rules: {}, infoTolerance: 0 } })).body.id);
+    const run = (await s.readJson<ProjectSummary>(`data/projects/${otherId}/index.json`)).runs[0]!;
+    await writeFile(join(s.dir, 'data/projects', id, 'index.json'), '{broken');
+    const files = async () => Promise.all(['repos.json', 'data/index.json', `data/projects/${otherId}/index.json`].map((f) => readFile(join(s.dir, f), 'utf8')));
+    const before = await files();
+    const project = { url: 'https://github.com/o/new', type: 'component' };
+    const requests: [string, string, unknown?][] = [
+      ['POST', '/api/projects', project],
+      ['POST', '/api/import', { projects: [project] }],
+      ['PUT', `/api/projects/${otherId}`, { name: 'x' }],
+      ['DELETE', `/api/projects/${otherId}/runs/${run.id}`],
+      ['DELETE', `/api/projects/${otherId}`],
+      ['POST', '/api/tags/New/projects', { projectIds: [otherId] }],
+      ['DELETE', `/api/tags/Old/projects/${otherId}`],
+      ['DELETE', '/api/tags/Old'],
+      ['POST', '/api/variants', { name: 'Saved', relabelRun: { projectId: otherId, at: run.at } }],
+    ];
+    for (const [method, path, body] of requests) {
+      expect(await s.call(method, path, body), `${method} ${path}`).toMatchObject({ status: 500, body: { error: 'invalid-data' } });
+      expect(await files(), `${method} ${path}`).toEqual(before);
+    }
+    expect((await s.call('GET', '/api/variants')).body.variants).toEqual([]);
+    // Without the damaged project the same change works.
+    expect((await s.call('DELETE', `/api/projects/${id}`)).status).toBe(200);
+    expect((await s.call('POST', '/api/projects', project)).status).toBe(201);
+  });
 });

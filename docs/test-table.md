@@ -220,6 +220,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | An unreachable GitLab host is an HTTP 503 error; the run goes on and writes the index | tests/providers.test.ts, tests/evaluate.test.ts | `HttpClient`, `precheck`, `runEvaluation` | Yes |
 | Server errors shown in the language of the user (`busy`) | tests/ui-api.test.ts | `setErrorTranslation`, `request` | Yes |
 | The message about a running evaluation appears translated in the app | - | UI; no UI tests by decision | No |
+| GitLab issue numbers come from one statistics request, also above 10,000 issues; an answer without numbers is not determinable | tests/providers.test.ts, tests/providers-ext.test.ts | `countIssuesSince`, `countOldIssues`, `countIssueClosure` | Yes |
 | GitLab maintainers: one person counted once across merges and commits; different people and accounts stay apart | tests/providers-ext.test.ts | `getActiveMaintainers`, `distinctPeople` | Yes |
 | Variant and ad hoc thresholds must match the config schema; the example variant (`tests/fixtures/variants`) and all committed variant files are valid, no variant at all is fine | tests/variants.test.ts, tests/server.test.ts | `loadVariants`, `validateVariantData`, `validateAdHoc`, `createApp` | Yes |
 | A command runs when started from a path with spaces or through a link | tests/entry.test.ts | `isEntryPoint` | Yes |

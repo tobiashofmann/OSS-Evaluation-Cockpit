@@ -251,13 +251,13 @@ describe('GitLabProvider (rules 20-39)', () => {
       { mergedAt: '2026-05-01T00:00:00Z', author: 'alice', bot: false },
     ]);
   });
-  it('counts boards, issues and closure via X-Total', async () => {
+  it('counts boards, old issues and closure', async () => {
+    const counts = (all: number, opened: number, closed: number) => ({ body: { statistics: { counts: { all, opened, closed } } } });
     const p = gl({
       [`${G}/boards`]: { body: [{}, {}] },
-      [`${G}/issues?state=all&created_before`]: { body: [], headers: { 'x-total': '4' } },
-      [`${G}/issues?state=opened&created_before`]: { body: [], headers: { 'x-total': '2' } },
-      [`${G}/issues?state=all&created_after`]: { body: [], headers: { 'x-total': '10' } },
-      [`${G}/issues?state=closed`]: { body: [], headers: { 'x-total': '7' } },
+      [`${G}/issues_statistics?created_before=2024-12-01T00%3A00%3A00Z&updated_after`]: counts(4, 1, 3),
+      [`${G}/issues_statistics?created_before=2024-12-01T00%3A00%3A00Z&updated_before`]: counts(9, 2, 7),
+      [`${G}/issues_statistics?created_after`]: counts(10, 3, 7),
     });
     expect(await p.countBoards()).toBe(2);
     expect(await p.countOldIssues('2024-12-01T00:00:00Z', '2025-12-01T00:00:00Z')).toEqual({ handled: 4, unhandled: 2 });

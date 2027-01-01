@@ -1,6 +1,6 @@
 // Copyright 2026 Tobias Hofmann
 // SPDX-License-Identifier: Apache-2.0
-import { HttpError } from '../core/errors';
+import { HttpError, requireNumber } from '../core/errors';
 import { publicUrl } from '../core/hosts';
 import { HttpClient } from './http';
 import { distinctPeople } from './identity';
@@ -102,10 +102,7 @@ export class GitLabProvider implements RepoProvider {
 
   async countIssuesSince(sinceIso: string): Promise<{ open: number; total: number }> {
     // Merge requests are not part of the GitLab issues list, so `includePullRequests` has no effect.
-    const [open, total] = await Promise.all([
-      this.total('/issues', { state: 'opened', updated_after: sinceIso }),
-      this.total('/issues', { state: 'all', updated_after: sinceIso }),
-    ]);
+    const { opened: open, all: total } = await this.issueCounts({ updated_after: sinceIso });
     return { open, total };
   }
 
@@ -322,19 +319,24 @@ export class GitLabProvider implements RepoProvider {
     return Array.isArray(data) ? data.length : 0;
   }
 
-  private async total(path: string, query: Record<string, string | number>): Promise<number> {
-    const res = await this.http.get<Json[]>(`${this.p}${path}`, { ...query, per_page: 1 });
-    const header = res.headers.get('x-total');
-    if (header !== null && Number.isFinite(Number(header))) return Number(header);
-    return (await this.http.getAll<Json>(`${this.p}${path}`, query)).length;
+  /**
+   * Number of all, open and closed issues. The header `X-Total` of the issue list is no alternative: GitLab leaves it out
+   * above 10,000 issues.
+   * @param filter date filters of the issue list; a filter by state has no effect
+   * @throws NotDeterminableError if the answer has no numbers
+   */
+  private async issueCounts(filter: Record<string, string>): Promise<{ all: number; opened: number; closed: number }> {
+    const { data } = await this.http.get<{ statistics?: { counts?: Json } }>(`${this.p}/issues_statistics`, filter);
+    const counts = data?.statistics?.counts;
+    return { all: requireNumber(counts?.all, 'statistics.counts.all'), opened: requireNumber(counts?.opened, 'statistics.counts.opened'), closed: requireNumber(counts?.closed, 'statistics.counts.closed') };
   }
 
   async countOldIssues(olderThanIso: string, activitySinceIso: string): Promise<{ handled: number; unhandled: number }> {
     const [handled, unhandled] = await Promise.all([
-      this.total('/issues', { state: 'all', created_before: olderThanIso, updated_after: activitySinceIso }),
-      this.total('/issues', { state: 'opened', created_before: olderThanIso, updated_before: activitySinceIso }),
+      this.issueCounts({ created_before: olderThanIso, updated_after: activitySinceIso }),
+      this.issueCounts({ created_before: olderThanIso, updated_before: activitySinceIso }),
     ]);
-    return { handled, unhandled };
+    return { handled: handled.all, unhandled: unhandled.opened };
   }
 
   getAlertCounts(): Promise<{ critical: number; high: number } | null> {
@@ -398,10 +400,7 @@ export class GitLabProvider implements RepoProvider {
   }
 
   async countIssueClosure(sinceIso: string): Promise<{ total: number; closed: number }> {
-    const [total, closed] = await Promise.all([
-      this.total('/issues', { state: 'all', created_after: sinceIso }),
-      this.total('/issues', { state: 'closed', created_after: sinceIso }),
-    ]);
+    const { all: total, closed } = await this.issueCounts({ created_after: sinceIso });
     return { total, closed };
   }
 

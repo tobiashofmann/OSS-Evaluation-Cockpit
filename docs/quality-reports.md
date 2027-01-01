@@ -8,7 +8,7 @@ These reports are about the cockpit itself, not about the projects it evaluates.
 
 | Report | Content |
 | --- | --- |
-| <a :href="withBase('/reports/allure/')" target="_self">Test results (Allure)</a> | Every unit test with its result and duration, and the trend over the last 20 deployments |
+| <a :href="withBase('/reports/allure/')" target="_self">Test results (Allure)</a> | Every unit test and every visual test with its result and duration, and the trend over the last 20 deployments |
 | <a :href="withBase('/reports/coverage/')" target="_self">Code coverage</a> | Lines, branches and functions that the unit tests run |
 | <a :href="withBase('/reports/sbom/production.html')" target="_self">SBOM: production</a> | Packages and licenses that the app, the command line and the local server need |
 | <a :href="withBase('/reports/sbom/development.html')" target="_self">SBOM: development</a> | The same with all build, test and documentation tools |

@@ -49,7 +49,7 @@ Before building or changing any screen, read docs/UI-DESIGN.md and follow it.
 ## Commands
 
 - `npm run dev` / `npm run build` / `npm run preview`: Vite dev server, production build (type-checks first), preview.
-- `npm run docs:dev` / `docs:build`: the website (VitePress, config in `docs/.vitepress`). `npm run reports`: Allure, coverage and SBOM reports. `npm run site`: the whole Pages site in `_site/` (ADR-018).
+- `npm run docs:dev` / `docs:build`: the website (VitePress, config in `docs/.vitepress`). `npm run reports`: Allure (unit and visual tests, needs Podman or Docker), coverage and SBOM reports. `npm run site`: the whole Pages site in `_site/` (ADR-018).
 - `npm run clean`: removes the generated artifacts listed in `src/cli/clean.ts`; add new output folders there. Never `data/`.
 - `npm run lint`: ESLint plus `vue-tsc --noEmit`. Run before every commit.
 - `npm test`: Vitest. Single file: `npx vitest run tests/<name>.test.ts`; single test: add `-t "<name>"`. `npm run test:coverage` enforces 70%.

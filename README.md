@@ -45,7 +45,7 @@ npm run dev           # http://localhost:5173
 | `npm run sbom:prod` | Only the production SBOM: the packages the released product needs (`dependencies` and what they require), see [ADR-010](adr/010-sbom.md) |
 | `npm run sbom:dev` | Only the development SBOM: every installed package, including build and test tools |
 | `npm run docs:dev` / `docs:build` | The website in `docs/` (VitePress) with hot reload, or its build |
-| `npm run reports` | Quality reports for the website in `reports/site/`: Allure, coverage and SBOM |
+| `npm run reports` | Quality reports for the website in `reports/site/`: Allure (unit and visual tests), coverage and SBOM. Needs Podman or Docker for the visual tests |
 | `npm run site` | Build the whole website in `_site/`: homepage, app and reports, as GitHub Pages serves it |
 | `npm run sample-data` | Write demo data into `data/` (marked `sample: true`) |
 | `npm run token -- set\|delete\|status` | Store, remove or list tokens in the macOS Keychain |

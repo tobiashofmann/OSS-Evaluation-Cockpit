@@ -63,6 +63,17 @@ describe('deployment gate', () => {
     expect(steps.find((s) => s.uses?.startsWith('actions/upload-pages-artifact'))?.with?.path).toBe('_site');
   });
 
+  it('collects the unit tests and the visual tests before it builds the Allure report', () => {
+    const { scripts } = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
+    const steps = scripts.reports!.split(' && ');
+    for (const [name, config] of [['reports:tests', 'vitest.reports.config.ts'], ['reports:visual', 'visual.reports.config.ts']] as const) {
+      expect(scripts[name]).toContain(config);
+      expect(readFileSync(config, 'utf8')).toContain("resultsDir: 'reports/allure-results'");
+      expect(steps.indexOf(`npm run ${name}`), name).toBeGreaterThan(-1);
+      expect(steps.indexOf('npm run reports:allure'), name).toBeGreaterThan(steps.indexOf(`npm run ${name}`));
+    }
+  });
+
   it('gives only the job without npm code the right to publish (ADR-017)', () => {
     expect((deploy as Workflow & { permissions: unknown }).permissions).toEqual({ contents: 'read' });
     expect(deploy.jobs.build!.permissions).toEqual({ contents: 'read', pages: 'read' });

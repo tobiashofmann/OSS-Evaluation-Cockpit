@@ -60,6 +60,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | rule25 issue templates (GH dir/single/org defaults, GL md only) | tests/rules-20-39.test.ts | `rule25` | Yes |
 | rule26 old issues, rule32 response time, rule37 closure rate | tests/rules-20-39.test.ts | `rule26`, `rule32`, `rule37` | Yes |
 | rule32 passes `excludeTeam` and, on GitHub, the active maintainers plus the authors of merged PRs (no bots) to the provider | tests/rules-20-39.test.ts | `rule32` | Yes |
+| Vulnerability sources are asked again after a temporary error | tests/rules-20-39.test.ts | `loadVulns`, `rule27`, `rule28` | Yes |
 | CVSS v3 scoring and OSV classification; rule27/28 sources, precondition, outages | tests/rules-20-39.test.ts | `cvss3Score`, `countSeverities`, `rule27`, `rule28` | Yes |
 | rule29 maintainers, rule31 cadence, rule38 activity | tests/rules-20-39.test.ts | `rule29`, `rule31`, `rule38` | Yes |
 | rule29 reads further pages until enough maintainers are found or the period is covered; page limit = not determinable | tests/providers-ext.test.ts | `GitHubProvider.getActiveMaintainers` | Yes |

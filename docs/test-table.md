@@ -145,6 +145,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Dark theme and 400px layouts of all screens: no console errors, no horizontal overflow | - | verified manually with headless Chrome; no UI tests by decision | No |
 | Safe Markdown rendering of notes (headings, lists, code, links, XSS cases) | tests/markdown.test.ts | `renderMarkdown`, `escapeHtml` | Yes |
 | Notes API: save as .md, serve via /data, empty removes, invalid/too long/unknown project/bad id, deleted with project | tests/server.test.ts | `PUT /api/projects/:id/notes` | Yes |
+| Notes API: the maximum length also works with characters that need several bytes | tests/server.test.ts | `PUT /api/projects/:id/notes` | Yes |
 | Order-independent config comparison for the "Adjusted" tag | tests/ui-logic.test.ts | `stableStringify` | Yes |
 | German UI: dialogs, buttons and selects work (UI5 language set before components load); verified with real mouse input in headless Chrome | - | UI, manual; no UI tests by decision | No |
 | GitHub Pages status: only `errored` is "not ready" (null/built/building continue to the HTTP check) | tests/providers.test.ts | `GitHubProvider.getPagesUrl` | Yes |

@@ -25,7 +25,7 @@ import type { RepoEntry } from '../core/validate';
 import { ADHOC_VARIANT_ID, ADHOC_VARIANT_NAME, DEFAULT_VARIANT_ID, DEFAULT_VARIANT_NAME, VARIANT_ID_PATTERN, slugifyVariantName } from '../core/variants';
 import type { Variant } from '../core/variants';
 import { JobManager } from './jobs';
-import { MAX_NOTES_LENGTH, removeNotes, saveNotes } from './notes';
+import { MAX_NOTES_BODY_BYTES, MAX_NOTES_LENGTH, removeNotes, saveNotes } from './notes';
 import { createQueue } from './queue';
 import { ReposStore } from './store';
 import { dependencyList, resolveDependencies } from './importer';
@@ -94,6 +94,8 @@ export function createApp(opts: ServerOptions): express.Express {
     }
     next();
   });
+  // The first parser that matches reads the body, so the notes route keeps its larger limit.
+  app.use('/api/projects/:id/notes', express.json({ limit: MAX_NOTES_BODY_BYTES }));
   app.use(express.json({ limit: '200kb' }));
 
   const api = express.Router();

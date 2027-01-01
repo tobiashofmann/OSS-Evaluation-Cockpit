@@ -128,7 +128,8 @@ async function save(): Promise<void> {
       invalidateData();
       void router.replace(`/variant/${created.id}`);
     } else {
-      await api.updateVariant(props.id, { name: name.value, description: description.value || undefined, infoTolerance: tolerance.value, optionalTolerance: optTolerance.value, rules: diff() });
+      // An empty description is sent too: the server keeps fields that are missing.
+      await api.updateVariant(props.id, { name: name.value, description: description.value, infoTolerance: tolerance.value, optionalTolerance: optTolerance.value, rules: diff() });
       toast(t('variants.saved'));
       baseline.value = snap();
       invalidateData();

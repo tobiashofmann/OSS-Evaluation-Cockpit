@@ -144,6 +144,8 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Test Run page (E1-E4): facts with score delta and variant, KPI tiles per type, condition column, Run Again, Save as Variant | - | UI, verified manually with the local server (ad hoc run then save as variant); no UI tests by decision | No |
 | Test Suite and Check pages (F1-F4): tabs All and per project type as a filter, number of checks per type with effect in the tab panel (following the tab), search, type filter, check detail with effect and latest results | - | UI, verified manually against the mock; no UI tests by decision | No |
 | Variants list and editor (G1-G7): counts, tolerance, linked projects with link/unlink, unsaved footer, new, duplicate, delete, run for linked projects | - | UI, verified manually with the local server; no UI tests by decision | No |
+| Description of a variant: sent empty it is removed, not sent it is kept | tests/server.test.ts | `PUT /api/variants/:id` | Yes |
+| Removing the description on the Variant page | - | UI, verified manually in the browser; no UI tests by decision | No |
 | Fallback to the built-in variant when variants.json is missing | tests/ui-logic.test.ts | `loadVariantsData` | Yes |
 | Read-only flavor shows all screens without write controls (static preview) | - | verified manually with `npm run preview`; no UI tests by decision | No |
 | Dark theme and 400px layouts of all screens: no console errors, no horizontal overflow | - | verified manually with headless Chrome; no UI tests by decision | No |

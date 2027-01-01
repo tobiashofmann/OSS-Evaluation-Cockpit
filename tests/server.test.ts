@@ -381,6 +381,13 @@ describe('variants API', () => {
     expect(await variants()).toMatchObject([{ id: 'edited', projects: [] }, { id: 'linked', projects: [] }]);
     expect((await readdir(join(s.dir, 'variants'))).sort()).toEqual(['edited.json', 'linked.json']);
   });
+  it('removes the description of a variant if it is sent empty, and keeps it if it is not sent', async () => {
+    const s = await start();
+    await s.call('POST', '/api/variants', { name: 'Strict', description: 'old' });
+    expect((await s.call('PUT', '/api/variants/strict', { name: 'Strict' })).body).toMatchObject({ description: 'old' });
+    expect((await s.call('PUT', '/api/variants/strict', { name: 'Strict', description: '' })).body).not.toHaveProperty('description');
+    expect(await s.readJson('variants/strict.json')).not.toHaveProperty('description');
+  });
   it('rejects invalid variants', async () => {
     const s = await start();
     expect((await s.call('POST', '/api/variants', { name: '' })).body).toMatchObject({ error: 'invalid-variant' });

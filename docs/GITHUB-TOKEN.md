@@ -219,12 +219,13 @@ redirect of the API to another origin is refused.
 | --- | --- |
 | `Missing environment variable "token__..." for the repos on https://...` | That host needs its own token, see GitHub Enterprise Server above. `token` is never sent to it. |
 | `Missing environment variable "token" for GitHub repos` | No token found. Check `.env` (the line must start with `token=`), the Keychain (`npm run token -- status`) or the secret name in the workflow. |
-| Project result shows "Project could not be read (HTTP 401)" | The token is wrong, expired or revoked. Create a new one. |
+| `... rejected the token "token" (HTTP 401)` | The token is wrong, expired or revoked. Create a new one. The run stops before it writes results. |
+| `No project could be read.` | Every project failed, for example because of an outage or missing access. The run counts as failed, so the workflow does not publish its results. |
 | "Project not found or no access (404)" | The repository name is wrong, or it is private and the token cannot see it. For organization repositories, also check SSO authorization and the fine-grained token's resource owner. |
 | A rule shows "Not determinable" with HTTP 403 | The token lacks a permission for that rule (see the permission table), or the repository is not one you administer. Rules 22, 27 and 28 are skipped instead when their prerequisite is missing. |
 | Run is slow, log mentions a rate limit | Octokit is waiting for the limit to reset. Use a token, evaluate fewer repositories per run, or disable rules you do not need in `config/config.json`. |
 | `GraphQL: ... INSUFFICIENT_SCOPES` | Rule 23 needs `read:project` (classic) or the organization permission "Projects" (fine-grained). |
-| Everything worked yesterday, now 401 | The token expired. Set a calendar reminder for the expiry date and rotate it. |
+| Everything worked yesterday, now the token is rejected | The token expired. Set a calendar reminder for the expiry date and rotate it. |
 
 ## Security recommendations
 

@@ -294,7 +294,7 @@ describe('GitLabProvider', () => {
 describe('precheck and createProvider', () => {
   it('reports 404 and other HTTP errors without throwing', async () => {
     expect(await precheck(gh({ 'GET /repos/o/r': { body: {} } }))).toEqual({ ok: true });
-    expect(await precheck(gh({}))).toEqual({ ok: false, reason: 'Project not found or no access (404)' });
+    expect(await precheck(gh({}))).toEqual({ ok: false, reason: 'Project not found or no access (404)', status: 404 });
     expect(await precheck(gh({ 'GET /repos/o/r': { status: 500 } }))).toMatchObject({ ok: false, reason: expect.stringContaining('500') });
   });
   it('rethrows unexpected errors', async () => {
@@ -357,6 +357,6 @@ describe('unreachable host', () => {
   });
   it('makes the project not readable instead of throwing', async () => {
     const provider = new GitLabProvider('o', 'r', gitlabClient(undefined, 'https://gitlab.com', { fetch: failing(new TypeError('fetch failed')) }));
-    expect(await precheck(provider)).toEqual({ ok: false, reason: 'Project could not be read (HTTP 503)' });
+    expect(await precheck(provider)).toEqual({ ok: false, reason: 'Project could not be read (HTTP 503)', status: 503 });
   });
 });

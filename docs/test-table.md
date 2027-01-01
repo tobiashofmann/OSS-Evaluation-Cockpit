@@ -217,6 +217,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Writes run one after the other, also after a failure | tests/queue.test.ts | `createQueue` | Yes |
 | The server names a damaged result file; its project can still be deleted | tests/server.test.ts | `createApp` | Yes |
 | A damaged result file of another project stops a change before anything is written (projects, import, runs, tags, relabelled run) | tests/server.test.ts | `createApp` | Yes |
+| A rejected token stops the run before results are written; a run in which no project could be read fails | tests/evaluate.test.ts, tests/main.test.ts | `runEvaluation`, `main` | Yes |
 | An unreachable GitLab host is an HTTP 503 error; the run goes on and writes the index | tests/providers.test.ts, tests/evaluate.test.ts | `HttpClient`, `precheck`, `runEvaluation` | Yes |
 | Server errors shown in the language of the user (`busy`) | tests/ui-api.test.ts | `setErrorTranslation`, `request` | Yes |
 | The message about a running evaluation appears translated in the app | - | UI; no UI tests by decision | No |

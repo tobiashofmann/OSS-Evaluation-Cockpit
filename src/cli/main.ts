@@ -79,7 +79,7 @@ export function parseTimeout(value: string | undefined): number | undefined {
 
 /**
  * CLI entry: `npm run evaluate -- --config config/config.json --repos config/repos.json --out data`.
- * Errors are printed and set the exit code; they are not thrown.
+ * Errors are printed and set the exit code; they are not thrown. A run in which no project could be read counts as failed.
  * @param argv arguments without node and script
  */
 export async function main(argv: string[] = process.argv.slice(2)): Promise<void> {
@@ -101,12 +101,22 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<void
       console.warn = (...parts: unknown[]) => log(parts.map(String).join(' '));
       timer = setInterval(() => reporter?.tick(), 1000);
     }
+    let evaluated = 0;
+    let unreadable = 0;
     const index = await runEvaluation({
       configPath: args.config ?? 'config/config.json', reposPath, outDir: args.out ?? 'data', env, log, onlyProjects: only, variant: args.variant, concurrency, timeoutMs,
+      onResult: (r) => {
+        evaluated++;
+        if (r.error !== undefined) unreadable++;
+      },
       ...(reporter ? { onEvent: (e) => reporter?.handle(e) } : {}),
     });
     if (reporter) reporter.finish();
     else console.log(`Evaluated ${index.projects.length} project(s).`);
+    if (evaluated > 0 && unreadable === evaluated) {
+      console.error('No project could be read. The reason is stored with each project.');
+      process.exitCode = 1;
+    }
   } catch (e) {
     console.error(e instanceof ConfigError || e instanceof UsageError || e instanceof DataError ? e.message : e);
     process.exitCode = 1;

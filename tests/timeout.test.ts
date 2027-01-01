@@ -98,7 +98,7 @@ describe('time limit of the API clients', () => {
 
   it('marks a project that does not answer as not readable', async () => {
     const result = await precheck(new GitHubProvider('o', 'r', github(silent)));
-    expect(result).toEqual({ ok: false, reason: 'Project could not be read. No complete answer within 0.03 s: GET https://api.github.com/repos/o/r' });
+    expect(result).toEqual({ ok: false, reason: 'Project could not be read. No complete answer within 0.03 s: GET https://api.github.com/repos/o/r', status: 504 });
   });
 
   it('applies to the requests a rule makes itself, as "not determinable"', async () => {

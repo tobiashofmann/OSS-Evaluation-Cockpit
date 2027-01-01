@@ -89,6 +89,21 @@ describe('runEvaluation', () => {
     const data = await readProjectFull(s.outDir, 'github.com__o__a');
     expect(data.history[0]).toMatchObject({ results: [], error: expect.stringContaining('404') });
   });
+  it('stops before it writes results when a host rejects its token', async () => {
+    const s = await setup(repos);
+    const rejected = () => fakeProvider({ getProject: () => Promise.reject(new HttpError(401)) });
+    const run = runEvaluation({ ...s, env, providerFor: (r: { platform: string }) => (r.platform === 'gitlab' ? rejected() : fakeProvider()) });
+    await expect(run).rejects.toThrow(/https:\/\/gitlab\.com rejected the token "gitlab_token" \(HTTP 401\)/);
+    await expect(run).rejects.toBeInstanceOf(ConfigError);
+    await expect(readFile(join(s.outDir, 'projects/github.com__o__a/index.json'), 'utf8')).rejects.toThrow(/ENOENT/);
+  });
+  it('reports the projects that could not be read', async () => {
+    const s = await setup(repos);
+    const results: (string | undefined)[] = [];
+    const providerFor = (r: { owner: string }) => (r.owner === 'o' ? fakeProvider({ getProject: () => Promise.reject(new HttpError(503)) }) : fakeProvider({}, {}, 'gitlab'));
+    await runEvaluation({ ...s, env, providerFor, onResult: (r) => results.push(r.error) });
+    expect(results).toEqual([expect.stringContaining('HTTP 503'), undefined]);
+  });
   it('fails before any API call on invalid config or missing tokens', async () => {
     let called = false;
     const providerFor = () => ((called = true), fakeProvider());

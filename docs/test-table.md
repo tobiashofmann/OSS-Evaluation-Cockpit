@@ -143,6 +143,7 @@ Functional coverage of the unit tests. Rows with "No" are planned or not unit-te
 | Ad hoc run settings are stored with the run; saving them as a variant relabels the run | tests/evaluate-variants.test.ts, tests/server.test.ts | `runEvaluation` (ad hoc settings), `POST /api/variants` with `relabelRun` | Yes |
 | Test Run page (E1-E4): facts with score delta and variant, KPI tiles per type, condition column, Run Again, Save as Variant | - | UI, verified manually with the local server (ad hoc run then save as variant); no UI tests by decision | No |
 | Test Suite and Check pages (F1-F4): tabs All and per project type as a filter, number of checks per type with effect in the tab panel (following the tab), search, type filter, check detail with effect and latest results | - | UI, verified manually against the mock; no UI tests by decision | No |
+| Test Run page: results always belong to the run in the header, also when switching quickly | - | UI, verified manually in the browser with a delayed result file; no UI tests by decision | No |
 | Variants list and editor (G1-G7): counts, tolerance, linked projects with link/unlink, unsaved footer, new, duplicate, delete, run for linked projects | - | UI, verified manually with the local server; no UI tests by decision | No |
 | Fallback to the built-in variant when variants.json is missing | tests/ui-logic.test.ts | `loadVariantsData` | Yes |
 | Read-only flavor shows all screens without write controls (static preview) | - | verified manually with `npm run preview`; no UI tests by decision | No |

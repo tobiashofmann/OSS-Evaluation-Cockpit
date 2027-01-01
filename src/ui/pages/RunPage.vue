@@ -40,12 +40,18 @@ const missing = ref(false);
 const saveOpen = ref(false);
 const saveError = ref('');
 
+let loads = 0;
+/** Loads the project and the rule texts. A newer call wins, so an older answer never replaces the shown project. */
 async function load(): Promise<void> {
+  const current = ++loads;
   try {
     missing.value = false;
-    [project.value, rules.value] = await Promise.all([loadProject(props.id), loadRules().catch(() => undefined)]);
+    const [summary, rulesData] = await Promise.all([loadProject(props.id), loadRules().catch(() => undefined)]);
+    if (current !== loads) return;
+    project.value = summary;
+    rules.value = rulesData;
   } catch {
-    missing.value = true;
+    if (current === loads) missing.value = true;
   }
 }
 watch(() => props.id, load, { immediate: true });
@@ -58,15 +64,20 @@ const run = computed(() => runs.value[i.value]);
 const previousLine = computed(() => runs.value[i.value + 1]);
 const nextLine = computed(() => (i.value > 0 ? runs.value[i.value - 1] : undefined));
 
-// Only the files of this run and of the previous run are loaded.
-watch([run, previousLine], async ([r, prev]) => {
+// Only the files of this run and of the previous run are loaded. If another run is opened meanwhile, the answer is dropped.
+watch([run, previousLine], async ([r, prev], _before, onCleanup) => {
+  let outdated = false;
+  onCleanup(() => { outdated = true; });
   detail.value = undefined;
   previousDetail.value = undefined;
   if (!r) return;
-  [detail.value, previousDetail.value] = await Promise.all([
+  const [current, previous] = await Promise.all([
     loadRun(props.id, r.id).catch(() => undefined),
     prev ? loadRun(props.id, prev.id).catch(() => undefined) : undefined,
   ]);
+  if (outdated) return;
+  detail.value = current;
+  previousDetail.value = previous;
 }, { immediate: true });
 const results = computed(() => (detail.value ? hydrateResults(detail.value, rules.value?.rules) : []));
 const busy = computed(() => activeJob.job?.status === 'running');

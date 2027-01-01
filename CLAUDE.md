@@ -44,7 +44,7 @@ Before building or changing any screen, read docs/UI-DESIGN.md and follow it.
 - Code needs unit tests.
 - Test coverage should be at least 70% overall
 - Capture unit tests in a MD table: what is tested from a functional side, which tests do this (file, methods) and also list if these tests are implemented. This means: the test table can contain tests that are not yet tested, e.g. because they are UI tests
-- do not implement UI tests.
+- UI tests: only the visual tests in `tests/visual` (ADR-019): one screenshot per page, for failing fast. Do not add detailed UI tests unless asked.
 
 ## Commands
 
@@ -53,6 +53,7 @@ Before building or changing any screen, read docs/UI-DESIGN.md and follow it.
 - `npm run clean`: removes the generated artifacts listed in `src/cli/clean.ts`; add new output folders there. Never `data/`.
 - `npm run lint`: ESLint plus `vue-tsc --noEmit`. Run before every commit.
 - `npm test`: Vitest. Single file: `npx vitest run tests/<name>.test.ts`; single test: add `-t "<name>"`. `npm run test:coverage` enforces 70%.
+- `npm run test:visual`: builds the app and compares one screenshot per page in the Playwright container (needs Podman or Docker, ADR-019). After a wanted change of a screen: `npm run test:visual:update`, then look at the changed images in `tests/visual/screenshots`. Test data: `tests/visual/fixture.ts`, never `config/` or `data/`.
 - `npm start` (build, then server; options after `--`) / `npm run serve` (after `npm run build`) / `npm run dev:server`: local server flavor with write API (ADR-007). The static build/`npm run preview` is the read-only flavor; the UI detects the flavor via `GET api/capabilities`.
 - `npm run evaluate` (options `-- --variant default|all|<id>`, `-- --only <ids>`): runs all rules for `config/repos.json` and writes `data/` (needs env `token` / `gitlab_token`). `npm run sample-data` writes demo data without tokens (refuses to overwrite real results unless `-- --force`). Tokens: env var `token`/`gitlab_token` (or `.env`), else the macOS Keychain (`npm run token -- set github`, `src/cli/keychain.ts`, ADR-006). A token is only sent to its own host: other hosts than github.com/gitlab.com need `token__<host>` / `gitlab_token__<host>` (`src/core/tokens.ts`, ADR-014).
 

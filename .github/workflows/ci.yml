@@ -49,6 +49,14 @@ jobs:
           name: test-results
           path: reports/junit.xml
       - run: npm run build
+      # Opens every page in a container and compares screenshots (ADR-019).
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ failure() }}
+        with:
+          name: visual-tests
+          path: reports/visual/
+          if-no-files-found: ignore
       # Fails for dead links in the documentation.
       - run: npm run docs:build
       - run: npm run sbom

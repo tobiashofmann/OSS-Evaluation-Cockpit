@@ -35,7 +35,7 @@ describe('deployment gate', () => {
   });
 
   it('lets lint, tests and build fail the checks', () => {
-    for (const command of ['npm run lint', 'npm run test:coverage', 'npm run build', 'npm run docs:build']) {
+    for (const command of ['npm run lint', 'npm run test:coverage', 'npm run build', 'npm run test:visual', 'npm run docs:build']) {
       const step = checks.find((s) => s.run === command);
       expect(step, command).toBeDefined();
       expect([step!.if, step!['continue-on-error']], command).toEqual([undefined, undefined]);

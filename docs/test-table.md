@@ -1,6 +1,6 @@
 # Test overview
 
-What is tested, where it is tested, and what is not automated yet. Every row with "Implemented: No" is a manual test with its steps. Tests of the screens are not automated, by decision.
+What is tested, where it is tested, and what is not automated yet. Every row with "Implemented: No" is a manual test with its steps. For the screens, [visual tests](#test-29) check that every page opens and looks right. The details of the screens are tested by hand.
 
 ## General assumptions
 
@@ -8,14 +8,25 @@ These apply to every test unless the test says otherwise.
 
 ### Automated tests
 
+The visual tests have their own assumptions, see below.
+
 - They run with `npm test`. `npm run test:coverage` also checks the coverage, which must be at least 70 %.
-- They run in Node.js, without a browser. Vue components are not tested, only the logic they use.
+- They run in Node.js, without a browser. They do not test Vue components, only the logic these use. The screens are checked by the visual tests.
 - They need no token and no internet connection. Answers of GitHub, GitLab, npm and websites are simulated.
 - Some tests open real connections, but only to servers they start themselves on `127.0.0.1`.
 - Files are written to temporary folders, never to `data/` or `config/`.
 - Many tests use the real `config/config.json`, so a changed threshold can make a test fail.
 - Rule tests use a fixed date (1 June 2026), so their results do not depend on the day.
 - One test asks the real macOS Keychain for an entry that does not exist. It only runs on a Mac.
+
+### Visual tests
+
+- They run with `npm run test:visual`, which builds the app first. They need Podman or Docker.
+- The browser always runs in the same Linux container, on a Mac as well as on GitHub, so the screenshots fit everywhere.
+- They use their own small set of projects and checks (`tests/visual/fixture.ts`), not `config/` or `data/`.
+- All dates are fixed, and the clock of the browser always shows 15 June 2026, 12:00 UTC.
+- There is no network. A request that the test does not know is an error.
+- The window is 1280 x 1200 px. Only the visible part of a page is compared. Language is English and theme is light, unless the test says otherwise.
 
 ### Manual tests
 
@@ -39,7 +50,7 @@ These apply to every test unless the test says otherwise.
 
 | Area | Core | Rules | Providers | CLI | Server | UI logic | Screens | CI |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| [1 - Status, score and next steps](#test-1) | x | | | x | | | m | |
+| [1 - Status, score and next steps](#test-1) | x | | | x | | | x m | |
 | [2 - Rule engine and plugins](#test-2) | x | | | x | | x | | |
 | [3 - Configuration files](#test-3) | x | | | | | | | |
 | [4 - Project types](#test-4) | x | | | x | | x | m | |
@@ -55,18 +66,19 @@ These apply to every test unless the test says otherwise.
 | [14 - Stored results](#test-14) | | | | x | | | | |
 | [15 - Local server](#test-15) | | | | x | x m | | | |
 | [16 - Evaluation jobs](#test-16) | | | | | x | x | m | |
-| [17 - App shell, languages and theme](#test-17) | | | | | | x | m | |
-| [18 - Projects](#test-18) | x | | | | x | x | m | |
-| [19 - Project page and notes](#test-19) | | | | | x | x | m | |
-| [20 - Test Project page](#test-20) | | | | | x | x | m | |
-| [21 - Test Run page](#test-21) | | | | x | x | | m | |
-| [22 - Results page and charts](#test-22) | | | | | | x | m | |
-| [23 - Test Suite and checks](#test-23) | | | | | | x | m | |
-| [24 - Variants](#test-24) | x | | | x | x | x | m | |
-| [25 - Tags](#test-25) | x | | | | x | x | m | |
+| [17 - App shell, languages and theme](#test-17) | | | | | | x | x m | |
+| [18 - Projects](#test-18) | x | | | | x | x | x m | |
+| [19 - Project page and notes](#test-19) | | | | | x | x | x m | |
+| [20 - Test Project page](#test-20) | | | | | x | x | x m | |
+| [21 - Test Run page](#test-21) | | | | x | x | | x m | |
+| [22 - Results page and charts](#test-22) | | | | | | x | x m | |
+| [23 - Test Suite and checks](#test-23) | | | | | | x | x m | |
+| [24 - Variants](#test-24) | x | | | x | x | x | x m | |
+| [25 - Tags](#test-25) | x | | | | x | x | x m | |
 | [26 - Import of a package.json](#test-26) | x | | | | x | x | m | |
 | [27 - Workflows and deployment](#test-27) | | | | | | | | x m |
 | [28 - Website, reports and SBOM](#test-28) | | | | x | | | | x m |
+| [29 - Visual tests of the pages](#test-29) | | | | | | | x | |
 
 <a id="test-1"></a>
 
@@ -81,6 +93,7 @@ These apply to every test unless the test says otherwise.
 | Score: share of what green needs; 100 exactly for green, tolerated failures cost nothing, prio 0 ignored, stored with each run | tests/variants.test.ts, tests/storage.test.ts | `computeScore`, `summarize` | Yes |
 | Buffer of a green or blue status: failures left per type, checked against `computeStatus`, tight at 0, none for other statuses | tests/status.test.ts | `statusBuffer` | Yes |
 | Next steps of a yellow or red run: tasks for blue and green, tolerances of the run, grouped by complexity with the easiest first, none for other statuses | tests/improvement.test.ts | `improvementPlan` | Yes |
+| Projects with the status Passed, Passed with Notes, Conditional and Failed show status, score and buffer | tests/visual/pages.spec.ts | `project-green`, `project-blue`, `project-yellow`, `project-red` | Yes |
 | Buffer line on the project page and in the projects table | - | Manual test [1.1](#test-1-1) | No |
 | Next Steps button and dialog on the project page | - | Manual test [1.2](#test-1-2) | No |
 
@@ -477,6 +490,7 @@ These apply to every test unless the test says otherwise.
 | Target route of a clicked table row | tests/ui-logic.test.ts | `rowTarget` | Yes |
 | Project tabs: restored from the session, opened, closed, without storage | tests/ui-open-tabs.test.ts | `openProject`, `closeProject`, `refreshName` | Yes |
 | Project and tag tabs share one order: a new tab is always appended at the end (ADR-008) | tests/ui-open-tabs.test.ts, tests/ui-logic.test.ts | `openTag`, `closeTag`, `openTabIn`, `closeTabIn` | Yes |
+| The app starts: header, tabs, fonts and icons; also in dark theme, in German and as read-only app | tests/visual/pages.spec.ts | `projects`, `projects-dark`, `projects-german`, `projects-read-only` | Yes |
 | App shell: brand, flavor chip, five tabs, job strip, toasts | - | Manual test [17.1](#test-17-1) | No |
 | Project / Evaluation / Rules / Rule pages render and navigate | - | Manual test [17.2](#test-17-2) | No |
 | A click or Enter on a table row opens its detail page; buttons and links in the row keep their own target | - | Manual test [17.3](#test-17-3) | No |
@@ -592,6 +606,7 @@ These apply to every test unless the test says otherwise.
 | Status donut as a filter: several statuses at once, combined with the search; segment shapes | tests/ui-logic.test.ts | `toggled`, `filterProjects`, `donutArc` | Yes |
 | Projects of the card Score by Project: latest, top, average and worst 10 | tests/ui-logic.test.ts | `selectScores` | Yes |
 | Test All of a list (Projects page, tag page): one job per variant, stops at a failed job | tests/ui-state.test.ts | `testProjects` | Yes |
+| Projects page opens: legend, cards and table | tests/visual/pages.spec.ts | `projects` | Yes |
 | Projects page (A1-A5): cards, table, add dialog with live parsing, validation and duplicate errors, empty state | - | Manual test [18.1](#test-18-1) | No |
 | Projects page: overview cards, filter, navigation | - | Manual test [18.2](#test-18-2) | No |
 
@@ -635,6 +650,7 @@ These apply to every test unless the test says otherwise.
 | Notes: Unicode line separators are line breaks and do not stop the rendering; link addresses are not formatted | tests/markdown.test.ts | `renderMarkdown` | Yes |
 | Notes API: save as .md, serve via /data, empty removes, invalid/too long/unknown project/bad id, deleted with project | tests/server.test.ts | `PUT /api/projects/:id/notes` | Yes |
 | Notes API: the maximum length also works with characters that need several bytes | tests/server.test.ts | `PUT /api/projects/:id/notes` | Yes |
+| Project page opens: header, repository, notes, score trend and history | tests/visual/pages.spec.ts | `project-green` | Yes |
 | Project page (B1-B7): header facts, repository, trend, history with variant and M/O/I, linked variants, edit/delete dialogs, busy strip | - | Manual test [19.1](#test-19-1) | No |
 | Project page: switching projects keeps unsaved notes with their project and never mixes data of two projects | - | Manual test [19.2](#test-19-2) | No |
 
@@ -672,6 +688,7 @@ These apply to every test unless the test says otherwise.
 | Deep copy of reactive data for editors | tests/ui-logic.test.ts | `clone` | Yes |
 | Order-independent config comparison for the "Adjusted" tag | tests/ui-logic.test.ts | `stableStringify` | Yes |
 | Variants and ad hoc API accept and validate `optionalTolerance` (range, type); ad hoc runs store it | tests/server.test.ts | `/api/variants`, `/api/evaluate` | Yes |
+| Test Project page opens with a project: variant, checks and actions | tests/visual/pages.spec.ts | `test-project` | Yes |
 | Test Project (C1-C8): project select/URL, variant select, check editor with parameters, scoring, save/update variant, run | - | Manual test [20.1](#test-20-1) | No |
 | Scoring editor with optional and informative tolerance on Test Project, Variant and Test Run pages | - | Manual test [20.2](#test-20-2) | No |
 | Test Project page: unsaved check settings stay when an evaluation ends | - | Manual test [20.3](#test-20-3) | No |
@@ -720,6 +737,7 @@ These apply to every test unless the test says otherwise.
 | --- | --- | --- | --- |
 | Ad hoc run settings are stored with the run; saving them as a variant relabels the run | tests/evaluate-variants.test.ts, tests/server.test.ts | `runEvaluation` (ad hoc settings), `POST /api/variants` with `relabelRun` | Yes |
 | Delete-run API (index updated, 404, bad ids) and project folder removal | tests/server.test.ts | `DELETE /api/projects/:id/runs/:runId` | Yes |
+| Test Run page opens: figures and results per type | tests/visual/pages.spec.ts | `run` | Yes |
 | Test Run page (E1-E4): facts with score delta and variant, KPI tiles per type, condition column, Run Again, Save as Variant | - | Manual test [21.1](#test-21-1) | No |
 | Project, Run (Previous/Next by run id, Delete Run), Results, Check pages on new and legacy data | - | Manual test [21.2](#test-21-2) | No |
 | Test Run page: results always belong to the run in the header, also when switching quickly | - | Manual test [21.3](#test-21-3) | No |
@@ -768,6 +786,7 @@ These apply to every test unless the test says otherwise.
 | Project filter of the results: all selected equals no filter, unknown ids are dropped | tests/ui-logic.test.ts | `appliedSelection` | Yes |
 | Most frequent failures leave out rules that are not scored | tests/ui-logic.test.ts | `failureCounts` | Yes |
 | Newest run per variant, dashboard key figures, API cost of the next test | tests/ui-logic.test.ts | `lastRunOfVariant`, `runKpis`, `nextRunApiCost`, `knownVariantIds` | Yes |
+| Results page opens: filters, key figures and charts | tests/visual/pages.spec.ts | `results` | Yes |
 | Results dashboard (D1-D6): filters, KPIs, timeline, trend, donut, failed checks, runs table, empty state | - | Manual test [22.1](#test-22-1) | No |
 | Charts (donut, bars, trend) render marks and tooltips | - | Manual test [22.2](#test-22-2) | No |
 
@@ -803,6 +822,7 @@ These apply to every test unless the test says otherwise.
 | --- | --- | --- | --- |
 | Checks found by rule number (exactly this rule), name, description or threshold | tests/ui-logic.test.ts | `searchRules` | Yes |
 | Checks per project type on the Test Suite: all without a type, checks without project types in every type, enabled checks counted per priority | tests/ui-logic.test.ts | `rulesOfType`, `prioCounts` | Yes |
+| Test Suite and a check page open | tests/visual/pages.spec.ts | `test-suite`, `check` | Yes |
 | Test Suite and Check pages (F1-F4): tabs All and per project type as a filter, number of checks per type with effect in the tab panel (following the tab), search, type filter, check detail with effect and latest results | - | Manual test [23.1](#test-23-1) | No |
 
 <a id="test-23-1"></a>
@@ -837,6 +857,7 @@ These apply to every test unless the test says otherwise.
 | Variants API: create with unique ids, update, link/unlink, delete, validation, variants.json refresh | tests/server.test.ts | `/api/variants` | Yes |
 | Description of a variant: sent empty it is removed, not sent it is kept | tests/server.test.ts | `PUT /api/variants/:id` | Yes |
 | Fallback to the built-in variant when variants.json is missing | tests/ui-logic.test.ts | `loadVariantsData` | Yes |
+| Variants list and a variant open | tests/visual/pages.spec.ts | `variants`, `variant` | Yes |
 | Variants list and editor (G1-G7): counts, tolerance, linked projects with link/unlink, unsaved footer, new, duplicate, delete, run for linked projects | - | Manual test [24.1](#test-24-1) | No |
 | Removing the description on the Variant page | - | Manual test [24.2](#test-24-2) | No |
 
@@ -877,6 +898,7 @@ These apply to every test unless the test says otherwise.
 | Tags API: tags of a new or edited project (existing spelling, cleared, kept), invalid lists, add to several projects, remove from one, delete everywhere, bad ids, too many tags, rejected during an evaluation, kept in index.json after a run | tests/server.test.ts | `createApp` | Yes |
 | Projects filtered by tag and found by tag text | tests/ui-logic.test.ts | `filterProjects` | Yes |
 | Tag API wrappers encode the tag in the path | tests/ui-api.test.ts | `api.tagProjects`, `api.untagProject`, `api.deleteTag` | Yes |
+| Tags overview and a tag page open | tests/visual/pages.spec.ts | `tags`, `tag` | Yes |
 | Tags overview, tag page, tag tabs, tag filter and tag editing in the project dialog | - | Manual test [25.1](#test-25-1) | No |
 
 <a id="test-25-1"></a>
@@ -978,6 +1000,7 @@ These apply to every test unless the test says otherwise.
 | Functional area | Test file | Methods / cases | Implemented |
 | --- | --- | --- | --- |
 | Website: parts copied to root, `app/` and `reports/`, missing part rejected, old files removed; SBOM reports written; old reports removed but Allure history kept | tests/site.test.ts | `assembleSite`, `writeSbomReports`, `cleanReports` | Yes |
+| Visual tests start in a container without network and secrets, with Podman or Docker; the image fits the Playwright version; one screenshot per test | tests/visual-tests.test.ts | `containerArgs`, `runVisualTests`, `visualTestImage` | Yes |
 | Google Analytics removed from the Allure report, error if a reference is left | tests/site.test.ts | `stripAnalytics` | Yes |
 | SBOM report: license assessment (OSI, copyleft, OR/AND), banner, escaping, only web links | tests/site.test.ts | `classifyLicense`, `renderSbomReport` | Yes |
 | SBOM production packages from the lockfile: nested versions, aliases, required and optional peers, optional packages, missing entries | tests/sbom.test.ts | `productionPackages` | Yes |
@@ -1004,3 +1027,37 @@ These apply to every test unless the test says otherwise.
 - **Given** a finished run of `ci.yml` on GitHub
 - **When** the user opens the run
 - **Then** it has a file `sbom` to download, with the SBOMs for production and development
+
+<a id="test-29"></a>
+
+## 29 - Visual tests of the pages
+
+They find a broken page early: open it, compare one screenshot, done. They click nothing and do not replace the manual tests. All tests are in `tests/visual/pages.spec.ts` and have the same steps:
+
+- **Given** the built app with the test data of the visual tests
+- **When** the page is opened
+- **Then** its main text is visible
+- **And** there is no error in the browser and no unexpected request
+- **And** the page looks exactly like the screenshot in `tests/visual/screenshots/`
+
+| Functional area | Test file | Methods / cases | Implemented |
+| --- | --- | --- | --- |
+| Projects page with four projects, one per status | tests/visual/pages.spec.ts | `projects` | Yes |
+| Projects page without the buttons of the local server | tests/visual/pages.spec.ts | `projects-read-only` | Yes |
+| Projects page in dark theme | tests/visual/pages.spec.ts | `projects-dark` | Yes |
+| Projects page in German | tests/visual/pages.spec.ts | `projects-german` | Yes |
+| Project page with the status Passed | tests/visual/pages.spec.ts | `project-green` | Yes |
+| Project page with the status Passed with Notes | tests/visual/pages.spec.ts | `project-blue` | Yes |
+| Project page with the status Conditional | tests/visual/pages.spec.ts | `project-yellow` | Yes |
+| Project page with the status Failed | tests/visual/pages.spec.ts | `project-red` | Yes |
+| Newest test run of the project with the status Conditional | tests/visual/pages.spec.ts | `run` | Yes |
+| Test Project page with a selected project | tests/visual/pages.spec.ts | `test-project` | Yes |
+| Results page for the last 90 days | tests/visual/pages.spec.ts | `results` | Yes |
+| Test Suite page | tests/visual/pages.spec.ts | `test-suite` | Yes |
+| Page of the check License | tests/visual/pages.spec.ts | `check` | Yes |
+| Variants page | tests/visual/pages.spec.ts | `variants` | Yes |
+| Page of a saved variant | tests/visual/pages.spec.ts | `variant` | Yes |
+| Tags page | tests/visual/pages.spec.ts | `tags` | Yes |
+| Page of a tag | tests/visual/pages.spec.ts | `tag` | Yes |
+
+If a test fails, `reports/visual/html/index.html` shows the expected, the actual and the different pixels. On GitHub, it is in the artifact `visual-tests` of the run. After a wanted change, `npm run test:visual:update` writes new screenshots. Look at them before you commit them.

@@ -35,6 +35,7 @@ npm run dev           # http://localhost:5173
 | `npm run serve` / `dev:server` | Local server flavor without building first, or with file watching |
 | `npm run lint` | ESLint and `vue-tsc --noEmit`; run before every commit |
 | `npm test` / `npm run test:coverage` | Vitest; coverage must stay at 70% or more. Both write a JUnit XML report to `reports/junit.xml` |
+| `npm run test:visual` | Open every page in a container and compare screenshots. Needs Podman or Docker, see [ADR-019](adr/019-visual-tests-in-a-container.md). `npm run test:visual:update` writes new screenshots after a wanted change |
 | `npm run evaluate` | Run all rules for `config/repos.json` and write `data/` (needs tokens, see below). Options: `-- --variant default\|all\|<id>`, `-- --only <project id,...>` |
 | `npm run evaluate -- --parallel 8` | Number of rules of a project that run at the same time (default 4, `1` = one after the other) |
 | `npm run evaluate -- --timeout 60` | Time limit of one API request in seconds (default 30, see [ADR-012](adr/012-api-timeouts.md)) |
@@ -107,7 +108,7 @@ Instead of a boolean, `run` can return `{ result: false, reason: { text: '3 of 1
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `ci.yml` | push to any branch but `main`, pull request from a fork, called by `deploy.yml` | lint, tests with coverage, build of the app and the website; uploads the JUnit report as artifact `test-results` and the SBOMs as artifact `sbom` |
+| `ci.yml` | push to any branch but `main`, pull request from a fork, called by `deploy.yml` | lint, tests with coverage, build of the app and the website, visual tests (if they fail, the differences are in the artifact `visual-tests`); uploads the JUnit report as artifact `test-results` and the SBOMs as artifact `sbom` |
 | `evaluate.yml` | weekly, manual | runs the rules for the default and all variants (`--variant all`), commits `data/` in a separate job (the evaluation itself has no write access, [ADR-017](adr/017-evaluation-without-write-access.md)); the push starts `deploy.yml`, or the workflow calls it if there is no deploy key |
 | `deploy.yml` | every push to `main`, called by `evaluate.yml` without a deploy key, manual | runs the checks of `ci.yml` first (once); if they pass, builds the checked commit and publishes it on GitHub Pages: the homepage at the root, the app (with `data/`) under `/app/`, the quality reports under `/reports/` ([ADR-018](adr/018-website-around-the-app.md)). Only `main` is published ([ADR-015](adr/015-ci-triggers.md)) |
 

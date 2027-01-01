@@ -15,7 +15,7 @@ Estes relatórios tratam do próprio cockpit, não dos projetos avaliados. São 
 
 ## Bom saber
 
-- **Testes:** o site só é publicado se todos os testes passarem. As telas são verificadas manualmente, veja a [visão geral dos testes](/docs/test-table) (em inglês).
+- **Testes:** o site só é publicado se todos os testes passarem. Uma captura de cada página é comparada automaticamente, e os detalhes são verificados manualmente, veja a [visão geral dos testes](/docs/test-table) (em inglês).
 - **Tendência:** no relatório Allure, abra o menu no canto superior esquerdo e escolha **Graphs**.
 - **Cobertura:** abrange a lógica, o servidor e a linha de comando, mas não os componentes Vue. O mínimo exigido é 70 %.
 - **SBOM:** um aviso vermelho indica licenças não aprovadas pela OSI e licenças com copyleft forte (GPL, AGPL). Creative Commons (CC0, CC-BY) e PSF-2.0 são aceitas.

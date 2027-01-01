@@ -16,6 +16,8 @@
     "lint": "eslint . && vue-tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:visual": "npm run build && tsx scripts/visual-tests.ts",
+    "test:visual:update": "npm run build && tsx scripts/visual-tests.ts --update-snapshots=all",
     "evaluate": "tsx --env-file-if-exists=.env src/cli/main.ts",
     "sample-data": "tsx scripts/sample-data.ts",
     "token": "tsx src/cli/token.ts",
@@ -55,6 +57,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/express": "^5.0.6",
     "@types/node": "^24",
     "@types/semver": "^7.8.0",

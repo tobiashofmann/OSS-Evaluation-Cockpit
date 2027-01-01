@@ -23,7 +23,7 @@ async function put(root: string, path: string, changed: string): Promise<void> {
   await utimes(join(root, path), new Date(changed), new Date(changed));
 }
 
-describe('visual test browser', () => {
+describe('setup of the visual tests: browser', () => {
   it('sees only the Playwright package, is only open on this computer and has a secret address', () => {
     const args = browserArgs('/repo', '1.2.3', '/secret');
     const values = (name: string): string[] => args.filter((_, i) => args[i - 1] === name);
@@ -50,7 +50,7 @@ describe('visual test browser', () => {
   });
 });
 
-describe('visual test setup', () => {
+describe('setup of the visual tests: build and screenshots', () => {
   it('builds the app if there is no build or the source is newer', async () => {
     const root = await project();
     await put(root, 'src/ui/main.ts', '2026-06-15T10:00:00Z');

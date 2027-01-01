@@ -9,6 +9,7 @@ import { NOW, dataFiles } from './fixture';
 /** Made-up address of the app. Nothing listens there: every request is answered by {@link answer}. */
 const ORIGIN = 'http://cockpit.test';
 const DIST = 'dist';
+const SCREENSHOTS = 'tests/visual/screenshots';
 const FONTS = 'node_modules/@sap-theming/theming-base-content/';
 /** UI5 loads its fonts from this address; the tests use the files of the installed package. */
 const FONT_URL = /^https:\/\/cdn\.jsdelivr\.net\/npm\/@sap-theming\/theming-base-content@[^/]+\/(content\/.+\.woff2)$/;
@@ -56,11 +57,13 @@ function watch(page: Page, problems: string[]): void {
 /** Playwright test with the app, its fixture data and a fixed date. */
 export const test = base.extend<AppFixtures>({
   flavor: ['server', { option: true }],
-  problems: async ({ page }, use) => {
+  problems: async ({ page }, use, testInfo) => {
     const problems: string[] = [];
     watch(page, problems);
     await use(problems);
     expect(problems, 'The page works without errors and unexpected requests').toEqual([]);
+    // Playwright only adds images of failed tests to a report. A passed page looks like its screenshot, which has the name of the test.
+    if (testInfo.status === 'passed') await testInfo.attach('screenshot', { path: join(SCREENSHOTS, `${testInfo.title}.png`), contentType: 'image/png' });
   },
   open: async ({ page, flavor, problems }, use) => {
     await page.clock.setFixedTime(NOW);

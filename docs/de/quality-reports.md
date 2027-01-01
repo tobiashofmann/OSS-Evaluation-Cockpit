@@ -8,7 +8,7 @@ Diese Berichte zeigen die Qualität des Cockpits selbst, nicht die der bewertete
 
 | Bericht | Inhalt |
 | --- | --- |
-| <a :href="withBase('/reports/allure/')" target="_self">Testergebnisse (Allure)</a> | Jeder Unit-Test und jeder visuelle Test mit Ergebnis und Dauer, dazu der Trend über die letzten 20 Deployments |
+| <a :href="withBase('/reports/allure/')" target="_self">Testergebnisse (Allure)</a> | Jeder Unit-Test und jeder visuelle Test mit Ergebnis und Dauer, die Screenshots der Seiten, dazu der Trend über die letzten 20 Deployments |
 | <a :href="withBase('/reports/coverage/')" target="_self">Testabdeckung</a> | Zeilen, Zweige und Funktionen, die die Unit-Tests ausführen |
 | <a :href="withBase('/reports/sbom/production.html')" target="_self">SBOM: Produktion</a> | Pakete und Lizenzen, die App, Kommandozeile und lokaler Server brauchen |
 | <a :href="withBase('/reports/sbom/development.html')" target="_self">SBOM: Entwicklung</a> | Dasselbe mit allen Werkzeugen für Build, Tests und Dokumentation |

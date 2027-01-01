@@ -3,7 +3,8 @@
 import { mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import type { Config } from '../core/types';
-import { parseConfigText, validateVariantData } from '../core/validate';
+import { ConfigError, parseConfigText, validateVariantData } from '../core/validate';
+import { RESERVED_VARIANT_IDS } from '../core/variants';
 import type { Variant } from '../core/variants';
 import { writeFileAtomic } from './files';
 
@@ -23,7 +24,7 @@ export function variantsDir(configPath: string): string {
  * @param dir variants folder
  * @param config validated base config
  * @returns variants by id (file name without extension), sorted by id
- * @throws ConfigError for an invalid variant file
+ * @throws ConfigError for an invalid variant file or a reserved file name
  */
 export async function loadVariants(dir: string, config: Config): Promise<Map<string, Variant>> {
   let files: string[];
@@ -36,6 +37,7 @@ export async function loadVariants(dir: string, config: Config): Promise<Map<str
   const out = new Map<string, Variant>();
   for (const file of files) {
     const id = file.replace(/\.[^.]+$/, '');
+    if (RESERVED_VARIANT_IDS.has(id)) throw new ConfigError([`variant file "${file}": the id "${id}" is reserved; rename the file`]);
     out.set(id, validateVariantData(id, parseConfigText(await readFile(join(dir, file), 'utf8'), file), config));
   }
   return out;

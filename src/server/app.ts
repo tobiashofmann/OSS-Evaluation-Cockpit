@@ -22,7 +22,7 @@ import { PROJECT_TYPES, isProjectType } from '../core/projectTypes';
 import type { ProjectType } from '../core/projectTypes';
 import { MAX_TAGS_PER_PROJECT, canonicalTag, hasTag, isTag, normalizeTags, sameTag } from '../core/tags';
 import type { RepoEntry } from '../core/validate';
-import { ADHOC_VARIANT_ID, ADHOC_VARIANT_NAME, DEFAULT_VARIANT_ID, DEFAULT_VARIANT_NAME, VARIANT_ID_PATTERN, slugifyVariantName } from '../core/variants';
+import { ADHOC_VARIANT_ID, ADHOC_VARIANT_NAME, DEFAULT_VARIANT_ID, DEFAULT_VARIANT_NAME, RESERVED_VARIANT_IDS, VARIANT_ID_PATTERN, slugifyVariantName } from '../core/variants';
 import type { Variant } from '../core/variants';
 import { JobManager } from './jobs';
 import { MAX_NOTES_BODY_BYTES, MAX_NOTES_LENGTH, removeNotes, saveNotes } from './notes';
@@ -462,7 +462,7 @@ export function createApp(opts: ServerOptions): express.Express {
     const base = slugifyVariantName(variant.name);
     if (!base || base === DEFAULT_VARIANT_ID) throw new ApiError(400, 'invalid-variant', 'Choose a name with letters or digits.');
     let id = base;
-    for (let n = 2; existing.has(id) || id === DEFAULT_VARIANT_ID; n++) id = `${base}-${n}`;
+    for (let n = 2; existing.has(id) || RESERVED_VARIANT_IDS.has(id); n++) id = `${base}-${n}`;
     validateOrThrow(id, variant, config);
     const relabel = (req.body as { relabelRun?: { projectId?: unknown; at?: unknown } }).relabelRun;
     if (relabel && !PROJECT_ID.test(String(relabel.projectId ?? ''))) throw new ApiError(400, 'bad-id', 'Invalid project id.');

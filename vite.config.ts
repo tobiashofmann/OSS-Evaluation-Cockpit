@@ -1,9 +1,9 @@
 // Copyright 2026 Tobias Hofmann
 // SPDX-License-Identifier: Apache-2.0
 import { cpSync, existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
+import { servedFile } from './src/cli/files';
 
 /** Serves `data/` at `/data` in dev and copies it to `dist/data` on build (the result files are static JSON, see ADR-002). */
 function resultData(): Plugin[] {
@@ -13,8 +13,8 @@ function resultData(): Plugin[] {
       apply: 'serve',
       configureServer(server) {
         server.middlewares.use('/data', (req, res, next) => {
-          const file = resolve('data', `.${decodeURIComponent((req.url ?? '/').split('?')[0] ?? '/')}`);
-          if (!file.startsWith(resolve('data')) || !existsSync(file)) return next();
+          const file = servedFile('data', req.url ?? '/');
+          if (!file) return next();
           res.setHeader('content-type', 'application/json');
           res.end(readFileSync(file));
         });

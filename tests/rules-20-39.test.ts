@@ -237,6 +237,17 @@ describe('vulnerabilities rule27/28', () => {
     expect(await pre(rule27, none, ruleConfig('rule27'))).toBe(false);
     expect(await pre(rule28, none, ruleConfig('rule28'))).toBe(false);
   });
+  it('asks npm and OSV again after a temporary error, and only once after a success', async () => {
+    let requests = 0;
+    const ok = osvFetch([]);
+    const flaky = (async (url: string) => (++requests === 1 ? new Response('', { status: 503 }) : ok(url))) as unknown as typeof fetch;
+    const ctx = ctxOf(fakeProvider(), { fetch: flaky }, { npmPackage: 'p' });
+    const cfg = ruleConfig('rule27', { sources: ['osv'] });
+    await expect(run(rule27, ctx, cfg)).rejects.toBeInstanceOf(NotDeterminableError);
+    expect(await run(rule27, ctx, cfg)).toBe(true);
+    expect(await run(rule28, ctx, ruleConfig('rule28', { sources: ['osv'] }))).toBe(true);
+    expect(requests).toBe(3);
+  });
   it('treats OSV outages as not determinable and 404 as unavailable', async () => {
     const down = (async () => new Response('', { status: 503 })) as unknown as typeof fetch;
     await expect(pre(rule27, ctxOf(fakeProvider(), { fetch: down }, { npmPackage: 'p1' }), ruleConfig('rule27', { sources: ['osv'] }))).rejects.toBeInstanceOf(NotDeterminableError);

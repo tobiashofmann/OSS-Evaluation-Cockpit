@@ -15,7 +15,8 @@ const cache = new WeakMap<RepoProvider, Map<string, Promise<VulnData>>>();
 
 /**
  * Loads vulnerability counts of the configured sources once per repository (shared by rule27 and rule28).
- * A source that is not available (no npm package, no access, no licence tier) is skipped.
+ * A source that is not available (no npm package, no access, no licence tier) is skipped. A failed request is not kept,
+ * so the next rule or variant tries again.
  * @param ctx rule context
  * @param config rule config with `sources` (`osv`, `alerts`)
  * @returns counts of the available sources; empty if none is available
@@ -50,6 +51,8 @@ export function loadVulns(ctx: Ctx, config: RuleConfig): Promise<VulnData> {
       return data;
     })();
     perProvider.set(key, hit);
+    const map = perProvider;
+    hit.catch(() => map.delete(key));
   }
   return hit;
 }

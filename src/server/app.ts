@@ -150,6 +150,16 @@ export function createApp(opts: ServerOptions): express.Express {
     }
     if (added || !existsSync(resolve(dataDir, 'index.json'))) await rebuildIndex(dataDir, repos, generatedAt);
   };
+  /**
+   * Checks the summaries of the projects before a change is written. The index is rebuilt from all of them afterwards,
+   * so a damaged one would stop the request when a part of the change is already saved.
+   * @param entries projects of `repos.json`
+   * @param except id of a project that may be damaged, because it is being deleted
+   * @throws DataError if a summary is damaged
+   */
+  const requireReadableSummaries = async (entries: readonly RepoEntry[], except?: string): Promise<void> => {
+    for (const entry of entries) if (entryId(entry) !== except) await readSummary(dataDir, entryId(entry));
+  };
   const prepared = writes(prepareData).catch((error: unknown) => {
     console.error(`The data folder could not be prepared: ${error instanceof Error ? error.message : String(error)}`);
   });
@@ -195,6 +205,7 @@ export function createApp(opts: ServerOptions): express.Express {
     const current = await s.list();
     const existing = current.find((e) => entryId(e) === id);
     if (existing) throw new ApiError(409, 'duplicate', `This repository is already in the list as "${existing.name}".`, { existing: existing.name, id });
+    await requireReadableSummaries(current);
     const tags = body.tags === undefined ? [] : withKnownSpelling(tagList(body.tags), current);
     if (tags.length) entry.tags = tags;
     // Read before repos.json changes, so a damaged summary stops the request before anything is written.
@@ -217,6 +228,7 @@ export function createApp(opts: ServerOptions): express.Express {
     const type = body.type === undefined ? undefined : projectType(body.type);
     const requestedTags = body.tags === undefined ? undefined : tagList(body.tags);
     const s = await store();
+    await requireReadableSummaries(await s.list());
     let updated: RepoEntry | undefined;
     const repos = await s.update((list) => list.map((e) => {
       if (entryId(e) !== id) return e;
@@ -238,8 +250,10 @@ export function createApp(opts: ServerOptions): express.Express {
     const id = projectIdParam(req);
     const runId = String(req.params.runId);
     if (!RUN_ID_PATTERN.test(runId)) throw new ApiError(400, 'bad-id', 'Invalid run id.');
+    const repos = await (await store()).list();
+    await requireReadableSummaries(repos);
     if (!(await deleteRun(dataDir, id, runId))) throw new ApiError(404, 'not-found', 'Run not found.');
-    await rebuildIndex(dataDir, await (await store()).list(), now().toISOString());
+    await rebuildIndex(dataDir, repos, now().toISOString());
     res.json({ deleted: runId });
   }));
 
@@ -258,7 +272,9 @@ export function createApp(opts: ServerOptions): express.Express {
   api.delete('/projects/:id', change(async (req, res) => {
     const id = projectIdParam(req);
     const s = await store();
-    if (!(await s.list()).some((e) => entryId(e) === id)) throw new ApiError(404, 'not-found', 'Project not found.');
+    const current = await s.list();
+    if (!current.some((e) => entryId(e) === id)) throw new ApiError(404, 'not-found', 'Project not found.');
+    await requireReadableSummaries(current, id);
     // Deleting must also work for a project whose result file is damaged.
     const data = await readSummary(dataDir, id).catch((e: unknown) => {
       if (e instanceof DataError) return undefined;
@@ -297,6 +313,7 @@ export function createApp(opts: ServerOptions): express.Express {
     const tag = canonicalTag(list.flatMap((e) => e.tags ?? []), raw);
     const full = list.find((e) => ids.includes(entryId(e)) && !hasTag(e, tag) && (e.tags?.length ?? 0) >= MAX_TAGS_PER_PROJECT);
     if (full) throw new ApiError(400, 'too-many-tags', `"${full.name}" already has ${MAX_TAGS_PER_PROJECT} tags. Remove one first.`, { project: full.name });
+    await requireReadableSummaries(list);
     const repos = await s.update((entries) => entries.map((e) => (ids.includes(entryId(e)) && !hasTag(e, tag) ? { ...e, tags: [...(e.tags ?? []), tag] } : e)));
     await rebuildIndex(dataDir, repos, now().toISOString());
     res.json({ tag, projects: repos.filter((e) => hasTag(e, tag)).map(entryId) });
@@ -307,7 +324,9 @@ export function createApp(opts: ServerOptions): express.Express {
     const tag = tagParam(req);
     const id = projectIdParam(req);
     const s = await store();
-    if (!(await s.list()).some((e) => entryId(e) === id && hasTag(e, tag))) throw new ApiError(404, 'not-found', 'The project does not carry this tag.');
+    const list = await s.list();
+    if (!list.some((e) => entryId(e) === id && hasTag(e, tag))) throw new ApiError(404, 'not-found', 'The project does not carry this tag.');
+    await requireReadableSummaries(list);
     const repos = await s.update((entries) => entries.map((e) => (entryId(e) === id ? withoutTag(e, tag) : e)));
     await rebuildIndex(dataDir, repos, now().toISOString());
     res.json({ tag, projects: repos.filter((e) => hasTag(e, tag)).map(entryId) });
@@ -317,8 +336,10 @@ export function createApp(opts: ServerOptions): express.Express {
   api.delete('/tags/:tag', change(async (req, res) => {
     const tag = tagParam(req);
     const s = await store();
-    const count = (await s.list()).filter((e) => hasTag(e, tag)).length;
+    const list = await s.list();
+    const count = list.filter((e) => hasTag(e, tag)).length;
     if (!count) throw new ApiError(404, 'not-found', 'Tag not found.');
+    await requireReadableSummaries(list);
     const repos = await s.update((entries) => entries.map((e) => withoutTag(e, tag)));
     await rebuildIndex(dataDir, repos, now().toISOString());
     res.json({ deleted: tag, projects: count });
@@ -344,6 +365,7 @@ export function createApp(opts: ServerOptions): express.Express {
     const config = await loadConfig();
     const s = await store();
     const current = await s.list();
+    await requireReadableSummaries(current);
     const tagsInUse = current.flatMap((e) => e.tags ?? []);
     const wanted = tags.map((t) => canonicalTag(tagsInUse, t));
     const known = new Map(current.map((e) => [entryId(e), e]));
@@ -442,6 +464,7 @@ export function createApp(opts: ServerOptions): express.Express {
     validateOrThrow(id, variant, config);
     const relabel = (req.body as { relabelRun?: { projectId?: unknown; at?: unknown } }).relabelRun;
     if (relabel && !PROJECT_ID.test(String(relabel.projectId ?? ''))) throw new ApiError(400, 'bad-id', 'Invalid project id.');
+    if (relabel) await requireReadableSummaries(await (await store()).list());
     await saveVariant(dir, id, variant);
     // "Save run settings as variant": the ad hoc run is relabeled with the new variant (mock E4).
     if (relabel) {
